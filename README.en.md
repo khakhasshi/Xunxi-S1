@@ -1,0 +1,81 @@
+# Xunxi S1 · Amphibious search-and-rescue snake robot
+
+[简体中文](README.md) · **English** · [Download the complete project](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.1.0/Xunxi-S1-v0.1.0.zip) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
+
+[![Xunxi S1, a 15-joint rescue snake concept shown in an S-shaped pose](docs/media/cover.jpg)](S1_总览.jpg)
+
+**Xunxi S1 (寻息 S1)** is an open hardware design for carrying an air sampler, cameras and microphones into narrow voids in earthquake rubble. Four driven wheel pairs provide a way to move when the body has too little room to undulate. In shallow water, the proposed propulsion system uses a travelling body wave, a flexible vertical fin and removable flotation saddles. A tail tether would carry power, data and a separate recovery line.
+
+**v0.1.0 · Mechanical concept, revision A.** The release includes an articulated CAD model, its Python generators, geometry checks and a kinematic study. No physical prototype, field measurements or embedded control firmware are included. Traction, watertightness, swimming and sensing performance remain unverified.
+
+## Choose a starting point
+
+| Goal | File |
+| --- | --- |
+| See how it moves | [28-second silent animation](S1_机构演示.mp4) · [Download MP4](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.1.0/S1-motion.mp4) |
+| Inspect dimensions and exploded views | [Six-page A3 design booklet](S1_设计图册.pdf) (Chinese) |
+| Pose the assembly | [Native FreeCAD file](Xunxi_S1.FCStd) · [Direct FCStd download](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.1.0/Xunxi_S1.FCStd) |
+| Import into another CAD system | [STEP](工程资料/Xunxi_S1.step) — straight, flotation saddles fitted, fixed pose |
+| Examine orthographic projections | [DXF](工程资料/S1_orthographic_mm.dxf) — 1:1 in mm; hidden lines removed, curves discretized |
+| Look up part numbers | [Grouped BOM](工程资料/S1_BOM.csv) — 125 functional IDs, including simplified envelopes |
+| Modify the design | [Source](design/) · [Build guide](docs/BUILD.md) · [Validation record](docs/validation.md) |
+
+## Architecture
+
+| Sensing head | Belly drive | Tail and flotation |
+| :---: | :---: | :---: |
+| [![Air inlet, thermal and low-light windows, and acoustic ports](docs/media/head.jpg)](docs/media/sensor-stack.jpg) | ![Vertical motor, right-angle reduction and paired drive wheels](docs/media/wheel-drive.jpg) | ![Foam saddle, flexible fin and tether socket](docs/media/tail.jpg) |
+| Sample air at rest; listen with the pump off | Four powered Ø32 mm pairs and ten passive Ø23 mm pairs | Fourteen saddles, a two-lobe vertical fin and axial cable routing |
+
+| Parameter | Nominal CAD value |
+| --- | --- |
+| Straight length, excluding tether | 1,816 mm |
+| Straight width × height | 84 × 82 mm without saddles; 112 × 102 mm with saddles |
+| Joints | 10 yaw (±38°), 5 pitch (±28°), 104 mm spacing |
+| Raised nose | Centre height ≈168.8 mm at 28° about J02. This is a geometric height, not an obstacle rating. |
+
+![Land wave above, growing-amplitude water wave below](docs/media/gaits.gif)
+
+The upper row shows the land gait; the lower row shows the shallow-water gait. The view follows the body. No forward speed, ground contact forces or hydrodynamics are simulated.
+
+## Using the FreeCAD assembly
+
+Open `Xunxi_S1.FCStd` in **FreeCAD 26.3**. Select **00 姿态控制** in the tree and edit the **Data** properties. No macro or add-on is required. For a quick comparison, choose `浅水` in `Mode` and change `Phase` from `0°` to `90°`. Press `V`, then `F` to fit the view.
+
+| Property | Action |
+| --- | --- |
+| `Mode` | `探路` raised S-curve · `直列` straight · `陆地` land · `浅水` water · `探孔` raised head · `手动` manual |
+| `Phase` | Advance the wave from 0° to 360° in land or water mode. |
+| `Swing` / `Lift` | Adjust land yaw amplitude or the head angle in the S-curve pose. |
+| `WheelAngle` | Rotate the four driven pairs without inferring travel distance. Orange flank ribs identify stations B02, B06, B10 and B14. |
+| `Floats` | Follow pose, remove all, or fit all. The physical saddles would be fitted before water entry. |
+| `Inspect` | Show the full assembly, open the head, isolate the sampling train, inspect the drivetrain, or isolate the B02 drive. |
+| **01 逐轴角度** | In manual mode, edit individual angles such as `Yaw01` or `Pitch02`. |
+
+H00 is the head, B01–B14 are the body links and T15 is the tail. J01 is the origin. In the straight pose, +X points towards the tail and +Z points up. The preceding link owns the fork; the following link owns the actuator drum. Native `Placement` expressions connect the stations. Each feature has `PartNo`, `DesignNote` and `Count` properties.
+
+## What the sensors can tell an operator
+
+The proposed air path runs from a protected inlet through a normally closed valve, flow-through CO₂ chamber, pump and exhaust valve. Compare readings at several openings with a local baseline, accounting for ventilation, humidity and other CO₂ sources. Stop the pump and joints to listen for voices or tapping. Thermal imaging needs a visible surface; it cannot see through concrete. Neither a high reading nor a missing signal establishes whether a survivor is present.
+
+Before water entry, the design calls for stopping the pump and closing both valves. A low-light camera and passive hydrophone would be used underwater. Check for retained water, dry the membrane and re-establish the air baseline before sampling again.
+
+## Evidence and development priorities
+
+The native document contains **16 rigid links, 598 selectable features and 1,335 closed solids**. The FreeCAD and STEP files were reopened and checked. The geometry screen covered 147 preset poses. See the [methods and limits](docs/validation.md) for details.
+
+The next useful contributions are a three-joint bench build, instrumented airflow and noise tests, and a tethered shallow-tank study of trim, roll recovery and propulsion. Motor, gearbox, seal and sensor envelopes still need detailed interfaces. Please distinguish CAD results, estimates and physical measurements in [issues](https://github.com/khakhasshi/Xunxi-S1/issues/new/choose) and [pull requests](CONTRIBUTING.md).
+
+## Licensing and attribution
+
+- Mechanical design, FreeCAD, STEP, DXF and BOM: [CERN-OHL-P-2.0](LICENSES/CERN-OHL-P-2.0.txt).
+- Python software and tools: [MIT](LICENSE).
+- Original documentation, images and video: [CC BY 4.0](LICENSES/CC-BY-4.0.txt).
+
+See [NOTICE.md](NOTICE.md) for scope and attribution, and [CITATION.cff](CITATION.cff) for research use. Maintained by [@khakhasshi](https://github.com/khakhasshi).
+
+## Design references
+
+1. [Gas Sensing Solutions · SprintIR-R](https://www.gassensing.co.uk/products/sprintir-r-co2-sensor/) — flow-through NDIR reference. Sampling frequency alone does not determine the response of the installed air path.
+2. [Teledyne FLIR · Lepton 3.5](https://oem.flir.com/products/lepton?model=500-0771-01) — reference dimensions, field of view and spectral range for the separate LWIR window.
+3. [Evaluation of a Sensor System for Detecting Humans Trapped under Rubble: A Pilot Study](https://doi.org/10.3390/s18030852), *Sensors* 18 (2018), 852 — multimodal sensing under rubble and its limitations. These results are not measurements of S1.

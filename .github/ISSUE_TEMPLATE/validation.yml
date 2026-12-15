@@ -1,0 +1,35 @@
+name: 验证记录 · Results
+description: Share calculations, simulations or measured prototype data.
+title: "[Validation] "
+labels: [validation]
+body:
+  - type: dropdown
+    id: evidence
+    attributes:
+      label: 数据来源 / Evidence type
+      options:
+        - 几何或估算 / CAD or calculation
+        - 仿真 / Simulation
+        - 台架或样机实测 / Physical measurement
+    validations:
+      required: true
+  - type: input
+    id: revision
+    attributes:
+      label: 版本、分段或件号 / Revision and part IDs
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: 方法、设备与条件 / Method, equipment and conditions
+      description: Include calibration, boundary conditions and repeat count as applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: 结果、单位与局限 / Results, units and limitations
+      description: 可附脱敏后的原始数据。Attach anonymized raw data if available.
+    validations:
+      required: true

@@ -1,0 +1,14 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.cff text eol=lf
+*.FCStd binary linguist-generated=true
+*.step -text -diff linguist-generated=true
+*.dxf -text -diff linguist-generated=true
+*.csv -text whitespace=cr-at-eol
+*.mp4 binary
+*.pdf binary
+*.jpg binary
+*.gif binary
+LICENSES/*.txt -text

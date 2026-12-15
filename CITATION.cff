@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use Xunxi S1 in research, cite the revision you used. 若用于研究，请引用所使用的版本。"
+title: "Xunxi S1 (寻息 S1): A FreeCAD mechanical concept for an amphibious search-and-rescue snake robot"
+type: software
+authors:
+  - name: khakhasshi
+    website: https://github.com/khakhasshi
+version: 0.1.0
+date-released: '2026-12-16'
+repository-code: https://github.com/khakhasshi/Xunxi-S1
+url: https://github.com/khakhasshi/Xunxi-S1/releases/tag/v0.1.0
+license-url: https://github.com/khakhasshi/Xunxi-S1/blob/v0.1.0/NOTICE.md
+abstract: >-
+  Parametric mechanical design, native FreeCAD assembly, geometry checks and
+  kinematic visualizations of a 15-joint tethered snake robot concept for
+  rubble search and shallow-water inspection. No field performance is claimed.
+keywords:
+  - snake robot
+  - search and rescue
+  - open hardware
+  - FreeCAD
+  - kinematics

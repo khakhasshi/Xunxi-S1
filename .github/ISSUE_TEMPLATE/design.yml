@@ -1,0 +1,29 @@
+name: 设计建议 · Design proposal
+description: Suggest improvements to a mechanism, sensing head or the design tools.
+title: "[Design] "
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: 对应系统 / Subsystem
+      options:
+        - 关节与轮驱 / Joints and traction
+        - 探头与采样 / Sensing and sampling
+        - 浮力、尾鳍与缆线 / Flotation, fin and tether
+        - 生成器与文档 / Generators and documentation
+        - 其他 / Other
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 当前问题与改法 / Problem and proposed change
+      description: 可附分段、件号、草图或尺寸。Add station IDs, sketches or dimensions if available.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 取舍与验证方法 / Trade-offs and verification
+      description: What could get worse and what would demonstrate an improvement?

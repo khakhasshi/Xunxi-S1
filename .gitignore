@@ -1,0 +1,20 @@
+# FreeCAD backup and lock files, generated intermediates and release bundles
+*.FCStd[0-9]*
+*.FCBak
+*.FCStd.lock
+*.FCStd.tmp
+*.FCStd~
+/.build/
+/dist/
+/Xunxi_S1_项目包.zip
+
+# Local tools
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+._*
+.idea/
+.vscode/
+.env
+.env.*

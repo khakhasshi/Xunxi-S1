@@ -1,0 +1,26 @@
+name: 模型或工具问题 · Bug
+description: Report a reproducible CAD, export, or script problem.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: 版本与环境 / Revision and environment
+      placeholder: v0.1.0, FreeCAD 26.3, macOS, Apple Silicon
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      description: Include the file, part IDs, Mode, Phase or command where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: 预期与实际结果 / Expected and actual results
+      description: 可附截图或最短错误日志。Screenshots or a short error log are helpful.
+    validations:
+      required: true
