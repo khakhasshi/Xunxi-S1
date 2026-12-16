@@ -1,0 +1,585 @@
+{
+  "pitch": 0.10400000000000001,
+  "nose": 0.164,
+  "tip": 0.196,
+  "pattern": "YPYYPYYPYYPYYPY",
+  "drives": [
+    2,
+    6,
+    10,
+    14
+  ],
+  "links": [
+    "H",
+    "YP",
+    "PY+",
+    "YY",
+    "YP",
+    "PY",
+    "YY+",
+    "YP",
+    "PY",
+    "YY",
+    "YP+",
+    "PY",
+    "YY",
+    "YP",
+    "PY+",
+    "T"
+  ],
+  "limits": [
+    38,
+    28
+  ],
+  "swing": 31.0,
+  "colors": {
+    "safety": "FF9215",
+    "orange": "FA5816",
+    "signal": "FFB72E",
+    "chalk": "EFF5EF",
+    "ink": "172331",
+    "graphite": "2B3B49",
+    "titan": "536673",
+    "steel": "AABEC7",
+    "alloy": "788F9C",
+    "rubber": "131C24",
+    "tread": "23303A",
+    "black": "070D15",
+    "aqua": "1BC5C3",
+    "light": "52F5E2",
+    "lamp": "E4FCFF",
+    "blue": "065A8C",
+    "lens": "082F54",
+    "ge": "513850",
+    "ir": "BA6447",
+    "gold": "DEAC50",
+    "pcb": "11796B",
+    "foam": "BECBD1",
+    "fin": "1D555E",
+    "hose": "2BCDB3"
+  },
+  "sets": {
+    "H": {
+      "link": {
+        "kg": 0.565303625764405,
+        "xyz": [
+          -0.07266620421246393,
+          0.0010144671639912316,
+          -0.0013016501411299319
+        ],
+        "inertia": [
+          0.0005513020093817236,
+          0.002400198666426024,
+          0.0023579928601438795,
+          -7.095458305648168e-06,
+          -8.849769370072364e-06,
+          5.541210945316333e-06
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "meshes": {
+          "graphite": "H_link_graphite",
+          "safety": "H_link_safety",
+          "rubber": "H_link_rubber",
+          "chalk": "H_link_chalk",
+          "light": "H_link_light",
+          "tread": "H_link_tread",
+          "ink": "H_link_ink",
+          "titan": "H_link_titan",
+          "orange": "H_link_orange",
+          "black": "H_link_black",
+          "lamp": "H_link_lamp",
+          "steel": "H_link_steel",
+          "aqua": "H_link_aqua",
+          "lens": "H_link_lens",
+          "ir": "H_link_ir",
+          "gold": "H_link_gold",
+          "ge": "H_link_ge",
+          "alloy": "H_link_alloy"
+        }
+      }
+    },
+    "YP": {
+      "link": {
+        "kg": 0.5752001593842946,
+        "xyz": [
+          0.046054698199959235,
+          -2.0663168640943214e-17,
+          -0.0017121916540377316
+        ],
+        "inertia": [
+          0.00037526958791840354,
+          0.001337505032303661,
+          0.001458045133659329,
+          -3.008704396734174e-19,
+          -1.2167855993053138e-06,
+          5.485195631038663e-20
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "meshes": {
+          "ink": "YP_link_ink",
+          "tread": "YP_link_tread",
+          "graphite": "YP_link_graphite",
+          "safety": "YP_link_safety",
+          "rubber": "YP_link_rubber",
+          "titan": "YP_link_titan",
+          "chalk": "YP_link_chalk",
+          "orange": "YP_link_orange",
+          "steel": "YP_link_steel",
+          "aqua": "YP_link_aqua"
+        }
+      },
+      "left": {
+        "kg": 0.005294364601950867,
+        "xyz": [
+          7.105427357601002e-18,
+          3.552713678800501e-18,
+          7.105427357601002e-18
+        ],
+        "inertia": [
+          2.2362427268264836e-07,
+          3.3695448724527224e-07,
+          2.2362427268265021e-07,
+          -8.805640977582407e-23,
+          2.1979212760925286e-21,
+          -6.315019013731921e-22
+        ],
+        "offset": [
+          0.052000000000000005,
+          -0.019,
+          -0.0315
+        ],
+        "meshes": {
+          "alloy": "wheel_left_alloy",
+          "rubber": "wheel_left_rubber",
+          "orange": "wheel_left_orange"
+        }
+      },
+      "right": {
+        "kg": 0.005294364601950867,
+        "xyz": [
+          7.105427357601002e-18,
+          -7.105427357601002e-18,
+          0.0
+        ],
+        "inertia": [
+          2.236242726826501e-07,
+          3.3695448724527113e-07,
+          2.2362427268264947e-07,
+          -1.8843371274174954e-21,
+          8.074857760220767e-22,
+          1.5128000339617078e-21
+        ],
+        "offset": [
+          0.052000000000000005,
+          0.019,
+          -0.0315
+        ],
+        "meshes": {
+          "alloy": "wheel_right_alloy",
+          "rubber": "wheel_right_rubber",
+          "orange": "wheel_right_orange"
+        }
+      }
+    },
+    "PY+": {
+      "link": {
+        "kg": 0.5851099060722353,
+        "xyz": [
+          0.04615499291764144,
+          -0.00023218436586216687,
+          -0.0012393939980491079
+        ],
+        "inertia": [
+          0.00037187836556266897,
+          0.0014528179671487505,
+          0.00134030330423913,
+          -6.264657475882943e-06,
+          4.226022822901993e-06,
+          1.683758521054804e-07
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "meshes": {
+          "ink": "PY_motor_link_ink",
+          "tread": "PY_motor_link_tread",
+          "graphite": "PY_motor_link_graphite",
+          "safety": "PY_motor_link_safety",
+          "rubber": "PY_motor_link_rubber",
+          "titan": "PY_motor_link_titan",
+          "chalk": "PY_motor_link_chalk",
+          "aqua": "PY_motor_link_aqua",
+          "steel": "PY_motor_link_steel"
+        }
+      },
+      "axle": {
+        "kg": 0.026783639851332346,
+        "xyz": [
+          7.3213512834513496e-09,
+          2.3957245011852467e-09,
+          3.959350330262624e-09
+        ],
+        "inertia": [
+          1.3547806189071724e-05,
+          2.454625256294723e-06,
+          1.3547806900901802e-05,
+          -5.769651255860708e-13,
+          -4.794890764522748e-13,
+          -3.269053984086325e-13
+        ],
+        "offset": [
+          0.052000000000000005,
+          0.0,
+          -0.027
+        ],
+        "meshes": {
+          "steel": "wheel_axle_steel",
+          "graphite": "wheel_axle_graphite",
+          "tread": "wheel_axle_tread",
+          "orange": "wheel_axle_orange"
+        }
+      }
+    },
+    "YY": {
+      "link": {
+        "kg": 0.5752001593842946,
+        "xyz": [
+          0.046054698199959235,
+          -2.1481974783542073e-17,
+          -0.0017121916540377314
+        ],
+        "inertia": [
+          0.0003752695879184037,
+          0.0014312644207133908,
+          0.0013642857452495995,
+          -2.6745272663220018e-19,
+          -1.2167855993053097e-06,
+          2.0483614804334137e-20
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "meshes": {
+          "ink": "YY_link_ink",
+          "tread": "YY_link_tread",
+          "graphite": "YY_link_graphite",
+          "safety": "YY_link_safety",
+          "rubber": "YY_link_rubber",
+          "titan": "YY_link_titan",
+          "chalk": "YY_link_chalk",
+          "orange": "YY_link_orange",
+          "steel": "YY_link_steel",
+          "aqua": "YY_link_aqua"
+        }
+      },
+      "left": {
+        "kg": 0.005294364601950867,
+        "xyz": [
+          7.105427357601002e-18,
+          3.552713678800501e-18,
+          7.105427357601002e-18
+        ],
+        "inertia": [
+          2.2362427268264836e-07,
+          3.3695448724527224e-07,
+          2.2362427268265021e-07,
+          -8.805640977582407e-23,
+          2.1979212760925286e-21,
+          -6.315019013731921e-22
+        ],
+        "offset": [
+          0.052000000000000005,
+          -0.019,
+          -0.0315
+        ],
+        "meshes": {
+          "alloy": "wheel_left_alloy",
+          "rubber": "wheel_left_rubber",
+          "orange": "wheel_left_orange"
+        }
+      },
+      "right": {
+        "kg": 0.005294364601950867,
+        "xyz": [
+          7.105427357601002e-18,
+          -7.105427357601002e-18,
+          0.0
+        ],
+        "inertia": [
+          2.236242726826501e-07,
+          3.3695448724527113e-07,
+          2.2362427268264947e-07,
+          -1.8843371274174954e-21,
+          8.074857760220767e-22,
+          1.5128000339617078e-21
+        ],
+        "offset": [
+          0.052000000000000005,
+          0.019,
+          -0.0315
+        ],
+        "meshes": {
+          "alloy": "wheel_right_alloy",
+          "rubber": "wheel_right_rubber",
+          "orange": "wheel_right_orange"
+        }
+      }
+    },
+    "PY": {
+      "link": {
+        "kg": 0.5752001593842946,
+        "xyz": [
+          0.046054698199959235,
+          -0.00023618451802539335,
+          -0.0014760071360123176
+        ],
+        "inertia": [
+          0.000375670629012667,
+          0.0014571626627618843,
+          0.0013387885442953697,
+          -6.251032100759267e-06,
+          5.034246501454283e-06,
+          2.0052054713189864e-07
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "meshes": {
+          "ink": "PY_link_ink",
+          "tread": "PY_link_tread",
+          "graphite": "PY_link_graphite",
+          "safety": "PY_link_safety",
+          "rubber": "PY_link_rubber",
+          "titan": "PY_link_titan",
+          "chalk": "PY_link_chalk",
+          "orange": "PY_link_orange",
+          "steel": "PY_link_steel",
+          "aqua": "PY_link_aqua"
+        }
+      },
+      "left": {
+        "kg": 0.005294364601950867,
+        "xyz": [
+          7.105427357601002e-18,
+          3.552713678800501e-18,
+          7.105427357601002e-18
+        ],
+        "inertia": [
+          2.2362427268264836e-07,
+          3.3695448724527224e-07,
+          2.2362427268265021e-07,
+          -8.805640977582407e-23,
+          2.1979212760925286e-21,
+          -6.315019013731921e-22
+        ],
+        "offset": [
+          0.052000000000000005,
+          -0.019,
+          -0.0315
+        ],
+        "meshes": {
+          "alloy": "wheel_left_alloy",
+          "rubber": "wheel_left_rubber",
+          "orange": "wheel_left_orange"
+        }
+      },
+      "right": {
+        "kg": 0.005294364601950867,
+        "xyz": [
+          7.105427357601002e-18,
+          -7.105427357601002e-18,
+          0.0
+        ],
+        "inertia": [
+          2.236242726826501e-07,
+          3.3695448724527113e-07,
+          2.2362427268264947e-07,
+          -1.8843371274174954e-21,
+          8.074857760220767e-22,
+          1.5128000339617078e-21
+        ],
+        "offset": [
+          0.052000000000000005,
+          0.019,
+          -0.0315
+        ],
+        "meshes": {
+          "alloy": "wheel_right_alloy",
+          "rubber": "wheel_right_rubber",
+          "orange": "wheel_right_orange"
+        }
+      }
+    },
+    "YY+": {
+      "link": {
+        "kg": 0.5851099060722353,
+        "xyz": [
+          0.04615499291764144,
+          -1.5169330724278733e-13,
+          -0.0014715783637596212
+        ],
+        "inertia": [
+          0.0003715416138539451,
+          0.0014269845579199373,
+          0.001365799961759219,
+          5.083249238202469e-16,
+          -2.038634653489871e-06,
+          -2.2564344143161107e-15
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "meshes": {
+          "ink": "YY_motor_link_ink",
+          "tread": "YY_motor_link_tread",
+          "graphite": "YY_motor_link_graphite",
+          "safety": "YY_motor_link_safety",
+          "rubber": "YY_motor_link_rubber",
+          "titan": "YY_motor_link_titan",
+          "chalk": "YY_motor_link_chalk",
+          "aqua": "YY_motor_link_aqua",
+          "steel": "YY_motor_link_steel"
+        }
+      },
+      "axle": {
+        "kg": 0.026783639851332346,
+        "xyz": [
+          7.3213512834513496e-09,
+          2.3957245011852467e-09,
+          3.959350330262624e-09
+        ],
+        "inertia": [
+          1.3547806189071724e-05,
+          2.454625256294723e-06,
+          1.3547806900901802e-05,
+          -5.769651255860708e-13,
+          -4.794890764522748e-13,
+          -3.269053984086325e-13
+        ],
+        "offset": [
+          0.052000000000000005,
+          0.0,
+          -0.027
+        ],
+        "meshes": {
+          "steel": "wheel_axle_steel",
+          "graphite": "wheel_axle_graphite",
+          "tread": "wheel_axle_tread",
+          "orange": "wheel_axle_orange"
+        }
+      }
+    },
+    "YP+": {
+      "link": {
+        "kg": 0.5851099060722353,
+        "xyz": [
+          0.04615499291764144,
+          -1.5169250230440082e-13,
+          -0.0014715783637596215
+        ],
+        "inertia": [
+          0.000371541613853945,
+          0.0013332251695102073,
+          0.0014595593501689488,
+          5.08293573897589e-16,
+          -2.0386346534898727e-06,
+          -2.2564001500580133e-15
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "meshes": {
+          "ink": "YP_motor_link_ink",
+          "tread": "YP_motor_link_tread",
+          "graphite": "YP_motor_link_graphite",
+          "safety": "YP_motor_link_safety",
+          "rubber": "YP_motor_link_rubber",
+          "titan": "YP_motor_link_titan",
+          "chalk": "YP_motor_link_chalk",
+          "aqua": "YP_motor_link_aqua",
+          "steel": "YP_motor_link_steel"
+        }
+      },
+      "axle": {
+        "kg": 0.026783639851332346,
+        "xyz": [
+          7.3213512834513496e-09,
+          2.3957245011852467e-09,
+          3.959350330262624e-09
+        ],
+        "inertia": [
+          1.3547806189071724e-05,
+          2.454625256294723e-06,
+          1.3547806900901802e-05,
+          -5.769651255860708e-13,
+          -4.794890764522748e-13,
+          -3.269053984086325e-13
+        ],
+        "offset": [
+          0.052000000000000005,
+          0.0,
+          -0.027
+        ],
+        "meshes": {
+          "steel": "wheel_axle_steel",
+          "graphite": "wheel_axle_graphite",
+          "tread": "wheel_axle_tread",
+          "orange": "wheel_axle_orange"
+        }
+      }
+    },
+    "T": {
+      "link": {
+        "kg": 0.5147453134221807,
+        "xyz": [
+          0.04039091275931028,
+          -2.3116731208136264e-17,
+          -0.0018837279674727555
+        ],
+        "inertia": [
+          0.00026056800820190777,
+          0.0013046467675070774,
+          0.0013086333906903494,
+          -2.1201724272485735e-19,
+          1.0048620851690064e-05,
+          -1.0560405860066602e-17
+        ],
+        "offset": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "meshes": {
+          "ink": "T_link_ink",
+          "tread": "T_link_tread",
+          "graphite": "T_link_graphite",
+          "orange": "T_link_orange",
+          "rubber": "T_link_rubber",
+          "light": "T_link_light",
+          "steel": "T_link_steel",
+          "fin": "T_link_fin",
+          "safety": "T_link_safety",
+          "titan": "T_link_titan"
+        }
+      }
+    }
+  }
+}

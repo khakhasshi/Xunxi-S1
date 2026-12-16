@@ -1,20 +1,28 @@
 # 寻息 S1 · 地震搜救用两栖仿生蛇
 
-**简体中文** · [English](README.en.md) · [下载完整项目](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.1.0/Xunxi-S1-v0.1.0.zip) · [版本记录](CHANGELOG.md) · [参与设计](CONTRIBUTING.md)
+**简体中文** · [English](README.en.md) · [下载完整项目 v0.2.0](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/Xunxi-S1-v0.2.0.zip) · [版本记录](CHANGELOG.md) · [参与设计](CONTRIBUTING.md)
 
 [![寻息 S1：前端双光探头、15 个关节和垂直尾鳍的 FreeCAD 设计渲染](docs/media/cover.jpg)](S1_总览.jpg)
 
 **寻息 S1（Xunxi S1）** 是一套开源机械概念设计，探索如何把采气、摄像和拾音探头送入地震废墟中的狭缝与积水区。窄缝里，蛇身可以收直，靠四对主动轮牵引；空间足够时，关节依次侧摆。浅水方案采用可拆浮力鞍和柔性尾鳍，供电与数据回传通过尾缆连接岸端。
 
-**当前阶段：v0.1.0 · 机械设计 Rev A。** 已完成三维装配、运动学演示与离散几何检查。尚无实体样机的防水、牵引、游动或幸存者探测数据。本仓库提供 CAD、设计源代码和检查工具，未包含实机控制固件。
+**[v0.2.0](https://github.com/khakhasshi/Xunxi-S1/releases/tag/v0.2.0)** 新增整蛇动力学仿真、前段数字试验台和 [42 项标准件选型记录](docs/standard-parts.md)。整蛇仍采用 Rev A 的 15 关节结构。仿真使用估算的质量和轮地参数，尚无实体样机的牵引、防水、游动或探测性能数据。
+
+| [MuJoCo · 整蛇陆地仿真](simulation/README.md) | [Rev B1 · 前段综合试验台](RevB/README.md) |
+| :--- | :--- |
+| [![三种陆地姿态同步对比](simulation/results/gaits.png)](simulation/README.md) | [![单俯仰关节、轮驱和探头台架](RevB/S1_B1_总成.jpg)](RevB/README.md) |
+| 用 Python 控制 15 个关节和 4 根轮轴。13 组工况，比较速度、侧摆占宽、轮载与起步转矩。 | 用一个俯仰关节、一对驱动轮和双阀探头验证接口。含三轴传动、五件试配片与测量记录表。 |
+| [独立仿真包](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/Xunxi-S1-MuJoCo-v0.2.0.zip) · [29 秒对照视频](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/S1_gaits.mp4) · [四页报告](simulation/results/S1_land_report.pdf) | [独立台架包](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/Xunxi-S1-RevB1-v0.2.0.zip) · [原生装配](RevB/Xunxi_S1_RevB.FCStd) · [首件手册](RevB/B1_首件试验手册.pdf) |
 
 ## 从这里开始
 
 | 你想做什么 | 打开哪个文件 |
 | --- | --- |
-| 先看运动和拆解 | [28 秒无声演示](S1_机构演示.mp4) · [在线下载 MP4](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.1.0/S1-motion.mp4) |
+| 先看运动和拆解 | [28 秒无声演示](S1_机构演示.mp4) · [在线下载 MP4](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/S1-motion.mp4) |
+| 复现普通硬地仿真 | [运行说明](simulation/README.md) · [MJCF 模型](simulation/model/S1_land.xml) · [控制器](simulation/land.py) · [13 组工况结果](simulation/results/comparison.csv) |
+| 核对样件与接口 | [询价表](工程资料/标准件/S1_标准件选型与询价.xlsx) · [B1 台架记录](RevB/B1_收货与台架记录.xlsx) · [五件试配片 STL](RevB/试件/S1_B1_gauges.stl) |
 | 查尺寸、机构与传感布局 | [六页中文图册](S1_设计图册.pdf) · A3 横向，含带尺寸的矢量投影及探头分解图 |
-| 调整姿态和查看内部 | [原生 FreeCAD 装配](Xunxi_S1.FCStd) · [直接下载 FCStd](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.1.0/Xunxi_S1.FCStd) |
+| 调整姿态和查看内部 | [原生 FreeCAD 装配](Xunxi_S1.FCStd) · [直接下载 FCStd](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/Xunxi_S1.FCStd) |
 | 导入其他 CAD | [STEP 装配](工程资料/Xunxi_S1.step) · 直列、含水用鞍，保留实体，姿态固定 |
 | 查看二维线图 | [DXF 投影](工程资料/S1_orthographic_mm.dxf) · 1:1，单位 mm，TechDraw 消隐，曲线离散化 |
 | 对照零件编号和数量 | [分组 BOM](工程资料/S1_BOM.csv) · 125 个功能件号，含简化件与占位件 |
@@ -36,7 +44,7 @@
 
 ![上排为陆地侧向行波，下排为装鞍后逐渐加大尾部摆幅的浅水行波](docs/media/gaits.gif)
 
-上排为陆地侧摆，下排为浅水摆尾。画面跟随机身，显示关节角的变化；速度、地面牵引和水动力需要另行测量。
+上排为陆地侧摆，下排为浅水摆尾。这张动图演示关节角的变化。[MuJoCo 陆地仿真](simulation/README.md)通过轮地接触求解自由机身的运动。在水平硬地、无尾缆拖曳的模型中，直列轮驱、22° 纯侧摆和轮驱辅助侧摆的前向均速分别为 **0.209、0.192、0.193 m/s**。统计窗口为启动后的三个周期，详见[仿真曲线](simulation/results/overview.png)。
 
 ## 在 FreeCAD 中操作
 

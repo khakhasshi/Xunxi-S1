@@ -4,10 +4,17 @@
 *.yml text eol=lf
 *.cff text eol=lf
 *.FCStd binary linguist-generated=true
+*.stl binary linguist-generated=true
+*.xlsx binary linguist-generated=true
 *.step -text -diff linguist-generated=true
 *.dxf -text -diff linguist-generated=true
 *.csv -text whitespace=cr-at-eol
 *.mp4 binary
+*.npz binary linguist-generated=true
+*.png binary
+*.command text eol=lf
+simulation/model/S1_land.xml text eol=lf linguist-generated=true
+simulation/results/*.csv linguist-generated=true
 *.pdf binary
 *.jpg binary
 *.gif binary

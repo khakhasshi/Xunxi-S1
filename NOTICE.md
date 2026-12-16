@@ -11,8 +11,14 @@ Source and notices: <https://github.com/khakhasshi/Xunxi-S1>
 | 对象 / Work | 范围 / Scope | 许可证 / Terms |
 | --- | --- | --- |
 | 机械设计 / Hardware | `Xunxi_S1.FCStd`, `工程资料/` (STEP, DXF, BOM), and the mechanical designs and dimensions expressed in the CAD generators | [CERN-OHL-P-2.0](LICENSES/CERN-OHL-P-2.0.txt) |
-| 软件 / Software | Python source in `design/`, scripts, and code examples, as software | [MIT](LICENSE) |
+| 软件 / Software | Python source in `design/` and `simulation/`, scripts and code examples, as software | [MIT](LICENSE) |
 | 说明与媒体 / Documentation and media | Original prose, rendered images, animations, video, PDF booklet, and `docs/media/` | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+
+These scopes also apply within `RevB/`: original mechanical CAD, fit coupons, part schedules and dimensions are hardware source; the guide, motion study and documentation are media. The local `dist/` workspace contains third-party materials outside these licences and is not part of the distributable package.
+
+In `simulation/`, the original Rev A geometry, meshes and mechanical parameters in `model/` follow the hardware licence, the Python generators, controllers and launch scripts follow the software licence, and the simulation reports, numerical outputs and rendered media follow the documentation licence.
+
+`工程资料/标准件/` contains project-authored selection notes, a workbook and numerical fit summaries under the documentation licence. Product names and links identify the sources. The original supplier CAD files, datasheets and local assemblies embedding them are not distributed or relicensed here.
 
 ## Hardware notice · 硬件声明
 

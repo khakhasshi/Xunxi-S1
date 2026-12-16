@@ -7,13 +7,13 @@ centroid, without assuming any measured propulsion speed or drag coefficients.
 import FreeCAD as App
 from pathlib import Path
 from functools import lru_cache
-from math import pi,cos,sin,radians
+from math import sin,radians
 from time import monotonic
 import sys,glob,gzip,json
 import av
 import numpy as np
-from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageOps
-import vtkmodules.vtkRenderingOpenGL2
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
+import vtkmodules.vtkRenderingOpenGL2  # noqa: F401 - register the OpenGL rendering backend
 from vtkmodules.vtkRenderingCore import (vtkRenderer,vtkRenderWindow,vtkActor,vtkLight,
         vtkPolyDataMapper,vtkWindowToImageFilter)
 from vtkmodules.vtkCommonCore import vtkPoints
@@ -38,7 +38,7 @@ def smooth(t):
 
 
 class Rig:
-    def __init__(self):
+    def __init__(self,model=None):
         self.ren=r=vtkRenderer();self.window=w=vtkRenderWindow()
         w.SetOffScreenRendering(True);w.SetAlphaBitPlanes(1);w.SetMultiSamples(4)
         w.SetSize(1860,660);w.AddRenderer(r)
@@ -56,7 +56,8 @@ class Rig:
         self.snap.ReadFrontBufferOff();self.snap.ShouldRerenderOff()
         self.cam=r.GetActiveCamera();self.cam.ParallelProjectionOn()
         self.entries=[]
-        with gzip.open(TEMP/'model.json.gz','rt',encoding='utf8') as src:model=json.load(src)
+        if model is None:
+            with gzip.open(TEMP/'model.json.gz','rt',encoding='utf8') as src:model=json.load(src)
         meshes={}
         for kind,geom in model['geom'].items():
             for g in geom:

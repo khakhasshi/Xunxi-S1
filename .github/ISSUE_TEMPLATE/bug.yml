@@ -1,5 +1,5 @@
 name: 模型或工具问题 · Bug
-description: Report a reproducible CAD, export, or script problem.
+description: Report a reproducible CAD, export, simulation or script problem.
 title: "[Bug] "
 labels: [bug]
 body:
@@ -7,14 +7,14 @@ body:
     id: environment
     attributes:
       label: 版本与环境 / Revision and environment
-      placeholder: v0.1.0, FreeCAD 26.3, macOS, Apple Silicon
+      placeholder: v0.2.0, FreeCAD 26.3 or MuJoCo 3.17.0, macOS, Apple Silicon
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
       label: 复现步骤 / Steps to reproduce
-      description: Include the file, part IDs, Mode, Phase or command where relevant.
+      description: Include the file, part IDs, Mode, Phase, simulation case or command where relevant.
     validations:
       required: true
   - type: textarea

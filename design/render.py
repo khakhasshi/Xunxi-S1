@@ -10,8 +10,6 @@ TEMP=ROOT/'.build'
 VIEWS=TEMP/'views'
 VIEWS.mkdir(exist_ok=True)
 U=.01
-with gzip.open(TEMP/'model.json.gz','rt',encoding='utf8') as src:
-    model=json.load(src)
 
 
 def srgb(h):
@@ -285,6 +283,8 @@ def render(shot,opt):
 
 
 if __name__=='__main__':
+    with gzip.open(TEMP/'model.json.gz','rt',encoding='utf8') as src:
+        model=json.load(src)
     cli=argparse.ArgumentParser()
     cli.add_argument('shots',nargs='+')
     cli.add_argument('--scale',type=float,default=1.)

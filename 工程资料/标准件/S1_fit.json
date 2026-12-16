@@ -1,0 +1,39 @@
+{
+  "parts": {
+    "RM_WHJ03": {"label": "RealMan · WHJ03-M-D33-100-N", "xyz_mm": [49.3609, 44.0, 44.0], "solids": 1},
+    "Pololu_3042": {"label": "Pololu · 3042 / 150:1 HPCB 12V", "xyz_mm": [12.0, 10.0, 36.2], "solids": 1},
+    "Pololu_5219": {"label": "Pololu · 5219 / 侧插编码器", "xyz_mm": [42.0, 14.5, 13.6], "solids": 1},
+    "Pololu_4036": {"label": "Pololu · 4036 / DRV8876", "xyz_mm": [15.24, 17.78, 2.816], "solids": 1},
+    "KNF_NMP03S": {"label": "KNF · NMP 03 KPDC-S", "xyz_mm": [21.3, 32.1111, 12.9222], "solids": 17},
+    "LEE_LFN_Flange": {"label": "Lee · LFN 双向隔离阀（系列外形）", "xyz_mm": [13.0556, 7.239, 40.64], "solids": 1},
+    "LEE_LHD_Ported": {"label": "Lee · LHD 管接式（系列外形）", "xyz_mm": [7.4676, 12.9286, 31.1656], "solids": 1},
+    "LEE_LHD_PlugIn": {"label": "Lee · LHD 插装式（系列外形）", "xyz_mm": [7.1374, 7.1374, 27.178], "solids": 1},
+    "BR_Bar02_R2": {"label": "Blue Robotics · Bar02 R2（完整带线）", "xyz_mm": [16.0, 307.6, 16.0], "solids": 13, "rigid_mm": [16.0, 32.0, 16.0]},
+    "BR_WLP_M10_7p5": {"label": "Blue Robotics · WetLink M10 7.5", "xyz_mm": [16.0, 45.0, 16.0], "solids": 3},
+    "ruthex_M2": {"label": "ruthex · RX-M2x4", "xyz_mm": [3.5999, 3.5999, 4.0], "solids": 1},
+    "ruthex_M2p5": {"label": "ruthex · RX-M2.5x5.7", "xyz_mm": [4.5991, 4.5974, 5.7], "solids": 1},
+    "ruthex_M3": {"label": "ruthex · RX-M3x5.7", "xyz_mm": [4.5991, 4.5974, 5.7], "solids": 1}
+  },
+  "intersections_mm3": {
+    "WHJ03_replace_D02_D03": {"J01": 1183.213, "J02": 1633.897, "J03": 7117.436, "D04": 4246.671},
+    "3042_replace_K03_K04": {"K02": 44.266, "K05": 22.844},
+    "5219_replace_K03_K04": {"K02": 44.266, "K05": 22.844, "B13": 124.962},
+    "3042_raise_5": {"K02": 31.46, "B13": 4.359},
+    "4036_replace_positive_K10_K11": {},
+    "NMP03S_at_G07": {"G08": 34.317, "G12": 31.542},
+    "LFN_at_G04": {"G03": 58.583, "G05": 325.596, "G12": 135.227},
+    "new_air_GSS_approx": {},
+    "new_air_Pump": {},
+    "new_air_Inlet": {},
+    "new_air_Outlet": {}
+  },
+  "air_gaps_mm": {
+    "GSS_approx / Pump": 19.744,
+    "GSS_approx / Inlet": 6.38,
+    "GSS_approx / Outlet": 8.487,
+    "Pump / Inlet": 11.936,
+    "Pump / Outlet": 11.919,
+    "Inlet / Outlet": 36.786
+  },
+  "shaft_gap_after_lift_mm": 0.57
+}

@@ -4,6 +4,8 @@
 
 以下是设计文件的检查记录。实体相交、运动学和体积计算均基于名义 CAD；尚无样机实测数据。The following results describe the model. They are not measurements of a physical robot.
 
+其他验证记录 / Related studies: [Rev A 多刚体动力学 / Ground dynamics](../simulation/README.md) · [Rev B1 单关节试验台 / Bench CAD](../RevB/README.md) · [标准件试放 / Candidate fit studies](standard-parts.md)。三项研究使用各自的输入与假设；下文的 Rev A 静力矩初筛取值与整蛇惯量模型、B1 头舱质量预算不同。
+
 ## Geometry · 模型检查
 
 | 项目 / Check | Rev A result | Interpretation |

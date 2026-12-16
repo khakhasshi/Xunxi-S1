@@ -1,0 +1,11 @@
+{
+  "moving_budget_g": 648.89,
+  "x_mm": -98.182,
+  "z_mm": -0.594,
+  "horizontal_Nm": 0.625,
+  "at_28_Nm": 0.5536,
+  "peak_Nm": 0.625,
+  "peak_deg": 0.3,
+  "twice_static_Nm": 1.25,
+  "assumptions": "No rotor mass, drag, acceleration, impact or thermal derating."
+}

@@ -1,20 +1,28 @@
 # Xunxi S1 · Amphibious search-and-rescue snake robot
 
-[简体中文](README.md) · **English** · [Download the complete project](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.1.0/Xunxi-S1-v0.1.0.zip) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
+[简体中文](README.md) · **English** · [Download v0.2.0](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/Xunxi-S1-v0.2.0.zip) · [Changelog](CHANGELOG.md) · [Contribute](CONTRIBUTING.md)
 
 [![Xunxi S1, a 15-joint rescue snake concept shown in an S-shaped pose](docs/media/cover.jpg)](S1_总览.jpg)
 
 **Xunxi S1 (寻息 S1)** is an open hardware design for carrying an air sampler, cameras and microphones into narrow voids in earthquake rubble. Four driven wheel pairs provide a way to move when the body has too little room to undulate. In shallow water, the proposed propulsion system uses a travelling body wave, a flexible vertical fin and removable flotation saddles. A tail tether would carry power, data and a separate recovery line.
 
-**v0.1.0 · Mechanical concept, revision A.** The release includes an articulated CAD model, its Python generators, geometry checks and a kinematic study. No physical prototype, field measurements or embedded control firmware are included. Traction, watertightness, swimming and sensing performance remain unverified.
+**[v0.2.0](https://github.com/khakhasshi/Xunxi-S1/releases/tag/v0.2.0)** adds full-body ground dynamics, a digital bench assembly and a [42-item component study](docs/standard-parts.md). The full-length robot is still revision A. The simulations use estimated mass and contact parameters. Traction, watertightness, swimming and sensing remain unverified on hardware.
+
+| [MuJoCo · Full-body ground dynamics](simulation/README.md) | [Rev B1 · Front-end bench assembly](RevB/README.md) |
+| :--- | :--- |
+| [![Three gaits on a shared distance scale](simulation/results/gaits.png)](simulation/README.md) | [![Digital bench with a pitch joint, powered axle and sensing head](RevB/S1_B1_总成.jpg)](RevB/README.md) |
+| Drive 15 joints and four axles in Python. Compare speed, swept width, wheel loads and startup torque across 13 runs. | Inspect a single pitch joint, a parallel-shaft wheel drive and a two-valve sensing head. Includes five fit coupons and a bench log. |
+| [Simulation ZIP](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/Xunxi-S1-MuJoCo-v0.2.0.zip) · [29 s comparison](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/S1_gaits.mp4) · [Report](simulation/results/S1_land_report.pdf) | [Bench ZIP](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/Xunxi-S1-RevB1-v0.2.0.zip) · [FreeCAD](RevB/Xunxi_S1_RevB.FCStd) · [Illustrated guide](RevB/B1_首件试验手册.pdf) |
 
 ## Choose a starting point
 
 | Goal | File |
 | --- | --- |
-| See how it moves | [28-second silent animation](S1_机构演示.mp4) · [Download MP4](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.1.0/S1-motion.mp4) |
+| See how it moves | [28-second silent animation](S1_机构演示.mp4) · [Download MP4](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/S1-motion.mp4) |
+| Reproduce the simulations | [Quick start](simulation/README.md) · [MJCF](simulation/model/S1_land.xml) · [Controller](simulation/land.py) · [Comparison CSV](simulation/results/comparison.csv) |
+| Evaluate parts and interfaces | [Selection workbook](工程资料/标准件/S1_标准件选型与询价.xlsx) · [Bench log](RevB/B1_收货与台架记录.xlsx) · [Five coupons](RevB/试件/S1_B1_gauges.stl) |
 | Inspect dimensions and exploded views | [Six-page A3 design booklet](S1_设计图册.pdf) (Chinese) |
-| Pose the assembly | [Native FreeCAD file](Xunxi_S1.FCStd) · [Direct FCStd download](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.1.0/Xunxi_S1.FCStd) |
+| Pose the assembly | [Native FreeCAD file](Xunxi_S1.FCStd) · [Direct FCStd download](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/Xunxi_S1.FCStd) |
 | Import into another CAD system | [STEP](工程资料/Xunxi_S1.step) — straight, flotation saddles fitted, fixed pose |
 | Examine orthographic projections | [DXF](工程资料/S1_orthographic_mm.dxf) — 1:1 in mm; hidden lines removed, curves discretized |
 | Look up part numbers | [Grouped BOM](工程资料/S1_BOM.csv) — 125 functional IDs, including simplified envelopes |
@@ -36,7 +44,7 @@
 
 ![Land wave above, growing-amplitude water wave below](docs/media/gaits.gif)
 
-The upper row shows the land gait; the lower row shows the shallow-water gait. The view follows the body. No forward speed, ground contact forces or hydrodynamics are simulated.
+This animation shows joint motion on land (top) and in shallow water (bottom). The [MuJoCo study](simulation/README.md) lets wheel contact propel a free-floating robot on a level floor without tether drag. Over three cycles after startup, mean forward speeds were **0.209, 0.192 and 0.193 m/s** for straight rolling, 22° undulation with coasting wheels, and wheel-assisted undulation, respectively. [Comparison plots](simulation/results/overview.png)
 
 ## Using the FreeCAD assembly
 

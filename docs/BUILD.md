@@ -6,6 +6,17 @@
 
 To pose the model, open the FCStd directly. Use a separate working copy for rebuilding: the scripts regenerate the named outputs relative to the project root. The commands below match the tested **macOS / Apple Silicon** setup. Other platforms need equivalent paths, compatible FreeCAD Python bindings and, for publishing, substitute fonts or render devices.
 
+## 按任务选择环境 / Choose an environment
+
+| 任务 / Task | 入口与依赖 / Entry point and dependencies |
+| --- | --- |
+| [整蛇陆地仿真 / Ground dynamics](../simulation/README.md) | 普通 Python 3.12；按 `simulation/requirements.txt` 安装。自带 MJCF 和网格，可直接运行 `python simulation/run.py --case land`。FreeCAD is only needed to regenerate the CAD-derived meshes and inertia. |
+| [Rev B1 数字试验台 / Bench assembly](../RevB/README.md) | 使用下表 FreeCAD 环境和 Shapely 2.1.2，运行 `design/build_b.py`。The public build uses original geometry and does not require supplier STEP files. |
+| [标准件及台架工作簿 / Workbooks](standard-parts.md) | 普通 Python + XlsxWriter 3.3.6。`design/catalog_sheet.py` 和 `design/bench_b.py` 使用项目内的 CSV、JSON。 |
+| Rev A 参数化整蛇 / Parametric full assembly | 下文为 FreeCAD、TechDraw、Blender 与运动学演示的重建步骤。Use the steps below. |
+
+请在不同终端运行普通 Python 和 FreeCAD 的解释器，避免 `PYTHONPATH` 混用。Use a fresh shell for standard Python after working with the FreeCAD bindings.
+
 ## 1. 环境 / Environment
 
 | 工具 / Tool | Tested version | 用途 / Purpose |
@@ -21,7 +32,7 @@ git clone https://github.com/khakhasshi/Xunxi-S1.git
 cd Xunxi-S1
 ```
 
-若需复现首个发布版本，在新克隆中运行 `git switch --detach v0.1.0`。Use `git switch --detach v0.1.0` in the new clone to reproduce revision A.
+复现本次发布用 `git switch --detach v0.2.0`。仅复现首个整蛇机械概念版本时使用 `v0.1.0`。Check out `v0.2.0` in the new clone for this release, or `v0.1.0` for the first mechanical concept release.
 
 ## 2. CAD 与检查 / CAD and geometry checks
 

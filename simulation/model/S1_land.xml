@@ -1,0 +1,667 @@
+<mujoco model="Xunxi S1 / dry ground">
+  <compiler angle="degree" meshdir="meshes" inertiafromgeom="false" autolimits="true" balanceinertia="false" />
+  <option timestep="0.001" gravity="0 0 -9.81" solver="Newton" integrator="implicitfast" cone="elliptic" iterations="35" tolerance="1e-9" impratio="5" jacobian="dense" />
+  <statistic center="0 0 0.04" extent="2.1" meansize=".045" />
+  <visual>
+    <global azimuth="90" elevation="-61" offwidth="1920" offheight="1080" fovy="32" />
+    <quality shadowsize="2048" offsamples="4" numslices="36" numstacks="18" />
+    <map znear="0.005" zfar="30" shadowscale="1.5" />
+    <headlight ambient=".38 .40 .42" diffuse=".44 .44 .44" specular=".16 .16 .16" />
+  </visual>
+  <default>
+    <geom solref=".005 1" solimp=".92 .985 .0006" density="0" condim="3" friction=".32 .0002 .00001" group="3" contype="4" conaffinity="5" rgba=".7 .2 .08 0" />
+    <default class="tire">
+      <geom type="cylinder" euler="90 0 0" condim="6" priority="2" solref=".012 1" solimp=".02 .97 .0008 .5 2" friction="0.7 0.00025 0.0001" contype="2" conaffinity="1" />
+    </default>
+    <default class="appearance">
+      <geom type="mesh" contype="0" conaffinity="0" group="2" rgba=".5 .5 .5 1" />
+    </default>
+  </default>
+  <asset>
+    <texture name="tile" type="2d" builtin="checker" mark="edge" width="512" height="512" rgb1=".55 .60 .63" rgb2=".535 .585 .615" markrgb=".39 .455 .49" />
+    <material name="hard_floor" texture="tile" texuniform="true" texrepeat="2 2" reflectance="0" specular="0.025" shininess="0.1" />
+    <material name="safety" rgba="1 0.572549019608 0.0823529411765 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="orange" rgba="0.980392156863 0.345098039216 0.0862745098039 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="signal" rgba="1 0.717647058824 0.180392156863 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="chalk" rgba="0.937254901961 0.960784313725 0.937254901961 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="ink" rgba="0.0901960784314 0.137254901961 0.192156862745 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="graphite" rgba="0.16862745098 0.23137254902 0.286274509804 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="titan" rgba="0.325490196078 0.4 0.450980392157 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="steel" rgba="0.666666666667 0.745098039216 0.780392156863 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="alloy" rgba="0.470588235294 0.560784313725 0.611764705882 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="rubber" rgba="0.0745098039216 0.109803921569 0.141176470588 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="tread" rgba="0.137254901961 0.188235294118 0.227450980392 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="black" rgba="0.0274509803922 0.0509803921569 0.0823529411765 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="aqua" rgba="0.105882352941 0.772549019608 0.764705882353 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="light" rgba="0.321568627451 0.960784313725 0.886274509804 1" specular="0.25" shininess="0.34" emission="0.55" />
+    <material name="lamp" rgba="0.894117647059 0.988235294118 1 1" specular="0.25" shininess="0.34" emission="0.55" />
+    <material name="blue" rgba="0.0235294117647 0.352941176471 0.549019607843 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="lens" rgba="0.0313725490196 0.18431372549 0.329411764706 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="ge" rgba="0.317647058824 0.219607843137 0.313725490196 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="ir" rgba="0.729411764706 0.392156862745 0.278431372549 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="gold" rgba="0.870588235294 0.674509803922 0.313725490196 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="pcb" rgba="0.0666666666667 0.474509803922 0.419607843137 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="foam" rgba="0.745098039216 0.796078431373 0.819607843137 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="fin" rgba="0.113725490196 0.333333333333 0.36862745098 1" specular="0.25" shininess="0.34" emission="0" />
+    <material name="hose" rgba="0.16862745098 0.803921568627 0.701960784314 1" specular="0.25" shininess="0.34" emission="0" />
+    <mesh name="H_link_alloy" file="H_link_alloy.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_aqua" file="H_link_aqua.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_black" file="H_link_black.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_chalk" file="H_link_chalk.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_ge" file="H_link_ge.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_gold" file="H_link_gold.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_graphite" file="H_link_graphite.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_ink" file="H_link_ink.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_ir" file="H_link_ir.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_lamp" file="H_link_lamp.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_lens" file="H_link_lens.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_light" file="H_link_light.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_orange" file="H_link_orange.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_rubber" file="H_link_rubber.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_safety" file="H_link_safety.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_steel" file="H_link_steel.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_titan" file="H_link_titan.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="H_link_tread" file="H_link_tread.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_link_aqua" file="PY_link_aqua.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_link_chalk" file="PY_link_chalk.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_link_graphite" file="PY_link_graphite.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_link_ink" file="PY_link_ink.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_link_orange" file="PY_link_orange.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_link_rubber" file="PY_link_rubber.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_link_safety" file="PY_link_safety.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_link_steel" file="PY_link_steel.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_link_titan" file="PY_link_titan.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_link_tread" file="PY_link_tread.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_motor_link_aqua" file="PY_motor_link_aqua.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_motor_link_chalk" file="PY_motor_link_chalk.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_motor_link_graphite" file="PY_motor_link_graphite.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_motor_link_ink" file="PY_motor_link_ink.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_motor_link_rubber" file="PY_motor_link_rubber.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_motor_link_safety" file="PY_motor_link_safety.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_motor_link_steel" file="PY_motor_link_steel.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_motor_link_titan" file="PY_motor_link_titan.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="PY_motor_link_tread" file="PY_motor_link_tread.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="T_link_fin" file="T_link_fin.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="T_link_graphite" file="T_link_graphite.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="T_link_ink" file="T_link_ink.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="T_link_light" file="T_link_light.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="T_link_orange" file="T_link_orange.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="T_link_rubber" file="T_link_rubber.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="T_link_safety" file="T_link_safety.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="T_link_steel" file="T_link_steel.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="T_link_titan" file="T_link_titan.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="T_link_tread" file="T_link_tread.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_link_aqua" file="YP_link_aqua.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_link_chalk" file="YP_link_chalk.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_link_graphite" file="YP_link_graphite.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_link_ink" file="YP_link_ink.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_link_orange" file="YP_link_orange.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_link_rubber" file="YP_link_rubber.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_link_safety" file="YP_link_safety.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_link_steel" file="YP_link_steel.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_link_titan" file="YP_link_titan.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_link_tread" file="YP_link_tread.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_motor_link_aqua" file="YP_motor_link_aqua.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_motor_link_chalk" file="YP_motor_link_chalk.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_motor_link_graphite" file="YP_motor_link_graphite.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_motor_link_ink" file="YP_motor_link_ink.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_motor_link_rubber" file="YP_motor_link_rubber.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_motor_link_safety" file="YP_motor_link_safety.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_motor_link_steel" file="YP_motor_link_steel.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_motor_link_titan" file="YP_motor_link_titan.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YP_motor_link_tread" file="YP_motor_link_tread.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_link_aqua" file="YY_link_aqua.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_link_chalk" file="YY_link_chalk.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_link_graphite" file="YY_link_graphite.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_link_ink" file="YY_link_ink.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_link_orange" file="YY_link_orange.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_link_rubber" file="YY_link_rubber.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_link_safety" file="YY_link_safety.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_link_steel" file="YY_link_steel.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_link_titan" file="YY_link_titan.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_link_tread" file="YY_link_tread.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_motor_link_aqua" file="YY_motor_link_aqua.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_motor_link_chalk" file="YY_motor_link_chalk.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_motor_link_graphite" file="YY_motor_link_graphite.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_motor_link_ink" file="YY_motor_link_ink.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_motor_link_rubber" file="YY_motor_link_rubber.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_motor_link_safety" file="YY_motor_link_safety.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_motor_link_steel" file="YY_motor_link_steel.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_motor_link_titan" file="YY_motor_link_titan.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="YY_motor_link_tread" file="YY_motor_link_tread.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="wheel_axle_graphite" file="wheel_axle_graphite.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="wheel_axle_orange" file="wheel_axle_orange.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="wheel_axle_steel" file="wheel_axle_steel.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="wheel_axle_tread" file="wheel_axle_tread.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="wheel_left_alloy" file="wheel_left_alloy.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="wheel_left_orange" file="wheel_left_orange.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="wheel_left_rubber" file="wheel_left_rubber.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="wheel_right_alloy" file="wheel_right_alloy.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="wheel_right_orange" file="wheel_right_orange.stl" scale=".001 .001 .001" inertia="shell" />
+    <mesh name="wheel_right_rubber" file="wheel_right_rubber.stl" scale=".001 .001 .001" inertia="shell" />
+  </asset>
+  <worldbody>
+    <light name="key" type="directional" pos="0 -1 3" dir="-.25 .38 -1" diffuse=".54 .53 .5" specular=".24 .24 .24" />
+    <geom type="plane" size="0 0 .1" name="floor" material="hard_floor" group="0" rgba=".5 .5 .5 1" contype="1" conaffinity="6" priority="0" />
+    <body name="H00" pos="0.728 0 0.0432" quat="0 0 0 1">
+      <freejoint name="unconstrained_root" />
+      <site name="nose" pos="-0.164 0 0" size="0.001" rgba="0 0 0 0" />
+      <camera name="follow" mode="trackcom" pos="0.728 0.93 1.97" xyaxes="-1 0 0 0 -.904 .427" fovy="35" />
+      <inertial pos="-0.0726662042125 0.00101446716399 -0.00130165014113" mass="0.565303625764405" fullinertia="0.000551302009382 0.00240019866643 0.00235799286014 -7.09545830565e-06 -8.84976937007e-06 5.54121094532e-06" />
+      <geom mesh="H_link_graphite" material="graphite" class="appearance" />
+      <geom mesh="H_link_safety" material="safety" class="appearance" />
+      <geom mesh="H_link_rubber" material="rubber" class="appearance" />
+      <geom mesh="H_link_chalk" material="chalk" class="appearance" />
+      <geom mesh="H_link_light" material="light" class="appearance" />
+      <geom mesh="H_link_tread" material="tread" class="appearance" />
+      <geom mesh="H_link_ink" material="ink" class="appearance" />
+      <geom mesh="H_link_titan" material="titan" class="appearance" />
+      <geom mesh="H_link_orange" material="orange" class="appearance" />
+      <geom mesh="H_link_black" material="black" class="appearance" />
+      <geom mesh="H_link_lamp" material="lamp" class="appearance" />
+      <geom mesh="H_link_steel" material="steel" class="appearance" />
+      <geom mesh="H_link_aqua" material="aqua" class="appearance" />
+      <geom mesh="H_link_lens" material="lens" class="appearance" />
+      <geom mesh="H_link_ir" material="ir" class="appearance" />
+      <geom mesh="H_link_gold" material="gold" class="appearance" />
+      <geom mesh="H_link_ge" material="ge" class="appearance" />
+      <geom mesh="H_link_alloy" material="alloy" class="appearance" />
+      <geom type="box" name="head_shell" pos="-.098 0 0" size=".066 .040 .036" />
+      <geom type="box" name="chin_-1" pos="-0.088 -0.0157 -0.0384" size=".049 .004 .0024" />
+      <geom type="box" name="chin_1" pos="-0.088 0.0157 -0.0384" size=".049 .004 .0024" />
+      <body name="B01" pos="0 0 0">
+        <joint name="J01" type="hinge" axis="0 0 1" range="-38 38" damping="0.085" armature="0.012" frictionloss="0.015" solreflimit=".005 1" />
+        <inertial pos="0.0460546982 -2.06631686409e-17 -0.00171219165404" mass="0.5752001593842946" fullinertia="0.000375269587918 0.0013375050323 0.00145804513366 -3.00870439673e-19 -1.21678559931e-06 5.48519563104e-20" />
+        <geom mesh="YP_link_ink" material="ink" class="appearance" />
+        <geom mesh="YP_link_tread" material="tread" class="appearance" />
+        <geom mesh="YP_link_graphite" material="graphite" class="appearance" />
+        <geom mesh="YP_link_safety" material="safety" class="appearance" />
+        <geom mesh="YP_link_rubber" material="rubber" class="appearance" />
+        <geom mesh="YP_link_titan" material="titan" class="appearance" />
+        <geom mesh="YP_link_chalk" material="chalk" class="appearance" />
+        <geom mesh="YP_link_orange" material="orange" class="appearance" />
+        <geom mesh="YP_link_steel" material="steel" class="appearance" />
+        <geom mesh="YP_link_aqua" material="aqua" class="appearance" />
+        <geom type="box" name="B01_case" pos="0.052 0 0" size=".020 .0375 .036" />
+        <geom type="box" name="B01_skid" pos="0.052 0 -0.0375" size=".014 .0108 .0015" />
+        <geom type="cylinder" name="B01_drum" size=".030 .0367" euler="0 0 0" />
+        <body name="B01_left" pos="0.052 -0.019 -0.0315">
+          <joint type="hinge" name="free_01_left" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+          <inertial pos="7.1054273576e-18 3.5527136788e-18 7.1054273576e-18" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -8.80564097758e-23 2.19792127609e-21 -6.31501901373e-22" />
+          <geom mesh="wheel_left_alloy" material="alloy" class="appearance" />
+          <geom mesh="wheel_left_rubber" material="rubber" class="appearance" />
+          <geom mesh="wheel_left_orange" material="orange" class="appearance" />
+          <geom name="tread_01_left" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+        </body>
+        <body name="B01_right" pos="0.052 0.019 -0.0315">
+          <joint type="hinge" name="free_01_right" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+          <inertial pos="7.1054273576e-18 -7.1054273576e-18 0" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -1.88433712742e-21 8.07485776022e-22 1.51280003396e-21" />
+          <geom mesh="wheel_right_alloy" material="alloy" class="appearance" />
+          <geom mesh="wheel_right_rubber" material="rubber" class="appearance" />
+          <geom mesh="wheel_right_orange" material="orange" class="appearance" />
+          <geom name="tread_01_right" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+        </body>
+        <body name="B02" pos="0.104 0 0">
+          <joint name="J02" type="hinge" axis="0 1 0" range="-28 28" damping="0.085" armature="0.012" frictionloss="0.015" solreflimit=".005 1" />
+          <inertial pos="0.0461549929176 -0.000232184365862 -0.00123939399805" mass="0.5851099060722353" fullinertia="0.000371878365563 0.00145281796715 0.00134030330424 -6.26465747588e-06 4.2260228229e-06 1.68375852105e-07" />
+          <geom mesh="PY_motor_link_ink" material="ink" class="appearance" />
+          <geom mesh="PY_motor_link_tread" material="tread" class="appearance" />
+          <geom mesh="PY_motor_link_graphite" material="graphite" class="appearance" />
+          <geom mesh="PY_motor_link_safety" material="safety" class="appearance" />
+          <geom mesh="PY_motor_link_rubber" material="rubber" class="appearance" />
+          <geom mesh="PY_motor_link_titan" material="titan" class="appearance" />
+          <geom mesh="PY_motor_link_chalk" material="chalk" class="appearance" />
+          <geom mesh="PY_motor_link_aqua" material="aqua" class="appearance" />
+          <geom mesh="PY_motor_link_steel" material="steel" class="appearance" />
+          <geom type="box" name="B02_case" pos="0.052 0 0" size=".020 .0375 .036" />
+          <geom type="box" name="B02_skid" pos="0.052 0 -0.0375" size=".014 .0108 .0015" />
+          <geom type="cylinder" name="B02_drum" size=".030 .0367" euler="90 0 0" />
+          <body name="B02_axle" pos="0.052 0 -0.027">
+            <joint type="hinge" name="drive_02" axis="0 -1 0" armature="2e-05" damping="0.00015" frictionloss="0.00035" />
+            <inertial pos="7.32135128345e-09 2.39572450119e-09 3.95935033026e-09" mass="0.026783639851332346" fullinertia="1.35478061891e-05 2.45462525629e-06 1.35478069009e-05 -5.76965125586e-13 -4.79489076452e-13 -3.26905398409e-13" />
+            <geom mesh="wheel_axle_steel" material="steel" class="appearance" />
+            <geom mesh="wheel_axle_graphite" material="graphite" class="appearance" />
+            <geom mesh="wheel_axle_tread" material="tread" class="appearance" />
+            <geom mesh="wheel_axle_orange" material="orange" class="appearance" />
+            <geom name="tread_02_left" pos="0 -0.022 0" size="0.016 0.00545" class="tire" />
+            <geom name="tread_02_right" pos="0 0.022 0" size="0.016 0.00545" class="tire" />
+          </body>
+          <body name="B03" pos="0.104 0 0">
+            <joint name="J03" type="hinge" axis="0 0 1" range="-38 38" damping="0.085" armature="0.012" frictionloss="0.015" solreflimit=".005 1" />
+            <inertial pos="0.0460546982 -2.14819747835e-17 -0.00171219165404" mass="0.5752001593842946" fullinertia="0.000375269587918 0.00143126442071 0.00136428574525 -2.67452726632e-19 -1.21678559931e-06 2.04836148043e-20" />
+            <geom mesh="YY_link_ink" material="ink" class="appearance" />
+            <geom mesh="YY_link_tread" material="tread" class="appearance" />
+            <geom mesh="YY_link_graphite" material="graphite" class="appearance" />
+            <geom mesh="YY_link_safety" material="safety" class="appearance" />
+            <geom mesh="YY_link_rubber" material="rubber" class="appearance" />
+            <geom mesh="YY_link_titan" material="titan" class="appearance" />
+            <geom mesh="YY_link_chalk" material="chalk" class="appearance" />
+            <geom mesh="YY_link_orange" material="orange" class="appearance" />
+            <geom mesh="YY_link_steel" material="steel" class="appearance" />
+            <geom mesh="YY_link_aqua" material="aqua" class="appearance" />
+            <geom type="box" name="B03_case" pos="0.052 0 0" size=".020 .0375 .036" />
+            <geom type="box" name="B03_skid" pos="0.052 0 -0.0375" size=".014 .0108 .0015" />
+            <geom type="cylinder" name="B03_drum" size=".030 .0367" euler="0 0 0" />
+            <body name="B03_left" pos="0.052 -0.019 -0.0315">
+              <joint type="hinge" name="free_03_left" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+              <inertial pos="7.1054273576e-18 3.5527136788e-18 7.1054273576e-18" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -8.80564097758e-23 2.19792127609e-21 -6.31501901373e-22" />
+              <geom mesh="wheel_left_alloy" material="alloy" class="appearance" />
+              <geom mesh="wheel_left_rubber" material="rubber" class="appearance" />
+              <geom mesh="wheel_left_orange" material="orange" class="appearance" />
+              <geom name="tread_03_left" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+            </body>
+            <body name="B03_right" pos="0.052 0.019 -0.0315">
+              <joint type="hinge" name="free_03_right" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+              <inertial pos="7.1054273576e-18 -7.1054273576e-18 0" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -1.88433712742e-21 8.07485776022e-22 1.51280003396e-21" />
+              <geom mesh="wheel_right_alloy" material="alloy" class="appearance" />
+              <geom mesh="wheel_right_rubber" material="rubber" class="appearance" />
+              <geom mesh="wheel_right_orange" material="orange" class="appearance" />
+              <geom name="tread_03_right" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+            </body>
+            <body name="B04" pos="0.104 0 0">
+              <joint name="J04" type="hinge" axis="0 0 1" range="-38 38" damping="0.085" armature="0.012" frictionloss="0.015" solreflimit=".005 1" />
+              <inertial pos="0.0460546982 -2.06631686409e-17 -0.00171219165404" mass="0.5752001593842946" fullinertia="0.000375269587918 0.0013375050323 0.00145804513366 -3.00870439673e-19 -1.21678559931e-06 5.48519563104e-20" />
+              <geom mesh="YP_link_ink" material="ink" class="appearance" />
+              <geom mesh="YP_link_tread" material="tread" class="appearance" />
+              <geom mesh="YP_link_graphite" material="graphite" class="appearance" />
+              <geom mesh="YP_link_safety" material="safety" class="appearance" />
+              <geom mesh="YP_link_rubber" material="rubber" class="appearance" />
+              <geom mesh="YP_link_titan" material="titan" class="appearance" />
+              <geom mesh="YP_link_chalk" material="chalk" class="appearance" />
+              <geom mesh="YP_link_orange" material="orange" class="appearance" />
+              <geom mesh="YP_link_steel" material="steel" class="appearance" />
+              <geom mesh="YP_link_aqua" material="aqua" class="appearance" />
+              <geom type="box" name="B04_case" pos="0.052 0 0" size=".020 .0375 .036" />
+              <geom type="box" name="B04_skid" pos="0.052 0 -0.0375" size=".014 .0108 .0015" />
+              <geom type="cylinder" name="B04_drum" size=".030 .0367" euler="0 0 0" />
+              <body name="B04_left" pos="0.052 -0.019 -0.0315">
+                <joint type="hinge" name="free_04_left" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+                <inertial pos="7.1054273576e-18 3.5527136788e-18 7.1054273576e-18" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -8.80564097758e-23 2.19792127609e-21 -6.31501901373e-22" />
+                <geom mesh="wheel_left_alloy" material="alloy" class="appearance" />
+                <geom mesh="wheel_left_rubber" material="rubber" class="appearance" />
+                <geom mesh="wheel_left_orange" material="orange" class="appearance" />
+                <geom name="tread_04_left" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+              </body>
+              <body name="B04_right" pos="0.052 0.019 -0.0315">
+                <joint type="hinge" name="free_04_right" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+                <inertial pos="7.1054273576e-18 -7.1054273576e-18 0" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -1.88433712742e-21 8.07485776022e-22 1.51280003396e-21" />
+                <geom mesh="wheel_right_alloy" material="alloy" class="appearance" />
+                <geom mesh="wheel_right_rubber" material="rubber" class="appearance" />
+                <geom mesh="wheel_right_orange" material="orange" class="appearance" />
+                <geom name="tread_04_right" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+              </body>
+              <body name="B05" pos="0.104 0 0">
+                <joint name="J05" type="hinge" axis="0 1 0" range="-28 28" damping="0.085" armature="0.012" frictionloss="0.015" solreflimit=".005 1" />
+                <inertial pos="0.0460546982 -0.000236184518025 -0.00147600713601" mass="0.5752001593842946" fullinertia="0.000375670629013 0.00145716266276 0.0013387885443 -6.25103210076e-06 5.03424650145e-06 2.00520547132e-07" />
+                <geom mesh="PY_link_ink" material="ink" class="appearance" />
+                <geom mesh="PY_link_tread" material="tread" class="appearance" />
+                <geom mesh="PY_link_graphite" material="graphite" class="appearance" />
+                <geom mesh="PY_link_safety" material="safety" class="appearance" />
+                <geom mesh="PY_link_rubber" material="rubber" class="appearance" />
+                <geom mesh="PY_link_titan" material="titan" class="appearance" />
+                <geom mesh="PY_link_chalk" material="chalk" class="appearance" />
+                <geom mesh="PY_link_orange" material="orange" class="appearance" />
+                <geom mesh="PY_link_steel" material="steel" class="appearance" />
+                <geom mesh="PY_link_aqua" material="aqua" class="appearance" />
+                <geom type="box" name="B05_case" pos="0.052 0 0" size=".020 .0375 .036" />
+                <geom type="box" name="B05_skid" pos="0.052 0 -0.0375" size=".014 .0108 .0015" />
+                <geom type="cylinder" name="B05_drum" size=".030 .0367" euler="90 0 0" />
+                <body name="B05_left" pos="0.052 -0.019 -0.0315">
+                  <joint type="hinge" name="free_05_left" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+                  <inertial pos="7.1054273576e-18 3.5527136788e-18 7.1054273576e-18" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -8.80564097758e-23 2.19792127609e-21 -6.31501901373e-22" />
+                  <geom mesh="wheel_left_alloy" material="alloy" class="appearance" />
+                  <geom mesh="wheel_left_rubber" material="rubber" class="appearance" />
+                  <geom mesh="wheel_left_orange" material="orange" class="appearance" />
+                  <geom name="tread_05_left" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+                </body>
+                <body name="B05_right" pos="0.052 0.019 -0.0315">
+                  <joint type="hinge" name="free_05_right" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+                  <inertial pos="7.1054273576e-18 -7.1054273576e-18 0" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -1.88433712742e-21 8.07485776022e-22 1.51280003396e-21" />
+                  <geom mesh="wheel_right_alloy" material="alloy" class="appearance" />
+                  <geom mesh="wheel_right_rubber" material="rubber" class="appearance" />
+                  <geom mesh="wheel_right_orange" material="orange" class="appearance" />
+                  <geom name="tread_05_right" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+                </body>
+                <body name="B06" pos="0.104 0 0">
+                  <joint name="J06" type="hinge" axis="0 0 1" range="-38 38" damping="0.085" armature="0.012" frictionloss="0.015" solreflimit=".005 1" />
+                  <inertial pos="0.0461549929176 -1.51693307243e-13 -0.00147157836376" mass="0.5851099060722353" fullinertia="0.000371541613854 0.00142698455792 0.00136579996176 5.0832492382e-16 -2.03863465349e-06 -2.25643441432e-15" />
+                  <geom mesh="YY_motor_link_ink" material="ink" class="appearance" />
+                  <geom mesh="YY_motor_link_tread" material="tread" class="appearance" />
+                  <geom mesh="YY_motor_link_graphite" material="graphite" class="appearance" />
+                  <geom mesh="YY_motor_link_safety" material="safety" class="appearance" />
+                  <geom mesh="YY_motor_link_rubber" material="rubber" class="appearance" />
+                  <geom mesh="YY_motor_link_titan" material="titan" class="appearance" />
+                  <geom mesh="YY_motor_link_chalk" material="chalk" class="appearance" />
+                  <geom mesh="YY_motor_link_aqua" material="aqua" class="appearance" />
+                  <geom mesh="YY_motor_link_steel" material="steel" class="appearance" />
+                  <geom type="box" name="B06_case" pos="0.052 0 0" size=".020 .0375 .036" />
+                  <geom type="box" name="B06_skid" pos="0.052 0 -0.0375" size=".014 .0108 .0015" />
+                  <geom type="cylinder" name="B06_drum" size=".030 .0367" euler="0 0 0" />
+                  <body name="B06_axle" pos="0.052 0 -0.027">
+                    <joint type="hinge" name="drive_06" axis="0 -1 0" armature="2e-05" damping="0.00015" frictionloss="0.00035" />
+                    <inertial pos="7.32135128345e-09 2.39572450119e-09 3.95935033026e-09" mass="0.026783639851332346" fullinertia="1.35478061891e-05 2.45462525629e-06 1.35478069009e-05 -5.76965125586e-13 -4.79489076452e-13 -3.26905398409e-13" />
+                    <geom mesh="wheel_axle_steel" material="steel" class="appearance" />
+                    <geom mesh="wheel_axle_graphite" material="graphite" class="appearance" />
+                    <geom mesh="wheel_axle_tread" material="tread" class="appearance" />
+                    <geom mesh="wheel_axle_orange" material="orange" class="appearance" />
+                    <geom name="tread_06_left" pos="0 -0.022 0" size="0.016 0.00545" class="tire" />
+                    <geom name="tread_06_right" pos="0 0.022 0" size="0.016 0.00545" class="tire" />
+                  </body>
+                  <body name="B07" pos="0.104 0 0">
+                    <joint name="J07" type="hinge" axis="0 0 1" range="-38 38" damping="0.085" armature="0.012" frictionloss="0.015" solreflimit=".005 1" />
+                    <inertial pos="0.0460546982 -2.06631686409e-17 -0.00171219165404" mass="0.5752001593842946" fullinertia="0.000375269587918 0.0013375050323 0.00145804513366 -3.00870439673e-19 -1.21678559931e-06 5.48519563104e-20" />
+                    <geom mesh="YP_link_ink" material="ink" class="appearance" />
+                    <geom mesh="YP_link_tread" material="tread" class="appearance" />
+                    <geom mesh="YP_link_graphite" material="graphite" class="appearance" />
+                    <geom mesh="YP_link_safety" material="safety" class="appearance" />
+                    <geom mesh="YP_link_rubber" material="rubber" class="appearance" />
+                    <geom mesh="YP_link_titan" material="titan" class="appearance" />
+                    <geom mesh="YP_link_chalk" material="chalk" class="appearance" />
+                    <geom mesh="YP_link_orange" material="orange" class="appearance" />
+                    <geom mesh="YP_link_steel" material="steel" class="appearance" />
+                    <geom mesh="YP_link_aqua" material="aqua" class="appearance" />
+                    <geom type="box" name="B07_case" pos="0.052 0 0" size=".020 .0375 .036" />
+                    <geom type="box" name="B07_skid" pos="0.052 0 -0.0375" size=".014 .0108 .0015" />
+                    <geom type="cylinder" name="B07_drum" size=".030 .0367" euler="0 0 0" />
+                    <body name="B07_left" pos="0.052 -0.019 -0.0315">
+                      <joint type="hinge" name="free_07_left" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+                      <inertial pos="7.1054273576e-18 3.5527136788e-18 7.1054273576e-18" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -8.80564097758e-23 2.19792127609e-21 -6.31501901373e-22" />
+                      <geom mesh="wheel_left_alloy" material="alloy" class="appearance" />
+                      <geom mesh="wheel_left_rubber" material="rubber" class="appearance" />
+                      <geom mesh="wheel_left_orange" material="orange" class="appearance" />
+                      <geom name="tread_07_left" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+                    </body>
+                    <body name="B07_right" pos="0.052 0.019 -0.0315">
+                      <joint type="hinge" name="free_07_right" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+                      <inertial pos="7.1054273576e-18 -7.1054273576e-18 0" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -1.88433712742e-21 8.07485776022e-22 1.51280003396e-21" />
+                      <geom mesh="wheel_right_alloy" material="alloy" class="appearance" />
+                      <geom mesh="wheel_right_rubber" material="rubber" class="appearance" />
+                      <geom mesh="wheel_right_orange" material="orange" class="appearance" />
+                      <geom name="tread_07_right" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+                    </body>
+                    <body name="B08" pos="0.104 0 0">
+                      <joint name="J08" type="hinge" axis="0 1 0" range="-28 28" damping="0.085" armature="0.012" frictionloss="0.015" solreflimit=".005 1" />
+                      <inertial pos="0.0460546982 -0.000236184518025 -0.00147600713601" mass="0.5752001593842946" fullinertia="0.000375670629013 0.00145716266276 0.0013387885443 -6.25103210076e-06 5.03424650145e-06 2.00520547132e-07" />
+                      <geom mesh="PY_link_ink" material="ink" class="appearance" />
+                      <geom mesh="PY_link_tread" material="tread" class="appearance" />
+                      <geom mesh="PY_link_graphite" material="graphite" class="appearance" />
+                      <geom mesh="PY_link_safety" material="safety" class="appearance" />
+                      <geom mesh="PY_link_rubber" material="rubber" class="appearance" />
+                      <geom mesh="PY_link_titan" material="titan" class="appearance" />
+                      <geom mesh="PY_link_chalk" material="chalk" class="appearance" />
+                      <geom mesh="PY_link_orange" material="orange" class="appearance" />
+                      <geom mesh="PY_link_steel" material="steel" class="appearance" />
+                      <geom mesh="PY_link_aqua" material="aqua" class="appearance" />
+                      <geom type="box" name="B08_case" pos="0.052 0 0" size=".020 .0375 .036" />
+                      <geom type="box" name="B08_skid" pos="0.052 0 -0.0375" size=".014 .0108 .0015" />
+                      <geom type="cylinder" name="B08_drum" size=".030 .0367" euler="90 0 0" />
+                      <body name="B08_left" pos="0.052 -0.019 -0.0315">
+                        <joint type="hinge" name="free_08_left" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+                        <inertial pos="7.1054273576e-18 3.5527136788e-18 7.1054273576e-18" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -8.80564097758e-23 2.19792127609e-21 -6.31501901373e-22" />
+                        <geom mesh="wheel_left_alloy" material="alloy" class="appearance" />
+                        <geom mesh="wheel_left_rubber" material="rubber" class="appearance" />
+                        <geom mesh="wheel_left_orange" material="orange" class="appearance" />
+                        <geom name="tread_08_left" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+                      </body>
+                      <body name="B08_right" pos="0.052 0.019 -0.0315">
+                        <joint type="hinge" name="free_08_right" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+                        <inertial pos="7.1054273576e-18 -7.1054273576e-18 0" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -1.88433712742e-21 8.07485776022e-22 1.51280003396e-21" />
+                        <geom mesh="wheel_right_alloy" material="alloy" class="appearance" />
+                        <geom mesh="wheel_right_rubber" material="rubber" class="appearance" />
+                        <geom mesh="wheel_right_orange" material="orange" class="appearance" />
+                        <geom name="tread_08_right" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+                      </body>
+                      <body name="B09" pos="0.104 0 0">
+                        <joint name="J09" type="hinge" axis="0 0 1" range="-38 38" damping="0.085" armature="0.012" frictionloss="0.015" solreflimit=".005 1" />
+                        <inertial pos="0.0460546982 -2.14819747835e-17 -0.00171219165404" mass="0.5752001593842946" fullinertia="0.000375269587918 0.00143126442071 0.00136428574525 -2.67452726632e-19 -1.21678559931e-06 2.04836148043e-20" />
+                        <geom mesh="YY_link_ink" material="ink" class="appearance" />
+                        <geom mesh="YY_link_tread" material="tread" class="appearance" />
+                        <geom mesh="YY_link_graphite" material="graphite" class="appearance" />
+                        <geom mesh="YY_link_safety" material="safety" class="appearance" />
+                        <geom mesh="YY_link_rubber" material="rubber" class="appearance" />
+                        <geom mesh="YY_link_titan" material="titan" class="appearance" />
+                        <geom mesh="YY_link_chalk" material="chalk" class="appearance" />
+                        <geom mesh="YY_link_orange" material="orange" class="appearance" />
+                        <geom mesh="YY_link_steel" material="steel" class="appearance" />
+                        <geom mesh="YY_link_aqua" material="aqua" class="appearance" />
+                        <geom type="box" name="B09_case" pos="0.052 0 0" size=".020 .0375 .036" />
+                        <geom type="box" name="B09_skid" pos="0.052 0 -0.0375" size=".014 .0108 .0015" />
+                        <geom type="cylinder" name="B09_drum" size=".030 .0367" euler="0 0 0" />
+                        <body name="B09_left" pos="0.052 -0.019 -0.0315">
+                          <joint type="hinge" name="free_09_left" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+                          <inertial pos="7.1054273576e-18 3.5527136788e-18 7.1054273576e-18" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -8.80564097758e-23 2.19792127609e-21 -6.31501901373e-22" />
+                          <geom mesh="wheel_left_alloy" material="alloy" class="appearance" />
+                          <geom mesh="wheel_left_rubber" material="rubber" class="appearance" />
+                          <geom mesh="wheel_left_orange" material="orange" class="appearance" />
+                          <geom name="tread_09_left" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+                        </body>
+                        <body name="B09_right" pos="0.052 0.019 -0.0315">
+                          <joint type="hinge" name="free_09_right" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+                          <inertial pos="7.1054273576e-18 -7.1054273576e-18 0" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -1.88433712742e-21 8.07485776022e-22 1.51280003396e-21" />
+                          <geom mesh="wheel_right_alloy" material="alloy" class="appearance" />
+                          <geom mesh="wheel_right_rubber" material="rubber" class="appearance" />
+                          <geom mesh="wheel_right_orange" material="orange" class="appearance" />
+                          <geom name="tread_09_right" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+                        </body>
+                        <body name="B10" pos="0.104 0 0">
+                          <joint name="J10" type="hinge" axis="0 0 1" range="-38 38" damping="0.085" armature="0.012" frictionloss="0.015" solreflimit=".005 1" />
+                          <inertial pos="0.0461549929176 -1.51692502304e-13 -0.00147157836376" mass="0.5851099060722353" fullinertia="0.000371541613854 0.00133322516951 0.00145955935017 5.08293573898e-16 -2.03863465349e-06 -2.25640015006e-15" />
+                          <geom mesh="YP_motor_link_ink" material="ink" class="appearance" />
+                          <geom mesh="YP_motor_link_tread" material="tread" class="appearance" />
+                          <geom mesh="YP_motor_link_graphite" material="graphite" class="appearance" />
+                          <geom mesh="YP_motor_link_safety" material="safety" class="appearance" />
+                          <geom mesh="YP_motor_link_rubber" material="rubber" class="appearance" />
+                          <geom mesh="YP_motor_link_titan" material="titan" class="appearance" />
+                          <geom mesh="YP_motor_link_chalk" material="chalk" class="appearance" />
+                          <geom mesh="YP_motor_link_aqua" material="aqua" class="appearance" />
+                          <geom mesh="YP_motor_link_steel" material="steel" class="appearance" />
+                          <geom type="box" name="B10_case" pos="0.052 0 0" size=".020 .0375 .036" />
+                          <geom type="box" name="B10_skid" pos="0.052 0 -0.0375" size=".014 .0108 .0015" />
+                          <geom type="cylinder" name="B10_drum" size=".030 .0367" euler="0 0 0" />
+                          <body name="B10_axle" pos="0.052 0 -0.027">
+                            <joint type="hinge" name="drive_10" axis="0 -1 0" armature="2e-05" damping="0.00015" frictionloss="0.00035" />
+                            <inertial pos="7.32135128345e-09 2.39572450119e-09 3.95935033026e-09" mass="0.026783639851332346" fullinertia="1.35478061891e-05 2.45462525629e-06 1.35478069009e-05 -5.76965125586e-13 -4.79489076452e-13 -3.26905398409e-13" />
+                            <geom mesh="wheel_axle_steel" material="steel" class="appearance" />
+                            <geom mesh="wheel_axle_graphite" material="graphite" class="appearance" />
+                            <geom mesh="wheel_axle_tread" material="tread" class="appearance" />
+                            <geom mesh="wheel_axle_orange" material="orange" class="appearance" />
+                            <geom name="tread_10_left" pos="0 -0.022 0" size="0.016 0.00545" class="tire" />
+                            <geom name="tread_10_right" pos="0 0.022 0" size="0.016 0.00545" class="tire" />
+                          </body>
+                          <body name="B11" pos="0.104 0 0">
+                            <joint name="J11" type="hinge" axis="0 1 0" range="-28 28" damping="0.085" armature="0.012" frictionloss="0.015" solreflimit=".005 1" />
+                            <inertial pos="0.0460546982 -0.000236184518025 -0.00147600713601" mass="0.5752001593842946" fullinertia="0.000375670629013 0.00145716266276 0.0013387885443 -6.25103210076e-06 5.03424650145e-06 2.00520547132e-07" />
+                            <geom mesh="PY_link_ink" material="ink" class="appearance" />
+                            <geom mesh="PY_link_tread" material="tread" class="appearance" />
+                            <geom mesh="PY_link_graphite" material="graphite" class="appearance" />
+                            <geom mesh="PY_link_safety" material="safety" class="appearance" />
+                            <geom mesh="PY_link_rubber" material="rubber" class="appearance" />
+                            <geom mesh="PY_link_titan" material="titan" class="appearance" />
+                            <geom mesh="PY_link_chalk" material="chalk" class="appearance" />
+                            <geom mesh="PY_link_orange" material="orange" class="appearance" />
+                            <geom mesh="PY_link_steel" material="steel" class="appearance" />
+                            <geom mesh="PY_link_aqua" material="aqua" class="appearance" />
+                            <geom type="box" name="B11_case" pos="0.052 0 0" size=".020 .0375 .036" />
+                            <geom type="box" name="B11_skid" pos="0.052 0 -0.0375" size=".014 .0108 .0015" />
+                            <geom type="cylinder" name="B11_drum" size=".030 .0367" euler="90 0 0" />
+                            <body name="B11_left" pos="0.052 -0.019 -0.0315">
+                              <joint type="hinge" name="free_11_left" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+                              <inertial pos="7.1054273576e-18 3.5527136788e-18 7.1054273576e-18" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -8.80564097758e-23 2.19792127609e-21 -6.31501901373e-22" />
+                              <geom mesh="wheel_left_alloy" material="alloy" class="appearance" />
+                              <geom mesh="wheel_left_rubber" material="rubber" class="appearance" />
+                              <geom mesh="wheel_left_orange" material="orange" class="appearance" />
+                              <geom name="tread_11_left" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+                            </body>
+                            <body name="B11_right" pos="0.052 0.019 -0.0315">
+                              <joint type="hinge" name="free_11_right" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+                              <inertial pos="7.1054273576e-18 -7.1054273576e-18 0" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -1.88433712742e-21 8.07485776022e-22 1.51280003396e-21" />
+                              <geom mesh="wheel_right_alloy" material="alloy" class="appearance" />
+                              <geom mesh="wheel_right_rubber" material="rubber" class="appearance" />
+                              <geom mesh="wheel_right_orange" material="orange" class="appearance" />
+                              <geom name="tread_11_right" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+                            </body>
+                            <body name="B12" pos="0.104 0 0">
+                              <joint name="J12" type="hinge" axis="0 0 1" range="-38 38" damping="0.085" armature="0.012" frictionloss="0.015" solreflimit=".005 1" />
+                              <inertial pos="0.0460546982 -2.14819747835e-17 -0.00171219165404" mass="0.5752001593842946" fullinertia="0.000375269587918 0.00143126442071 0.00136428574525 -2.67452726632e-19 -1.21678559931e-06 2.04836148043e-20" />
+                              <geom mesh="YY_link_ink" material="ink" class="appearance" />
+                              <geom mesh="YY_link_tread" material="tread" class="appearance" />
+                              <geom mesh="YY_link_graphite" material="graphite" class="appearance" />
+                              <geom mesh="YY_link_safety" material="safety" class="appearance" />
+                              <geom mesh="YY_link_rubber" material="rubber" class="appearance" />
+                              <geom mesh="YY_link_titan" material="titan" class="appearance" />
+                              <geom mesh="YY_link_chalk" material="chalk" class="appearance" />
+                              <geom mesh="YY_link_orange" material="orange" class="appearance" />
+                              <geom mesh="YY_link_steel" material="steel" class="appearance" />
+                              <geom mesh="YY_link_aqua" material="aqua" class="appearance" />
+                              <geom type="box" name="B12_case" pos="0.052 0 0" size=".020 .0375 .036" />
+                              <geom type="box" name="B12_skid" pos="0.052 0 -0.0375" size=".014 .0108 .0015" />
+                              <geom type="cylinder" name="B12_drum" size=".030 .0367" euler="0 0 0" />
+                              <body name="B12_left" pos="0.052 -0.019 -0.0315">
+                                <joint type="hinge" name="free_12_left" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+                                <inertial pos="7.1054273576e-18 3.5527136788e-18 7.1054273576e-18" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -8.80564097758e-23 2.19792127609e-21 -6.31501901373e-22" />
+                                <geom mesh="wheel_left_alloy" material="alloy" class="appearance" />
+                                <geom mesh="wheel_left_rubber" material="rubber" class="appearance" />
+                                <geom mesh="wheel_left_orange" material="orange" class="appearance" />
+                                <geom name="tread_12_left" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+                              </body>
+                              <body name="B12_right" pos="0.052 0.019 -0.0315">
+                                <joint type="hinge" name="free_12_right" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+                                <inertial pos="7.1054273576e-18 -7.1054273576e-18 0" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -1.88433712742e-21 8.07485776022e-22 1.51280003396e-21" />
+                                <geom mesh="wheel_right_alloy" material="alloy" class="appearance" />
+                                <geom mesh="wheel_right_rubber" material="rubber" class="appearance" />
+                                <geom mesh="wheel_right_orange" material="orange" class="appearance" />
+                                <geom name="tread_12_right" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+                              </body>
+                              <body name="B13" pos="0.104 0 0">
+                                <joint name="J13" type="hinge" axis="0 0 1" range="-38 38" damping="0.085" armature="0.012" frictionloss="0.015" solreflimit=".005 1" />
+                                <inertial pos="0.0460546982 -2.06631686409e-17 -0.00171219165404" mass="0.5752001593842946" fullinertia="0.000375269587918 0.0013375050323 0.00145804513366 -3.00870439673e-19 -1.21678559931e-06 5.48519563104e-20" />
+                                <geom mesh="YP_link_ink" material="ink" class="appearance" />
+                                <geom mesh="YP_link_tread" material="tread" class="appearance" />
+                                <geom mesh="YP_link_graphite" material="graphite" class="appearance" />
+                                <geom mesh="YP_link_safety" material="safety" class="appearance" />
+                                <geom mesh="YP_link_rubber" material="rubber" class="appearance" />
+                                <geom mesh="YP_link_titan" material="titan" class="appearance" />
+                                <geom mesh="YP_link_chalk" material="chalk" class="appearance" />
+                                <geom mesh="YP_link_orange" material="orange" class="appearance" />
+                                <geom mesh="YP_link_steel" material="steel" class="appearance" />
+                                <geom mesh="YP_link_aqua" material="aqua" class="appearance" />
+                                <geom type="box" name="B13_case" pos="0.052 0 0" size=".020 .0375 .036" />
+                                <geom type="box" name="B13_skid" pos="0.052 0 -0.0375" size=".014 .0108 .0015" />
+                                <geom type="cylinder" name="B13_drum" size=".030 .0367" euler="0 0 0" />
+                                <body name="B13_left" pos="0.052 -0.019 -0.0315">
+                                  <joint type="hinge" name="free_13_left" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+                                  <inertial pos="7.1054273576e-18 3.5527136788e-18 7.1054273576e-18" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -8.80564097758e-23 2.19792127609e-21 -6.31501901373e-22" />
+                                  <geom mesh="wheel_left_alloy" material="alloy" class="appearance" />
+                                  <geom mesh="wheel_left_rubber" material="rubber" class="appearance" />
+                                  <geom mesh="wheel_left_orange" material="orange" class="appearance" />
+                                  <geom name="tread_13_left" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+                                </body>
+                                <body name="B13_right" pos="0.052 0.019 -0.0315">
+                                  <joint type="hinge" name="free_13_right" axis="0 -1 0" armature="0" damping="9e-06" frictionloss="7e-05" />
+                                  <inertial pos="7.1054273576e-18 -7.1054273576e-18 0" mass="0.005294364601950867" fullinertia="2.23624272683e-07 3.36954487245e-07 2.23624272683e-07 -1.88433712742e-21 8.07485776022e-22 1.51280003396e-21" />
+                                  <geom mesh="wheel_right_alloy" material="alloy" class="appearance" />
+                                  <geom mesh="wheel_right_rubber" material="rubber" class="appearance" />
+                                  <geom mesh="wheel_right_orange" material="orange" class="appearance" />
+                                  <geom name="tread_13_right" pos="0 0 0" size="0.0115 0.00545" class="tire" />
+                                </body>
+                                <body name="B14" pos="0.104 0 0">
+                                  <joint name="J14" type="hinge" axis="0 1 0" range="-28 28" damping="0.085" armature="0.012" frictionloss="0.015" solreflimit=".005 1" />
+                                  <inertial pos="0.0461549929176 -0.000232184365862 -0.00123939399805" mass="0.5851099060722353" fullinertia="0.000371878365563 0.00145281796715 0.00134030330424 -6.26465747588e-06 4.2260228229e-06 1.68375852105e-07" />
+                                  <geom mesh="PY_motor_link_ink" material="ink" class="appearance" />
+                                  <geom mesh="PY_motor_link_tread" material="tread" class="appearance" />
+                                  <geom mesh="PY_motor_link_graphite" material="graphite" class="appearance" />
+                                  <geom mesh="PY_motor_link_safety" material="safety" class="appearance" />
+                                  <geom mesh="PY_motor_link_rubber" material="rubber" class="appearance" />
+                                  <geom mesh="PY_motor_link_titan" material="titan" class="appearance" />
+                                  <geom mesh="PY_motor_link_chalk" material="chalk" class="appearance" />
+                                  <geom mesh="PY_motor_link_aqua" material="aqua" class="appearance" />
+                                  <geom mesh="PY_motor_link_steel" material="steel" class="appearance" />
+                                  <geom type="box" name="B14_case" pos="0.052 0 0" size=".020 .0375 .036" />
+                                  <geom type="box" name="B14_skid" pos="0.052 0 -0.0375" size=".014 .0108 .0015" />
+                                  <geom type="cylinder" name="B14_drum" size=".030 .0367" euler="90 0 0" />
+                                  <body name="B14_axle" pos="0.052 0 -0.027">
+                                    <joint type="hinge" name="drive_14" axis="0 -1 0" armature="2e-05" damping="0.00015" frictionloss="0.00035" />
+                                    <inertial pos="7.32135128345e-09 2.39572450119e-09 3.95935033026e-09" mass="0.026783639851332346" fullinertia="1.35478061891e-05 2.45462525629e-06 1.35478069009e-05 -5.76965125586e-13 -4.79489076452e-13 -3.26905398409e-13" />
+                                    <geom mesh="wheel_axle_steel" material="steel" class="appearance" />
+                                    <geom mesh="wheel_axle_graphite" material="graphite" class="appearance" />
+                                    <geom mesh="wheel_axle_tread" material="tread" class="appearance" />
+                                    <geom mesh="wheel_axle_orange" material="orange" class="appearance" />
+                                    <geom name="tread_14_left" pos="0 -0.022 0" size="0.016 0.00545" class="tire" />
+                                    <geom name="tread_14_right" pos="0 0.022 0" size="0.016 0.00545" class="tire" />
+                                  </body>
+                                  <body name="T15" pos="0.104 0 0">
+                                    <joint name="J15" type="hinge" axis="0 0 1" range="-38 38" damping="0.085" armature="0.012" frictionloss="0.015" solreflimit=".005 1" />
+                                    <inertial pos="0.0403909127593 -2.31167312081e-17 -0.00188372796747" mass="0.5147453134221807" fullinertia="0.000260568008202 0.00130464676751 0.00130863339069 -2.12017242725e-19 1.00486208517e-05 -1.05604058601e-17" />
+                                    <geom mesh="T_link_ink" material="ink" class="appearance" />
+                                    <geom mesh="T_link_tread" material="tread" class="appearance" />
+                                    <geom mesh="T_link_graphite" material="graphite" class="appearance" />
+                                    <geom mesh="T_link_orange" material="orange" class="appearance" />
+                                    <geom mesh="T_link_rubber" material="rubber" class="appearance" />
+                                    <geom mesh="T_link_light" material="light" class="appearance" />
+                                    <geom mesh="T_link_steel" material="steel" class="appearance" />
+                                    <geom mesh="T_link_fin" material="fin" class="appearance" />
+                                    <geom mesh="T_link_safety" material="safety" class="appearance" />
+                                    <geom mesh="T_link_titan" material="titan" class="appearance" />
+                                    <site name="fin" pos="0.196 0 0" size="0.001" rgba="0 0 0 0" />
+                                    <geom type="box" name="tail_shell" pos=".059 0 0" size=".027 .0375 .036" />
+                                    <geom type="box" name="tail_skid_-1" pos="0.059 -0.014 -0.038" size=".022 .0045 .002" />
+                                    <geom type="box" name="tail_skid_1" pos="0.059 0.014 -0.038" size=".022 .0045 .002" />
+                                    <geom type="box" name="tail_fin" pos=".134 0 0" size=".049 .004 .034" />
+                                    <geom type="sphere" name="tail_cap" pos=".1875 0 0" size="0.0085" />
+                                    <geom type="cylinder" name="T15_drum" size=".030 .0367" euler="0 0 0" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <contact>
+    <exclude body1="H00" body2="B01" />
+    <exclude body1="B01" body2="B02" />
+    <exclude body1="B02" body2="B03" />
+    <exclude body1="B03" body2="B04" />
+    <exclude body1="B04" body2="B05" />
+    <exclude body1="B05" body2="B06" />
+    <exclude body1="B06" body2="B07" />
+    <exclude body1="B07" body2="B08" />
+    <exclude body1="B08" body2="B09" />
+    <exclude body1="B09" body2="B10" />
+    <exclude body1="B10" body2="B11" />
+    <exclude body1="B11" body2="B12" />
+    <exclude body1="B12" body2="B13" />
+    <exclude body1="B13" body2="B14" />
+    <exclude body1="B14" body2="T15" />
+  </contact>
+  <actuator>
+    <motor name="motor_J01" joint="J01" ctrlrange="-3 3" forcerange="-3 3" gear="1" />
+    <motor name="motor_J02" joint="J02" ctrlrange="-3 3" forcerange="-3 3" gear="1" />
+    <motor name="motor_J03" joint="J03" ctrlrange="-3 3" forcerange="-3 3" gear="1" />
+    <motor name="motor_J04" joint="J04" ctrlrange="-3 3" forcerange="-3 3" gear="1" />
+    <motor name="motor_J05" joint="J05" ctrlrange="-3 3" forcerange="-3 3" gear="1" />
+    <motor name="motor_J06" joint="J06" ctrlrange="-3 3" forcerange="-3 3" gear="1" />
+    <motor name="motor_J07" joint="J07" ctrlrange="-3 3" forcerange="-3 3" gear="1" />
+    <motor name="motor_J08" joint="J08" ctrlrange="-3 3" forcerange="-3 3" gear="1" />
+    <motor name="motor_J09" joint="J09" ctrlrange="-3 3" forcerange="-3 3" gear="1" />
+    <motor name="motor_J10" joint="J10" ctrlrange="-3 3" forcerange="-3 3" gear="1" />
+    <motor name="motor_J11" joint="J11" ctrlrange="-3 3" forcerange="-3 3" gear="1" />
+    <motor name="motor_J12" joint="J12" ctrlrange="-3 3" forcerange="-3 3" gear="1" />
+    <motor name="motor_J13" joint="J13" ctrlrange="-3 3" forcerange="-3 3" gear="1" />
+    <motor name="motor_J14" joint="J14" ctrlrange="-3 3" forcerange="-3 3" gear="1" />
+    <motor name="motor_J15" joint="J15" ctrlrange="-3 3" forcerange="-3 3" gear="1" />
+    <motor name="motor_drive_02" joint="drive_02" ctrlrange="-0.048 0.048" forcerange="-0.048 0.048" gear="1" />
+    <motor name="motor_drive_06" joint="drive_06" ctrlrange="-0.048 0.048" forcerange="-0.048 0.048" gear="1" />
+    <motor name="motor_drive_10" joint="drive_10" ctrlrange="-0.048 0.048" forcerange="-0.048 0.048" gear="1" />
+    <motor name="motor_drive_14" joint="drive_14" ctrlrange="-0.048 0.048" forcerange="-0.048 0.048" gear="1" />
+  </actuator>
+</mujoco>

@@ -15,9 +15,6 @@ import spec
 ROOT=Path(__file__).resolve().parents[1]
 BUILD=ROOT/'.build'
 IMAGES=BUILD/'views'
-PROJECTIONS=json.loads((BUILD/'projections.json').read_text())
-AUDIT=json.loads((BUILD/'audit.json').read_text())
-CAD=json.loads((BUILD/'cad.json').read_text())
 W,H=1680,1188                    # 4 design units = 1 mm on A3 landscape
 INK='#102635';SUB='#385364';MUTED='#526E7C';RULE='#C5D3D9';BLUE='#008083'
 GOLD='#FFAA36';ORANGE='#E95F0F';PAPER='#FFFFFF';WASH='#F0F5F6';MIST='#E6F4F2'
@@ -381,6 +378,9 @@ def verify():
 
 
 if __name__=='__main__':
+    PROJECTIONS=json.loads((BUILD/'projections.json').read_text())
+    AUDIT=json.loads((BUILD/'audit.json').read_text())
+    CAD=json.loads((BUILD/'cad.json').read_text())
     app=QGuiApplication([])
     target=BUILD/'S1.pdf'
     writer=QPdfWriter(str(target));writer.setResolution(254)
