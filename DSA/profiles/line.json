@@ -1,0 +1,42 @@
+{
+  "seconds": 33.5,
+  "frames": 1675,
+  "approach_m": 0.39,
+  "path_m": 0.40700000000000003,
+  "max_tension_n": 0.98,
+  "peak_command_nm": 2.031666519605353,
+  "servo_cap_s": 0.0,
+  "max_fk_error_mm": 5.402252399564762,
+  "width_m": 0.08400175330131662,
+  "windows": [
+    {
+      "end_s": 10.0,
+      "pump_fraction": 1.0,
+      "weak_axis_mm": 0.0,
+      "span_mm": 0.0,
+      "max_wheel_mm_s": 5
+    },
+    {
+      "end_s": 16.5,
+      "pump_fraction": 1.0,
+      "weak_axis_mm": 0.0,
+      "span_mm": 0.0,
+      "max_wheel_mm_s": 5
+    },
+    {
+      "end_s": 24.0,
+      "pump_fraction": 1.0,
+      "weak_axis_mm": 0.0,
+      "span_mm": 0.0,
+      "max_wheel_mm_s": 5
+    },
+    {
+      "end_s": 31.5,
+      "pump_fraction": 1.0,
+      "weak_axis_mm": 0.0,
+      "span_mm": 0.0,
+      "max_wheel_mm_s": 0
+    }
+  ],
+  "firmware_sha256": "364fe79ff6df815c8833fe5eabb0bdedc19e86a6d90de047acdf3fc6f9bdf337"
+}

@@ -4,7 +4,12 @@
 
 #ifdef S1_SIL
 #define CLOCK_HZ 168000000u // Fixed SYSCLK of netduinoplus2 in QEMU
+#ifdef S1_ARRAY_SIL
+#define RX_ID 0x12
+extern void array_step(const Command *, const Raw *, uint32_t);
+#else
 #define RX_ID 0x10
+#endif
 #define RX_LEN (sizeof(Command) + sizeof(Raw))
 #else
 #define CLOCK_HZ 16000000u // STM32 reset clock: internal HSI, no PLL
@@ -170,7 +175,11 @@ static void run(void) {
         seen = true;
         seq = next;
         last_good = now;
+#if defined(S1_SIL) && defined(S1_ARRAY_SIL)
+        array_step(cmd, input, dt);
+#else
         control_step(cmd, input, dt);
+#endif
         monitoring = status.mode != OFF && status.mode != TRIP;
         if (link_lost || overrun) {
             board_safe();

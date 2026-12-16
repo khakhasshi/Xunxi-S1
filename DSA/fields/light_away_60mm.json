@@ -1,0 +1,20 @@
+{
+  "case": "light_away",
+  "openfoam": "v2606",
+  "spacing_m": 0.06,
+  "cells": 43200,
+  "mesh_ok": true,
+  "simple_iterations": 5,
+  "continuity_local": 6.16865622e-17,
+  "scalar_residual": 5.493932542e-12,
+  "range_fraction": [
+    1.884146315e-09,
+    0.9700388408
+  ],
+  "diffusivity_m2_s": 0.004,
+  "inlet_centre_m": [
+    3.0,
+    0.48,
+    0.12
+  ]
+}

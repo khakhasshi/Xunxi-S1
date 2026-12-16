@@ -2,6 +2,7 @@
 
 ## 开发中 · Unreleased
 
+- **[DSA 01 变形感知阵列 / Deformable sensing array](DSA/README.md)** — 四点镜像差分、气流和可选热像方位、七种三维示踪流场、八种方案对照、四 QEMU 节点与 MuJoCo 反馈转向、交互实验台及[六页报告](DSA/results/S1_DSA_report.pdf)。The local gradient and inlet side are scored separately. Includes independent seed blocks, mirrored wind controls, grid checks and a sensor-only replay. No physical measurements.
 - **[B2 嵌入式联调 / Embedded integration](B2/README.md)** — STM32F405 实板与 QEMU 双目标、KiCad 四层主控板、ngspice 供电模型、FreeCAD 卷盘、传感器标定工具、无 GPS 里程推算、地面站及故障注入。The firmware and free-base model were exercised together in software. Physical tests are pending.
 - **研究资料 / Studies** — [v0.2.0 基准的产品化计划](工程资料/S1_产品化缺口与验证计划.xlsx)与[可变形阵列四点布置分析](docs/media/array-geometry.png)。
 

@@ -28,18 +28,18 @@ def tool(name):
     return binary
 
 
-def clang_build(target, source, options, stem):
+def clang_build(target, source, options, stem, extra_sources=()):
     """Fallback for a bare-metal LLVM toolchain without an installed Arm libc."""
     from elftools.elf.elffile import ELFFile
 
-    out = HERE / 'build' / target
+    out = HERE / 'build' / stem.name
     out.mkdir(parents=True, exist_ok=True)
     objects = []
     flags = [f for f in options if not f.startswith(('-T', '-Wl', '-nostdlib'))]
-    for unit in ['main', 'control', target]:
-        obj = out / (unit + '.o')
+    for unit in ['main.c', 'control.c', target + '.c', *extra_sources]:
+        obj = out / (Path(unit).stem + '.o')
         subprocess.run(
-            [tool('clang'), '-target', 'armv7em-none-eabi', *flags, '-c', unit + '.c', '-o', obj],
+            [tool('clang'), '-target', 'armv7em-none-eabi', *flags, '-c', unit, '-o', obj],
             cwd=source,
             check=True,
         )

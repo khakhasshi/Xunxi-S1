@@ -83,12 +83,18 @@ class Snake:
         # torque limited. Its local joint feedback is not a world-space pose.
         derivative = (target - self.prev) / PERIOD
         samples = round(PERIOD / SERVO)
+        # Instrument every servo update, including short peaks between UART frames.
+        self.servo_peak_nm = self.servo_cap_s = 0.0
         angular = 0.0
         for i in range(samples):
             vel = d.qvel[self.v]
             ref = self.prev + (target - self.prev) * (i + 1) / samples
             tau = self.kp * (ref - d.qpos[self.q[:N]]) + self.kd * (derivative - vel[:N])
             d.ctrl[:N] = np.clip(tau, -JOINT_TORQUE, JOINT_TORQUE) if powered else 0.0
+            peak = float(np.max(np.abs(d.ctrl[:N])))
+            self.servo_peak_nm = max(self.servo_peak_nm, peak)
+            if peak >= JOINT_TORQUE:
+                self.servo_cap_s += SERVO
             duty = t['pwm'] * 0.001
             d.ctrl[N:] = (
                 np.clip(STALL * (duty - vel[N:] / OMEGA0), -AXLE_TORQUE, AXLE_TORQUE)

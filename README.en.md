@@ -22,6 +22,16 @@ The [B2 engineering workspace](B2/README.md) runs Cortex-M4F firmware on a QEMU 
 
 See the [pre-B2 product readiness workbook](工程资料/S1_产品化缺口与验证计划.xlsx) and [candidate sensor locations](docs/media/array-geometry.png) derived from recorded body geometry. Their generators are `design/product_readiness.py` and `design/array_geometry.py`.
 
+## DSA 01 · Sensing with a deformable array
+
+[Experiment guide](DSA/README.md) · [Six-page report in Chinese](DSA/results/S1_DSA_report.pdf) · [Download the standalone HTML replay](DSA/results/S1_DSA_lab.html) · [Paired comparisons](DSA/results/comparison.csv)
+
+The nose sweeps left, right and left again while H00, B03, B09 and B13 sample a synthetic tracer. The three body channels help reject shared drift. The local direction of increasing concentration can point **away from the inlet** in crossflow. The estimator ranks which side of a surveyed end wall to recheck and can abstain.
+
+[![Four QEMU nodes, the simulated tracer field and a crosswind reversal](DSA/results/lab.png)](DSA/README.md)
+
+On 288 positive paired development records, both the sweeping nose and the four-probe gas-only method indicated the correct side 96 times. Wrong indications fell from 47 to 22. Adding airflow measurements yielded 192 correct indications and 96 abstentions. In a separate strong outward-crossflow test, all 96 positive records missed the initial trigger. See the [held-out scenes](DSA/results/holdout.csv) and [crossed wind/inlet directions](DSA/results/wind.csv). These simulations are not measurements of human detection or field performance. DSA is a development project after v0.2.0.
+
 ## Choose a starting point
 
 | Goal | File |

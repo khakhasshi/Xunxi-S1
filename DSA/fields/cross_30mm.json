@@ -1,0 +1,20 @@
+{
+  "case": "cross",
+  "openfoam": "v2606",
+  "spacing_m": 0.03,
+  "cells": 345600,
+  "mesh_ok": true,
+  "simple_iterations": 5,
+  "continuity_local": 2.430170903e-16,
+  "scalar_residual": 1.035516345e-11,
+  "range_fraction": [
+    7.075822353e-09,
+    0.9943010166
+  ],
+  "diffusivity_m2_s": 0.0035,
+  "inlet_centre_m": [
+    3.0,
+    0.48,
+    0.12
+  ]
+}

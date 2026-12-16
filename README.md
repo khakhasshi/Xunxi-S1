@@ -24,12 +24,23 @@
 
 [产品化缺口与验证计划](工程资料/S1_产品化缺口与验证计划.xlsx)以 B2 之前的 v0.2.0 为评估基准。[四测点阵列几何](docs/media/array-geometry.png)用已记录的蛇身位姿评估可用的横向跨度。两份资料的重建脚本分别为 `design/product_readiness.py` 与 `design/array_geometry.py`。
 
+## DSA 01 · 用蛇身变形寻找异常信号
+
+[运行四节点实验台](DSA/README.md) · [六页分析报告](DSA/results/S1_DSA_report.pdf) · [离线回放，下载后用浏览器打开](DSA/results/S1_DSA_lab.html) · [八种方案对照](DSA/results/comparison.csv)
+
+H00、B03、B09、B13 一起采样，鼻端向左、向右、再向左。三个腹部测点帮助扣除共同漂移。侧风可以让**附近浓度升高的方向和示踪入口所在侧相反**，所以实验台会分别显示两种判断，证据不足时不建议转向。
+
+[![寻息 S1 四节点闭环：侧风、镜像差分、局部增浓与端墙复核方向](DSA/results/lab.png)](DSA/README.md)
+
+在 288 条开发组有源配对仿真中，同样扫描的单头和四点方案各正确 96 次，误指从 47 次减到 22 次。四点加入测风后正确 192 次，96 次不判断。另做的强外吹侧风测试中，96 条有源记录均未触发初筛。详见[留出组](DSA/results/holdout.csv)和[交叉风向组](DSA/results/wind.csv)。这些数字评价已知端墙上的合成入口，不代表现场人员检出率。DSA 为 v0.2.0 之后的开发成果。
+
 ## 从这里开始
 
 | 你想做什么 | 打开哪个文件 |
 | --- | --- |
 | 先看运动和拆解 | [28 秒无声演示](S1_机构演示.mp4) · [在线下载 MP4](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/S1-motion.mp4) |
 | 复现普通硬地仿真 | [运行说明](simulation/README.md) · [MJCF 模型](simulation/model/S1_land.xml) · [控制器](simulation/land.py) · [13 组工况结果](simulation/results/comparison.csv) |
+| 试用多点感知 | [实验台与复现步骤](DSA/README.md) · [无真值的传感器输入](DSA/results/closed_loop.sensors.json) · [估计器](DSA/estimate.py) |
 | 核对样件与接口 | [询价表](工程资料/标准件/S1_标准件选型与询价.xlsx) · [B1 台架记录](RevB/B1_收货与台架记录.xlsx) · [五件试配片 STL](RevB/试件/S1_B1_gauges.stl) |
 | 查尺寸、机构与传感布局 | [六页中文图册](S1_设计图册.pdf) · A3 横向，含带尺寸的矢量投影及探头分解图 |
 | 调整姿态和查看内部 | [原生 FreeCAD 装配](Xunxi_S1.FCStd) · [直接下载 FCStd](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/Xunxi_S1.FCStd) |

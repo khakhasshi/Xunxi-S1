@@ -1,0 +1,656 @@
+{
+  "narrow": {
+    "scene": "open",
+    "reference": 1,
+    "first": 1,
+    "seed": 0,
+    "space": 0.21,
+    "side": 0,
+    "why": "narrow",
+    "frames_per_node": 500,
+    "heading_deg": 0.032,
+    "reference_heading_deg": -2.4634288809792076e-05,
+    "end_payout_mm": 384,
+    "end_xy_m": [
+      0.382,
+      0.0
+    ],
+    "peak_nm": 2.031666519605353,
+    "cap_s": 0.0,
+    "events": [
+      [
+        10.0,
+        "narrow"
+      ]
+    ],
+    "outputs_off": true
+  },
+  "blank": {
+    "scene": "clean",
+    "reference": 0,
+    "first": 1,
+    "seed": 0,
+    "space": 0.45,
+    "side": 0,
+    "why": "below_threshold",
+    "frames_per_node": 500,
+    "heading_deg": 0.032,
+    "reference_heading_deg": -2.4634288809792076e-05,
+    "end_payout_mm": 384,
+    "end_xy_m": [
+      0.382,
+      0.0
+    ],
+    "peak_nm": 2.031666519605353,
+    "cap_s": 0.0,
+    "events": [
+      [
+        10.0,
+        "below_threshold"
+      ]
+    ],
+    "outputs_off": true
+  },
+  "shadow": {
+    "scene": "baffle",
+    "reference": 1,
+    "first": 1,
+    "seed": 0,
+    "space": 0.45,
+    "side": 0,
+    "why": "weak_gradient",
+    "frames_per_node": 1720,
+    "heading_deg": 2.172,
+    "reference_heading_deg": 2.164120211725301,
+    "end_payout_mm": 384,
+    "end_xy_m": [
+      0.372,
+      0.0
+    ],
+    "peak_nm": 2.119817440196224,
+    "cap_s": 0.0,
+    "events": [
+      [
+        10.0,
+        "start_sweep"
+      ],
+      [
+        16.5,
+        "reverse_sweep"
+      ],
+      [
+        24.0,
+        "repeat_first_pose"
+      ],
+      [
+        31.5,
+        "weak_gradient"
+      ],
+      [
+        31.5,
+        "centre"
+      ],
+      [
+        33.5,
+        "hold"
+      ],
+      [
+        33.5,
+        "no_turn"
+      ],
+      [
+        34.1,
+        "off"
+      ]
+    ],
+    "outputs_off": true
+  },
+  "conflict": {
+    "scene": "cross",
+    "reference": 1,
+    "first": 1,
+    "seed": 6,
+    "space": 0.45,
+    "side": 0,
+    "why": "conflict",
+    "frames_per_node": 1720,
+    "heading_deg": 2.172,
+    "reference_heading_deg": 2.164120211725301,
+    "end_payout_mm": 384,
+    "end_xy_m": [
+      0.372,
+      0.0
+    ],
+    "peak_nm": 2.119817440196224,
+    "cap_s": 0.0,
+    "events": [
+      [
+        10.0,
+        "start_sweep"
+      ],
+      [
+        16.5,
+        "reverse_sweep"
+      ],
+      [
+        24.0,
+        "repeat_first_pose"
+      ],
+      [
+        31.5,
+        "conflict"
+      ],
+      [
+        31.5,
+        "centre"
+      ],
+      [
+        33.5,
+        "hold"
+      ],
+      [
+        33.5,
+        "no_turn"
+      ],
+      [
+        34.1,
+        "off"
+      ]
+    ],
+    "outputs_off": true
+  },
+  "loss": {
+    "scene": "open",
+    "reference": 1,
+    "first": 1,
+    "seed": 9,
+    "space": 0.45,
+    "side": 1,
+    "why": "review",
+    "frames_per_node": 1802,
+    "heading_deg": 3.202,
+    "reference_heading_deg": 3.1979637041332687,
+    "end_payout_mm": 473,
+    "end_xy_m": [
+      0.48,
+      0.004
+    ],
+    "peak_nm": 2.316868444486508,
+    "cap_s": 0.0,
+    "events": [
+      [
+        10.0,
+        "start_sweep"
+      ],
+      [
+        16.5,
+        "reverse_sweep"
+      ],
+      [
+        24.0,
+        "repeat_first_pose"
+      ],
+      [
+        31.5,
+        "review"
+      ],
+      [
+        31.5,
+        "centre"
+      ],
+      [
+        33.5,
+        "verify_left"
+      ],
+      [
+        35.14,
+        "heading_reached"
+      ],
+      [
+        35.74,
+        "off"
+      ]
+    ],
+    "outputs_off": true
+  },
+  "recover": {
+    "scene": "open",
+    "reference": 1,
+    "first": 1,
+    "seed": 0,
+    "space": 0.45,
+    "side": 1,
+    "why": "review",
+    "frames_per_node": 2105,
+    "heading_deg": -0.002,
+    "reference_heading_deg": 0.0003825651290511955,
+    "end_payout_mm": 0,
+    "end_xy_m": [
+      0.001,
+      -0.005
+    ],
+    "peak_nm": 2.316868444486508,
+    "cap_s": 0.0,
+    "events": [
+      [
+        10.0,
+        "start_sweep"
+      ],
+      [
+        16.5,
+        "reverse_sweep"
+      ],
+      [
+        24.0,
+        "repeat_first_pose"
+      ],
+      [
+        31.5,
+        "review"
+      ],
+      [
+        31.5,
+        "centre"
+      ],
+      [
+        33.5,
+        "verify_left"
+      ],
+      [
+        35.14,
+        "heading_reached"
+      ],
+      [
+        35.74,
+        "recover"
+      ],
+      [
+        41.8,
+        "cable_home"
+      ],
+      [
+        41.8,
+        "off"
+      ]
+    ],
+    "outputs_off": true
+  },
+  "step": {
+    "scene": "cross",
+    "reference": 1,
+    "first": 1,
+    "seed": 0,
+    "space": 0.45,
+    "side": 1,
+    "why": "review",
+    "frames_per_node": 1825,
+    "heading_deg": 4.856,
+    "reference_heading_deg": 4.851513158178898,
+    "end_payout_mm": 508,
+    "end_xy_m": [
+      0.515,
+      0.009000000000000001
+    ],
+    "peak_nm": 3.0,
+    "cap_s": 0.622,
+    "events": [
+      [
+        10.0,
+        "start_sweep"
+      ],
+      [
+        16.5,
+        "reverse_sweep"
+      ],
+      [
+        24.0,
+        "repeat_first_pose"
+      ],
+      [
+        31.5,
+        "review"
+      ],
+      [
+        31.5,
+        "centre"
+      ],
+      [
+        33.5,
+        "verify_left"
+      ],
+      [
+        35.6,
+        "fixed_time"
+      ],
+      [
+        36.2,
+        "off"
+      ]
+    ],
+    "outputs_off": true
+  },
+  "ramp": {
+    "scene": "cross",
+    "reference": 1,
+    "first": 1,
+    "seed": 0,
+    "space": 0.45,
+    "side": 1,
+    "why": "review",
+    "frames_per_node": 1825,
+    "heading_deg": 3.512,
+    "reference_heading_deg": 3.5083031679094594,
+    "end_payout_mm": 507,
+    "end_xy_m": [
+      0.515,
+      0.006
+    ],
+    "peak_nm": 2.316868444486508,
+    "cap_s": 0.0,
+    "events": [
+      [
+        10.0,
+        "start_sweep"
+      ],
+      [
+        16.5,
+        "reverse_sweep"
+      ],
+      [
+        24.0,
+        "repeat_first_pose"
+      ],
+      [
+        31.5,
+        "review"
+      ],
+      [
+        31.5,
+        "centre"
+      ],
+      [
+        33.5,
+        "verify_left"
+      ],
+      [
+        35.6,
+        "fixed_time"
+      ],
+      [
+        36.2,
+        "off"
+      ]
+    ],
+    "outputs_off": true
+  },
+  "ramp_opposite": {
+    "scene": "cross",
+    "reference": -1,
+    "first": 1,
+    "seed": 0,
+    "space": 0.45,
+    "side": -1,
+    "why": "review",
+    "frames_per_node": 1825,
+    "heading_deg": 0.298,
+    "reference_heading_deg": 0.2949001362698783,
+    "end_payout_mm": 507,
+    "end_xy_m": [
+      0.515,
+      0.003
+    ],
+    "peak_nm": 2.509433284480601,
+    "cap_s": 0.0,
+    "events": [
+      [
+        10.0,
+        "start_sweep"
+      ],
+      [
+        16.5,
+        "reverse_sweep"
+      ],
+      [
+        24.0,
+        "repeat_first_pose"
+      ],
+      [
+        31.5,
+        "review"
+      ],
+      [
+        31.5,
+        "centre"
+      ],
+      [
+        33.5,
+        "verify_right"
+      ],
+      [
+        35.6,
+        "fixed_time"
+      ],
+      [
+        36.2,
+        "off"
+      ]
+    ],
+    "outputs_off": true
+  },
+  "mirrored": {
+    "scene": "cross",
+    "reference": -1,
+    "first": -1,
+    "seed": 0,
+    "space": 0.45,
+    "side": -1,
+    "why": "review",
+    "frames_per_node": 1804,
+    "heading_deg": -3.209,
+    "reference_heading_deg": -3.2139477628058577,
+    "end_payout_mm": 476,
+    "end_xy_m": [
+      0.483,
+      -0.004
+    ],
+    "peak_nm": 2.318101937704346,
+    "cap_s": 0.0,
+    "events": [
+      [
+        10.0,
+        "start_sweep"
+      ],
+      [
+        16.5,
+        "reverse_sweep"
+      ],
+      [
+        24.0,
+        "repeat_first_pose"
+      ],
+      [
+        31.5,
+        "review"
+      ],
+      [
+        31.5,
+        "centre"
+      ],
+      [
+        33.5,
+        "verify_right"
+      ],
+      [
+        35.18,
+        "heading_reached"
+      ],
+      [
+        35.78,
+        "off"
+      ]
+    ],
+    "outputs_off": true
+  },
+  "opposite": {
+    "scene": "cross",
+    "reference": -1,
+    "first": 1,
+    "seed": 0,
+    "space": 0.45,
+    "side": -1,
+    "why": "review",
+    "frames_per_node": 2049,
+    "heading_deg": -3.128,
+    "reference_heading_deg": -3.130591699733863,
+    "end_payout_mm": 852,
+    "end_xy_m": [
+      0.864,
+      -0.006
+    ],
+    "peak_nm": 2.686234674350516,
+    "cap_s": 0.0,
+    "events": [
+      [
+        10.0,
+        "start_sweep"
+      ],
+      [
+        16.5,
+        "reverse_sweep"
+      ],
+      [
+        24.0,
+        "repeat_first_pose"
+      ],
+      [
+        31.5,
+        "review"
+      ],
+      [
+        31.5,
+        "centre"
+      ],
+      [
+        33.5,
+        "verify_right"
+      ],
+      [
+        40.08,
+        "heading_reached"
+      ],
+      [
+        40.68,
+        "off"
+      ]
+    ],
+    "outputs_off": true
+  },
+  "other_first": {
+    "scene": "cross",
+    "reference": 1,
+    "first": -1,
+    "seed": 0,
+    "space": 0.45,
+    "side": 1,
+    "why": "review",
+    "frames_per_node": 2048,
+    "heading_deg": 3.134,
+    "reference_heading_deg": 3.1260618315816826,
+    "end_payout_mm": 851,
+    "end_xy_m": [
+      0.862,
+      0.007
+    ],
+    "peak_nm": 2.684360633073565,
+    "cap_s": 0.0,
+    "events": [
+      [
+        10.0,
+        "start_sweep"
+      ],
+      [
+        16.5,
+        "reverse_sweep"
+      ],
+      [
+        24.0,
+        "repeat_first_pose"
+      ],
+      [
+        31.5,
+        "review"
+      ],
+      [
+        31.5,
+        "centre"
+      ],
+      [
+        33.5,
+        "verify_left"
+      ],
+      [
+        40.06,
+        "heading_reached"
+      ],
+      [
+        40.66,
+        "off"
+      ]
+    ],
+    "outputs_off": true
+  },
+  "feedback": {
+    "scene": "cross",
+    "reference": 1,
+    "first": 1,
+    "seed": 0,
+    "space": 0.45,
+    "side": 1,
+    "why": "review",
+    "frames_per_node": 1802,
+    "heading_deg": 3.202,
+    "reference_heading_deg": 3.1979637041332687,
+    "end_payout_mm": 473,
+    "end_xy_m": [
+      0.48,
+      0.004
+    ],
+    "peak_nm": 2.316868444486508,
+    "cap_s": 0.0,
+    "events": [
+      [
+        10.0,
+        "start_sweep"
+      ],
+      [
+        16.5,
+        "reverse_sweep"
+      ],
+      [
+        24.0,
+        "repeat_first_pose"
+      ],
+      [
+        31.5,
+        "review"
+      ],
+      [
+        31.5,
+        "centre"
+      ],
+      [
+        33.5,
+        "verify_left"
+      ],
+      [
+        35.14,
+        "heading_reached"
+      ],
+      [
+        35.74,
+        "off"
+      ]
+    ],
+    "outputs_off": true
+  }
+}

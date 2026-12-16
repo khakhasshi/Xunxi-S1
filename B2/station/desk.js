@@ -508,6 +508,7 @@ function update() {
   $('link').className = 'link ' + (s.error ? 'offline' : 'online');
   put('link', s.error ? '遥测中断' : s.sim ? 'QEMU · 联机' : '实机 · 联机');
   $('demo').hidden = !s.sim;
+  $('arrayLab').hidden = !s.has_lab || t.mode !== 0 || s.demo != null;
   if (s.error || !t.joints) {
     put('lastEvent', s.error || '固件初始化');
     return;

@@ -1,0 +1,13 @@
+﻿block,before,after,both_indicated,median_before_m,median_after_m,improved,worsened,tied_mm
+development,A*,D,110,0.1255,0.096,78,32,0
+development,D,Ew,118,0.1025,0.067,68,50,0
+development,Ew,E,168,0.089,0.061,74,21,73
+development,E0,E,168,0.061,0.061,0,0,168
+holdout,A*,D,74,0.24,0.253,26,48,0
+holdout,D,Ew,27,0.25,0.317,0,27,0
+holdout,Ew,E,107,0.053,0.047,29,17,61
+holdout,E0,E,107,0.047,0.047,0,0,107
+wind,A*,D,72,0.236,0.0995,56,16,0
+wind,D,Ew,69,0.095,0.125,32,37,0
+wind,Ew,E,212,0.0765,0.049,95,18,99
+wind,E0,E,217,0.05,0.05,0,0,217

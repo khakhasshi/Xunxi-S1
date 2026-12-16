@@ -1,0 +1,20 @@
+{
+  "case": "baffle",
+  "openfoam": "v2606",
+  "spacing_m": 0.03,
+  "cells": 342016,
+  "mesh_ok": true,
+  "simple_iterations": 360,
+  "continuity_local": 1.928365778e-08,
+  "scalar_residual": 4.593958844e-12,
+  "range_fraction": [
+    2.065540141e-10,
+    0.9949891885
+  ],
+  "diffusivity_m2_s": 0.0035,
+  "inlet_centre_m": [
+    3.0,
+    0.48,
+    0.12
+  ]
+}

@@ -28,6 +28,7 @@ from tools import HERE
 from wire import FIELDS, Controller, Mode
 
 ASSETS = HERE / 'station'
+ARRAY_LAB = HERE.parent / 'DSA' / 'results' / 'S1_DSA_lab.html'
 MODE_NAMES = ['未使能', '待命', '行进', '采样', '静听', '回收', '故障锁定', '复位', '急停']
 ALARM_NAMES = {
     'sag': '欠压',
@@ -48,6 +49,7 @@ class Mission:
     def __init__(self, options):
         self.options = options
         self.sim = not options.serial
+        self.has_lab = self.sim and ARRAY_LAB.is_file()
         self.source = 'QEMU_SIL' if self.sim else 'STM32_BENCH'
         self.coeff = (
             json.loads(options.calibration.read_text())['coefficients'] if options.calibration else {}
@@ -334,6 +336,7 @@ class Mission:
                 'operator': self.operator is who,
                 'session': self.session,
                 'sim': self.sim,
+                'has_lab': self.has_lab,
                 'trace': list(self.trace),
                 'route': self.route[-3000:],
                 'events': list(self.events)[:30],
@@ -448,7 +451,12 @@ def create_app(options):
     async def home(request):
         return web.FileResponse(ASSETS / 'index.html')
 
+    async def array_lab(request):
+        return web.FileResponse(ARRAY_LAB)
+
     root.router.add_get('/', home)
+    if m.has_lab:
+        root.router.add_get('/array', array_lab)
     root.router.add_get('/ws', ws)
     root.router.add_get('/image', image)
     root.router.add_get('/export', archive)

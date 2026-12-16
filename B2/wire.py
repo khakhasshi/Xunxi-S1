@@ -89,6 +89,9 @@ def decode(payload):
 class Controller:
     """One command in flight. A reader isolates frame parsing from the operator loop."""
 
+    sil_id = 0x10
+    sil_image = IMAGES / 'S1_B2_sil.elf'
+
     def __init__(self, port=None):
         self.seq = 0
         self.frames = Queue(maxsize=128)
@@ -102,7 +105,7 @@ class Controller:
             self.kind = 0x11
             self.rx = self.tx = serial.Serial(port, 115200, timeout=0.05, write_timeout=0.1)
         else:
-            self.kind = 0x10
+            self.kind = self.sil_id
             args = [
                 tool('qemu-system-arm'),
                 '-M',
@@ -115,7 +118,7 @@ class Controller:
                 'stdio',
                 '-no-reboot',
                 '-kernel',
-                str(IMAGES / 'S1_B2_sil.elf'),
+                str(self.sil_image),
             ]
             self.proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0)
             self.rx, self.tx = self.proc.stdout, self.proc.stdin
@@ -124,7 +127,7 @@ class Controller:
         if not port:
             try:
                 kind, seq, msg = self.receive(5.0)
-                if (kind, seq, msg) != (0x80, 0, b'B2\x10\x01\x14'):
+                if (kind, seq, msg) != (0x80, 0, b'B2' + bytes([self.kind, 1, 20])):
                     raise RuntimeError('Unexpected B2/QEMU greeting')
             except BaseException:
                 self.close()

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>寻息 S1 · 分布式感知实验台</title>
+    <style>
+      /*CSS*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 44 40" width="40" height="38" aria-hidden="true">
+          <path
+            d="M4 6 16 20 4 34M18 6 30 20 18 34"
+            stroke="#ffb747"
+            stroke-width="5.5"
+            fill="none"
+            stroke-linejoin="round"
+          />
+          <circle cx="39" cy="20" r="3" fill="#ffb747" /></svg
+        >寻息 S1
+      </div>
+      <div class="name">分布式感知实验台</div>
+      <nav><button id="replay" class="on">感知回放</button><button id="compare">方案对照</button></nav>
+      <div class="grow"></div>
+      <span class="tag" id="edition">DSA 01</span><button id="simulate" class="accent" hidden>运行闭环</button
+      ><button id="save" class="thin">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg>导出数据
+      </button>
+    </header>
+    <dialog id="setup">
+      <form id="settings">
+        <h2><i></i>运行四节点闭环</h2>
+        <p id="scenario"></p>
+        <label
+          >可用净宽（mm）<input type="number" id="space" min="100" max="1500" step="1" value="450" required
+        /></label>
+        <label class="checkbox"><input id="recover" type="checkbox" />复核后尝试按收缆计长回撤</label>
+        <p>
+          四个 QEMU 实例将按方案 E 采样并控制 MuJoCo 蛇身。局部净宽小于 360 mm
+          或初筛信号过弱时提前结束。可随时停止。
+        </p>
+        <div>
+          <button type="button" id="cancel">取消</button
+          ><button class="accent" type="submit">开始仿真</button>
+        </div>
+      </form>
+    </dialog>
+    <main id="work">
+      <section class="config">
+        <label>气流场<select id="scene"></select></label>
+        <label>方案<select id="method"></select></label>
+        <label
+          >入口侧<select id="side">
+            <option value="1">左侧 +Y</option>
+            <option value="-1">右侧 −Y</option>
+          </select></label
+        >
+        <label
+          >首扫<select id="first">
+            <option value="1">向左</option>
+            <option value="-1">向右</option>
+          </select></label
+        >
+        <label
+          >信号样本<select id="seed">
+            <option value="0">默认样本</option>
+            <option value="6">干扰热靶</option>
+            <option value="9">B09 丢帧</option>
+          </select></label
+        >
+        <div class="grow"></div>
+        <button id="closed">闭环记录</button>
+      </section>
+      <div id="liveStatus" hidden aria-live="polite">
+        <span id="liveText"></span><a id="raw" hidden download="S1-DSA-50Hz.zip">下载 50 Hz 原始记录 ↓</a>
+      </div>
+      <div class="grid">
+        <section class="field panel">
+          <div class="title">
+            <h2><i></i>空间浓度场</h2>
+            <span class="label" id="where"></span>
+            <div class="grow"></div>
+            <label class="checkbox"><input type="checkbox" checked id="show" />参考场</label
+            ><button class="tiny" id="zoom">阵列近景</button>
+          </div>
+          <div class="mapframe">
+            <canvas id="map" aria-label="当前蛇身姿态、测点、CFD 场和入口侧建议"></canvas>
+          </div>
+          <div class="bar">
+            <span id="phase"></span>
+            <div class="grow"></div>
+            <span id="span"></span>
+          </div>
+        </section>
+        <section class="panel decision">
+          <div class="title">
+            <h2><i></i>搜索判断</h2>
+            <div class="grow"></div>
+            <span id="judge" class="tag"></span>
+          </div>
+          <div class="verdict">
+            <div><small>局部浓度升高方向</small><b id="gradient"></b></div>
+            <div><small>建议复核的入口侧</small><b id="choice"></b></div>
+          </div>
+          <div class="reason" id="reason"></div>
+          <div id="details"></div>
+          <div class="belief">
+            <div>端墙候选分布 <small>相对权重</small></div>
+            <canvas id="weights"></canvas>
+          </div>
+        </section>
+        <section class="panel chart">
+          <div class="title">
+            <h2><i></i>同步采样</h2>
+            <small>CO₂ · ppm</small>
+            <div class="grow"></div>
+            <div id="chips"></div>
+          </div>
+          <div class="plot"><canvas id="lines"></canvas></div>
+          <div class="player">
+            <button class="accent" id="play" aria-label="播放或暂停">▶</button
+            ><button id="reset" class="tiny" aria-label="回到起点">↺</button
+            ><span class="time" id="time"></span
+            ><input id="seek" type="range" min="0" step="1" aria-label="回放时间" /><select
+              id="rate"
+              aria-label="播放速度"
+            >
+              <option value="1">1×</option>
+              <option value="2" selected>2×</option>
+              <option value="4">4×</option>
+            </select>
+          </div>
+        </section>
+        <section class="panel readings">
+          <div class="title">
+            <h2><i></i>测点读数</h2>
+            <div class="grow"></div>
+            <small title="Δ = 前后两次 A 姿态的平均浓度 − B 姿态浓度，单位 ppm">推算位置 · Δ 为镜像差</small>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>节点</th>
+                <th>X / m</th>
+                <th>Y / m</th>
+                <th>ppm</th>
+                <th>Δ ppm</th>
+              </tr>
+            </thead>
+            <tbody id="values"></tbody>
+          </table>
+        </section>
+      </div>
+      <footer><span id="provenance"></span><span>合成示踪场 · 不代表人员定位精度</span></footer>
+    </main>
+    <main hidden id="stats">
+      <div class="stats-top">
+        <div>
+          <h1>同一环境下，哪种方案更可靠？</h1>
+          <p>判断的是端墙上示踪入口的左右方向。没有足够证据时保留“不判断”。</p>
+        </div>
+        <select id="group" aria-label="对照场景"></select>
+      </div>
+      <div id="scores" class="panel"></div>
+      <section class="notes panel">
+        <h2>怎样读这组实验</h2>
+        <p>
+          每种方案使用相同的标称环境和随机扰动。开发组含 3 种流场、左右镜像、24 组噪声和两种首扫次序，共 288
+          组有源配对记录，另有 96 组无定向源对照。独立复核使用两种新流场和另外 24
+          个种子。配对记录不是独立的实地搜索。
+        </p>
+        <p>
+          A 与 B 的测点近乎共线，可以发现异常，不能在单次直行中可靠区分左右。A* 在相同的 A–B–A
+          姿态中只读取鼻端，检验增加三个参考点的价值。Ew 不用热像。E0 只在直列时测风，E
+          还会检查不同姿态间的风速差。
+        </p>
+        <p>
+          交叉风向组独立组合左右入口与两种风向，使用种子
+          48–71。外吹时气流把示踪物带离阵列，初筛可能完全漏检。细网格复核仅重算开发组的三类有源流场。
+        </p>
+        <p>
+          正确率分母包括不判断的有源记录。误差只统计给出方向的样本，横向误差以已知 X = 3 m
+          的端墙为基准。图中的颜色和箭头为 OpenFOAM 参考值，算法只使用各传感器的读数。
+        </p>
+      </section>
+    </main>
+    <script id="data" type="application/json">
+      /*DATA*/
+    </script>
+    <script>
+      /*PROGRAM*/
+    </script>
+  </body>
+</html>

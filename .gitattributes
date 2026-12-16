@@ -21,6 +21,10 @@ B2/hardware/kicad/** -text linguist-generated=true
 B2/hardware/review/** -text linguist-generated=true
 B2/hardware/review/*.svg -diff
 B2/results/*.csv linguist-generated=true
+DSA/firmware/*.elf binary linguist-generated=true
+DSA/firmware/*.bin binary linguist-generated=true
+DSA/results/*.csv linguist-generated=true
+DSA/results/S1_DSA_lab.html -diff linguist-generated=true
 *.pdf binary
 *.jpg binary
 *.gif binary
