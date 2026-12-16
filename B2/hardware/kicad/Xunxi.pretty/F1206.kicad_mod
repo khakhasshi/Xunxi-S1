@@ -1,0 +1,8 @@
+(footprint "F1206" (version 20240108)(generator "Xunxi")(layer "F.Cu")
+      (property "Reference" "REF**"(at 0.0 -1.775 0)(layer "F.SilkS")(effects(font(size .8 .8)(thickness .12))))
+      (property "Value" "F1206"(at 0.0 2.325 0)(layer "F.Fab")(effects(font(size .8 .8)(thickness .12))))
+      (attr smd)
+      (fp_rect(start -2.275 -1.125)(end 2.275 1.125)(stroke(width .05)(type default))(fill none)(layer "F.CrtYd"))
+    (pad "1" smd roundrect(at -1.4 0)(size 1.25 1.75)(layers "F.Cu" "F.Paste" "F.Mask")(roundrect_rratio .15))
+(pad "2" smd roundrect(at 1.4 0)(size 1.25 1.75)(layers "F.Cu" "F.Paste" "F.Mask")(roundrect_rratio .15))
+(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1206_3216Metric.step"(offset(xyz 0 0 0))(scale(xyz 1 1 1))(rotate(xyz 0 0 0))))

@@ -15,6 +15,12 @@
 *.command text eol=lf
 simulation/model/S1_land.xml text eol=lf linguist-generated=true
 simulation/results/*.csv linguist-generated=true
+B2/firmware/images/*.elf binary linguist-generated=true
+B2/firmware/images/*.bin binary linguist-generated=true
+B2/hardware/kicad/** -text linguist-generated=true
+B2/hardware/review/** -text linguist-generated=true
+B2/hardware/review/*.svg -diff
+B2/results/*.csv linguist-generated=true
 *.pdf binary
 *.jpg binary
 *.gif binary

@@ -1,0 +1,22 @@
+{
+  "source_v": 24.0,
+  "fixed_length_m": 10.0,
+  "copper_ohm_per_m_20c": 0.0535,
+  "temperature_c": 35.0,
+  "source_and_connectors_ohm": 0.15,
+  "loop_uh_per_m": 0.65,
+  "cable_nf_per_m": 0.08,
+  "bulk_uf": 470,
+  "bulk_esr_ohm": 0.08,
+  "input_limit_a": 2.3,
+  "input_min_v": 20.5,
+  "reel_core_mm": 110,
+  "reel_width_mm": 110,
+  "cable_od_mm": 7.5,
+  "meter_diameter_mm": 40,
+  "counts_per_turn": 1024,
+  "load_n_per_m": 0.16,
+  "preload_n": 0.60,
+  "stiffness_n_per_m": 54.0,
+  "damping_ns_per_m": 3.0
+}

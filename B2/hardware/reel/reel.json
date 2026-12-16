@@ -1,0 +1,22 @@
+{
+  "cable_layers": [
+    {
+      "radius_mm": 58.75,
+      "turns": 14,
+      "length_m": 5.16792
+    },
+    {
+      "radius_mm": 66.25,
+      "turns": 11.6083,
+      "length_m": 4.83208
+    }
+  ],
+  "full_radius_mm": 66.25,
+  "capstan_mm_per_count": 0.1227184630308513,
+  "ideal_nm_at_6N": 0.3975,
+  "no_load_rpm_at_0_3m_s": 48.762,
+  "static_pairs_checked": 465,
+  "model": "Envelope only. No live cable routing.",
+  "features": 31,
+  "step_solids": 55
+}

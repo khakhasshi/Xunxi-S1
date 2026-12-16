@@ -14,6 +14,14 @@
 | Drive 15 joints and four axles in Python. Compare speed, swept width, wheel loads and startup torque across 13 runs. | Inspect a single pitch joint, a parallel-shaft wheel drive and a two-valve sensing head. Includes five fit coupons and a bench log. |
 | [Simulation ZIP](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/Xunxi-S1-MuJoCo-v0.2.0.zip) · [29 s comparison](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/S1_gaits.mp4) · [Report](simulation/results/S1_land_report.pdf) | [Bench ZIP](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/Xunxi-S1-RevB1-v0.2.0.zip) · [FreeCAD](RevB/Xunxi_S1_RevB.FCStd) · [Illustrated guide](RevB/B1_首件试验手册.pdf) |
 
+## B2 · Embedded integration build
+
+The [B2 engineering workspace](B2/README.md) runs Cortex-M4F firmware on a QEMU STM32F405 coupled to MuJoCo and a local ground station. It includes a separate bench firmware target, an editable four-layer KiCad controller board, ngspice cases, a FreeCAD reel study and a [test report](B2/results/S1_B2_report.pdf). Evidence comes from simulations and design checks; hardware validation is pending. This development build postdates the v0.2.0 release archives.
+
+[![B2 operator station with simulated thermal target and tether telemetry](B2/results/station.png)](B2/README.md)
+
+See the [pre-B2 product readiness workbook](工程资料/S1_产品化缺口与验证计划.xlsx) and [candidate sensor locations](docs/media/array-geometry.png) derived from recorded body geometry. Their generators are `design/product_readiness.py` and `design/array_geometry.py`.
+
 ## Choose a starting point
 
 | Goal | File |

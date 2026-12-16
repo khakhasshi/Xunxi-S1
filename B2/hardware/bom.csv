@@ -1,0 +1,50 @@
+﻿Ref,Value,Package,Count,Notes
+U1,STM32F405RGT6,LQFP64_10x10_P0.50,1,ST · internal HSI 16 MHz
+U2,AP2112K-3.3,SOT23_5,1,Diodes Inc. / 5 V logic rail only
+F1,PTC 0.5A,F1206,1,5 V input only · 6 V min rating
+D1,PWR green,LED0603,1,K = pad 1
+J1,POWER,HDR_V3,1,逻辑 5 V / 共地 / 24 V 仅测量
+J2,ANALOG,HDR_V4,1,张力调理器 0.2–2.7 V；电流 1 V/A
+J3,SPRINT,HDR_V4,1,P20 · 38400 8N1；TX 接模块 RX
+J4,WHEEL,HDR_H5,1,P06 · PH/EN 模式；电机另供 12 V
+J5,REEL,HDR_H4,1,外置卷盘桥 · PWM + DIR；驱动另供电
+J6,AXIS,HDR_H4,1,外置执行器网关 · 115200 8N1；正常时 AX_TRIP 拉低
+J7,AUX,HDR_V6,1,干燥和急停正常均接地；阀泵信号至外部开关板
+J8,RL ENC,HDR_V4,1,计长轮编码器 A/B · 1024 计数/转
+J9,LINK,HDR_V3,1,短线 TTL 3.3 V 接外置全双工 RS-422 / USB 适配器
+J10,SWD,HDR_H5,1,SWD · 3V3 仅作电平参考
+J11,WH ENC,HDR_H4,1,新增轮轴 A/B 编码器 · 输出轴 1024 计数/转
+J12,I2C,HDR_H4,1,LSM6DSOX 0x6A + P28 SHT45 0x44，短总线
+R1,100k,R0603,1,0.1% 50 V sense only
+R2,10k,R0603,1,0.1% ADC divider
+C1,100n,C0603,1,X7R ADC low-pass
+C2,4u7,C0805,1,X7R 10 V regulator input
+C3,10u,C0805,1,X7R 10 V regulator output
+C4,1u,C0603,1,VDDA bulk
+C5,10n,C0603,1,VDDA bypass
+C6,100n,C0603,1,VDD bypass
+C7,100n,C0603,1,VDD bypass
+C8,100n,C0603,1,VDD bypass
+C9,100n,C0603,1,VDD bypass
+C10,2u2,C0603,1,X7R low ESR · VCAP1
+C11,2u2,C0603,1,X7R low ESR · VCAP2
+C12,100n,C0603,1,reset filtering
+R3,10k,R0603,1,boot from flash
+R4,10k,R0603,1,reset bias
+R5,4k7,R0603,1,I2C clock pull-up
+R6,4k7,R0603,1,I2C data pull-up
+R7,10k,R0603,1,reset pulldown
+R8,10k,R0603,1,reset pulldown
+R9,10k,R0603,1,reset pulldown
+R10,10k,R0603,1,reset pulldown
+R11,10k,R0603,1,reset pulldown
+R12,10k,R0603,1,reset pulldown
+R13,10k,R0603,1,status pull-up
+R14,10k,R0603,1,status pull-up
+R15,10k,R0603,1,status pull-up
+R16,10k,R0603,1,status pull-up
+R17,1k,R0603,1,series filter
+C13,100n,C0603,1,ADC filter
+R18,1k,R0603,1,series filter
+C14,100n,C0603,1,ADC filter
+R19,1k,R0603,1,power indicator

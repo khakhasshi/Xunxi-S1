@@ -1,5 +1,10 @@
 # 版本记录 · Changelog
 
+## 开发中 · Unreleased
+
+- **[B2 嵌入式联调 / Embedded integration](B2/README.md)** — STM32F405 实板与 QEMU 双目标、KiCad 四层主控板、ngspice 供电模型、FreeCAD 卷盘、传感器标定工具、无 GPS 里程推算、地面站及故障注入。The firmware and free-base model were exercised together in software. Physical tests are pending.
+- **研究资料 / Studies** — [v0.2.0 基准的产品化计划](工程资料/S1_产品化缺口与验证计划.xlsx)与[可变形阵列四点布置分析](docs/media/array-geometry.png)。
+
 ## [v0.2.0](https://github.com/khakhasshi/Xunxi-S1/releases/tag/v0.2.0) · 2026-12-16 · MuJoCo + Rev B1
 
 **整蛇陆地动力学、前段试验台与标准件选型。** Ground dynamics for the Rev A snake, a separate Rev B1 bench assembly and a component study.

@@ -18,6 +18,8 @@ These scopes also apply within `RevB/`: original mechanical CAD, fit coupons, pa
 
 In `simulation/`, the original Rev A geometry, meshes and mechanical parameters in `model/` follow the hardware licence, the Python generators, controllers and launch scripts follow the software licence, and the simulation reports, numerical outputs and rendered media follow the documentation licence.
 
+In `B2/`, the original circuits, PCB, wiring definitions and reel geometry follow CERN-OHL-P-2.0. Firmware, host and station code follow MIT. Original documentation, plots and simulation outputs follow CC BY 4.0. The board references the separately installed [KiCad 3D libraries](https://www.kicad.org/libraries/license/) for package visualization. QEMU, the toolchains, KiCad and ngspice remain separate tools under their own licences.
+
 `工程资料/标准件/` contains project-authored selection notes, a workbook and numerical fit summaries under the documentation licence. Product names and links identify the sources. The original supplier CAD files, datasheets and local assemblies embedding them are not distributed or relicensed here.
 
 ## Hardware notice · 硬件声明

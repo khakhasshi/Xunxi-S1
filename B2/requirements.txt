@@ -1,0 +1,7 @@
+numpy==2.5.5
+mujoco==3.17.0
+aiohttp==3.14.5
+pyserial==3.5
+pyelftools==0.33
+Pillow==13.0.0
+matplotlib==3.11.2

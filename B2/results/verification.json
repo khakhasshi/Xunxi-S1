@@ -1,0 +1,126 @@
+{
+  "model": "netduinoplus2",
+  "firmware_sha256": "24d72602a8d4d56c07cf3103b63dac418bda4fd85ec66032cb02ca819896c2b3",
+  "qemu": "xPack QEMU emulator version 9.2.4",
+  "dt_s": 0.02,
+  "source": "QEMU + MuJoCo, synthetic sensors, no physical readings",
+  "link": {
+    "watchdog_mcu_ms": 250,
+    "damaged_or_old_frames_rejected": 3,
+    "fault_cases": {
+      "emergency": [
+        "急停"
+      ],
+      "voltage": [
+        "母线电压"
+      ],
+      "current": [
+        "过流"
+      ],
+      "leak": [
+        "漏水"
+      ],
+      "tension": [
+        "张力过高"
+      ],
+      "bridge": [
+        "驱动器故障"
+      ],
+      "gyro": [
+        "传感器无效"
+      ],
+      "command": [
+        "指令越界"
+      ],
+      "gas": [
+        "传感器无效"
+      ],
+      "pull_open": [
+        "传感器无效"
+      ],
+      "local_stop": [
+        "急停"
+      ],
+      "axis": [
+        "驱动器故障"
+      ],
+      "wheel_encoder": [
+        "轮轴无反馈"
+      ]
+    }
+  },
+  "power_faults": {
+    "bench": [],
+    "nominal": [],
+    "hot": [],
+    "overload": [
+      "母线电压",
+      "过流"
+    ],
+    "long": [
+      "母线电压"
+    ]
+  },
+  "mission": {
+    "samples": 820,
+    "max_forward_mm": 586,
+    "end_xy_mm": [
+      7,
+      0
+    ],
+    "max_odom_error_mm": 7.561,
+    "max_tension_n": 1.05,
+    "max_cable_mm": 576,
+    "end_payout_mm": 0,
+    "faults": [],
+    "end_pwm": 0,
+    "end_winch": 0
+  },
+  "curve": {
+    "samples": 360,
+    "max_forward_mm": 809,
+    "end_xy_mm": [
+      809,
+      69
+    ],
+    "max_odom_error_mm": 12.598,
+    "max_tension_n": 0.99,
+    "max_cable_mm": 799,
+    "end_payout_mm": 799,
+    "faults": [],
+    "end_pwm": 596,
+    "end_winch": 138
+  },
+  "jam": {
+    "samples": 124,
+    "max_forward_mm": 158,
+    "end_xy_mm": [
+      158,
+      0
+    ],
+    "max_odom_error_mm": 2.531,
+    "max_tension_n": 3.13,
+    "max_cable_mm": 116,
+    "end_payout_mm": 116,
+    "faults": [
+      "卷盘卡滞"
+    ],
+    "end_pwm": 0,
+    "end_winch": 0
+  },
+  "wave": {
+    "samples": 570,
+    "max_forward_mm": 1673,
+    "end_xy_mm": [
+      1673,
+      -96
+    ],
+    "max_odom_error_mm": 47.248,
+    "max_tension_n": 1.87,
+    "max_cable_mm": 1829,
+    "end_payout_mm": 1829,
+    "faults": [],
+    "end_pwm": 651,
+    "end_winch": 139
+  }
+}

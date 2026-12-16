@@ -1,0 +1,6 @@
+case,length_m,temp_c,step_a,min_v,min_adc_v,loss_w,dc_error_mv,low_voltage,overcurrent
+bench,3,25,1.8,23.14075,2.103704,1.546,0.1,False,False
+nominal,10,35,1.8,21.69021,1.971837,4.157,0.253,False,False
+hot,10,65,2.25,20.82897,1.893542,7.134,0.267,False,False
+overload,10,35,2.8,20.40715,1.855195,10.059,0.238,True,True
+long,20,35,1.8,19.65049,1.786408,7.828,0.432,True,False

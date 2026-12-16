@@ -1,0 +1,16 @@
+channel,reading,reference,subset
+ppm,390,400,fit
+ppm,790,800,fit
+ppm,1190,1200,fit
+ppm,591,600,check
+ppm,990,1001,check
+temp_centi,1490,1500,fit
+temp_centi,2490,2500,fit
+temp_centi,3490,3500,fit
+temp_centi,1993,2000,check
+temp_centi,2987,3000,check
+rh_centi,3010,3000,fit
+rh_centi,5010,5000,fit
+rh_centi,8010,8000,fit
+rh_centi,4030,4000,check
+rh_centi,5990,6000,check

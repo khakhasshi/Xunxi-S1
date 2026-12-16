@@ -14,6 +14,16 @@
 | 用 Python 控制 15 个关节和 4 根轮轴。13 组工况，比较速度、侧摆占宽、轮载与起步转矩。 | 用一个俯仰关节、一对驱动轮和双阀探头验证接口。含三轴传动、五件试配片与测量记录表。 |
 | [独立仿真包](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/Xunxi-S1-MuJoCo-v0.2.0.zip) · [29 秒对照视频](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/S1_gaits.mp4) · [四页报告](simulation/results/S1_land_report.pdf) | [独立台架包](https://github.com/khakhasshi/Xunxi-S1/releases/download/v0.2.0/Xunxi-S1-RevB1-v0.2.0.zip) · [原生装配](RevB/Xunxi_S1_RevB.FCStd) · [首件手册](RevB/B1_首件试验手册.pdf) |
 
+## B2 · 嵌入式联调开发版
+
+[B2 工程说明](B2/README.md) · [四页验证报告](B2/results/S1_B2_report.pdf) · [KiCad 原理图](B2/hardware/review/S1_B2_schematic.pdf) · [卷盘台架](B2/hardware/reel/S1_B2_reel.FCStd)
+
+在 QEMU 的 STM32F405 上运行 ARM 固件，通过虚拟串口接入 MuJoCo 整蛇、尾缆和地面站。包含独立的台架固件、四层控制板、ngspice 电源算例与通信故障试验。当前证据来自仿真和设计检查，硬件采样与负载测试待做。B2 开发文件在 `B2/`，不在此前的 v0.2.0 发行包中。
+
+[![B2 操作端：相对航迹、热像、运动控制与收放缆](B2/results/station.png)](B2/README.md)
+
+[产品化缺口与验证计划](工程资料/S1_产品化缺口与验证计划.xlsx)以 B2 之前的 v0.2.0 为评估基准。[四测点阵列几何](docs/media/array-geometry.png)用已记录的蛇身位姿评估可用的横向跨度。两份资料的重建脚本分别为 `design/product_readiness.py` 与 `design/array_geometry.py`。
+
 ## 从这里开始
 
 | 你想做什么 | 打开哪个文件 |

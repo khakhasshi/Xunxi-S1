@@ -1,0 +1,31 @@
+* Xunxi S1 B2 - 24 V bench feed, differential cable and local VBUS ADC
+* Engineering load steps at the input to off-board converters. No SMPS switching model.
+* Run in this directory with ngspice -b supply.cir, or ../power.py for all corners.
+.param VIN=24 LEN=10 DEG=35 RPER=0.0535 RS=0.15 LU=0.65 CN=0.08 BULK=470 ESR=0.08 PEAK=1.8
+.param RW={RPER*LEN*(1+0.00393*(DEG-20))}
+VSH source 0 {VIN}
+Rconnector source terminal {RS}
+Rpos terminal wire {RW}
+Lloop wire vbus {LEN*LU*1u}
+Rreturn ret 0 {RW}
+Ccable vbus ret {LEN*CN*1n}
+Resr vbus cap {ESR}
+Cbulk cap ret {BULK*1u}
+* R1/R2/C1 correspond to the board net BUS_ADC, measured with respect to ret.
+R1 vbus adc 100k
+R2 adc ret 10k
+C1 adc ret 100n
+* 0.32 A logic, 0.80 A scan, actuator startup, then 0.95 A moving load.
+Iload vbus ret PWL(0 0.32 8m 0.32 8.2m 0.8 17m 0.8 17.05m {PEAK} 45m {PEAK} 46m 0.95 65m 0.95 66m 0.32 85m 0.32)
+.control
+set noaskquit
+set wr_singlescale
+set wr_vecnames
+tran 10u 85m
+let vr = v(vbus)-v(ret)
+let read_adc = v(adc)-v(ret)
+let amps = -i(VSH)
+wrdata supply.dat vr read_adc amps
+quit
+.endc
+.end

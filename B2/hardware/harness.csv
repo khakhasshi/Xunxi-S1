@@ -1,0 +1,51 @@
+﻿Connector,Port,Pin,Net,STM32 pin,Interface
+J1,POWER,1,5V_IN,—,逻辑 5 V / 共地 / 24 V 仅测量
+J1,POWER,2,GND,—,逻辑 5 V / 共地 / 24 V 仅测量
+J1,POWER,3,VBUS_SENSE,PA0,逻辑 5 V / 共地 / 24 V 仅测量
+J2,ANALOG,1,GND,—,张力调理器 0.2–2.7 V；电流 1 V/A
+J2,ANALOG,2,PULL_IN,PA1,张力调理器 0.2–2.7 V；电流 1 V/A
+J2,ANALOG,3,CURRENT_IN,PA4,张力调理器 0.2–2.7 V；电流 1 V/A
+J2,ANALOG,4,GND,—,张力调理器 0.2–2.7 V；电流 1 V/A
+J3,SPRINT,1,3V3,—,P20 · 38400 8N1；TX 接模块 RX
+J3,SPRINT,2,GAS_TX,PA2,P20 · 38400 8N1；TX 接模块 RX
+J3,SPRINT,3,GAS_RX,PA3,P20 · 38400 8N1；TX 接模块 RX
+J3,SPRINT,4,GND,—,P20 · 38400 8N1；TX 接模块 RX
+J4,WHEEL,1,GND,—,P06 · PH/EN 模式；电机另供 12 V
+J4,WHEEL,2,WH_PWM,PA6,P06 · PH/EN 模式；电机另供 12 V
+J4,WHEEL,3,WH_DIR,PB0,P06 · PH/EN 模式；电机另供 12 V
+J4,WHEEL,4,WH_SLEEP_N,PB1,P06 · PH/EN 模式；电机另供 12 V
+J4,WHEEL,5,WH_FAULT_N,PB15,P06 · PH/EN 模式；电机另供 12 V
+J5,REEL,1,GND,—,外置卷盘桥 · PWM + DIR；驱动另供电
+J5,REEL,2,RL_PWM,PA7,外置卷盘桥 · PWM + DIR；驱动另供电
+J5,REEL,3,RL_DIR,PC4,外置卷盘桥 · PWM + DIR；驱动另供电
+J5,REEL,4,RL_SLEEP_N,PC5,外置卷盘桥 · PWM + DIR；驱动另供电
+J6,AXIS,1,GND,—,外置执行器网关 · 115200 8N1；正常时 AX_TRIP 拉低
+J6,AXIS,2,JOINT_TX,PB10,外置执行器网关 · 115200 8N1；正常时 AX_TRIP 拉低
+J6,AXIS,3,JOINT_RX,PB11,外置执行器网关 · 115200 8N1；正常时 AX_TRIP 拉低
+J6,AXIS,4,AX_TRIP,PB13,外置执行器网关 · 115200 8N1；正常时 AX_TRIP 拉低
+J7,AUX,1,GND,—,干燥和急停正常均接地；阀泵信号至外部开关板
+J7,AUX,2,WET,PB12,干燥和急停正常均接地；阀泵信号至外部开关板
+J7,AUX,3,STOP,PB14,干燥和急停正常均接地；阀泵信号至外部开关板
+J7,AUX,4,VALVES,PC8,干燥和急停正常均接地；阀泵信号至外部开关板
+J7,AUX,5,PUMP,PC9,干燥和急停正常均接地；阀泵信号至外部开关板
+J7,AUX,6,GND,—,干燥和急停正常均接地；阀泵信号至外部开关板
+J8,RL ENC,1,3V3,—,计长轮编码器 A/B · 1024 计数/转
+J8,RL ENC,2,RL_A,PC6,计长轮编码器 A/B · 1024 计数/转
+J8,RL ENC,3,RL_B,PC7,计长轮编码器 A/B · 1024 计数/转
+J8,RL ENC,4,GND,—,计长轮编码器 A/B · 1024 计数/转
+J9,LINK,1,GND,—,短线 TTL 3.3 V 接外置全双工 RS-422 / USB 适配器
+J9,LINK,2,LINK_TX,PA9,短线 TTL 3.3 V 接外置全双工 RS-422 / USB 适配器
+J9,LINK,3,LINK_RX,PA10,短线 TTL 3.3 V 接外置全双工 RS-422 / USB 适配器
+J10,SWD,1,3V3,—,SWD · 3V3 仅作电平参考
+J10,SWD,2,SWCLK,PA14,SWD · 3V3 仅作电平参考
+J10,SWD,3,GND,—,SWD · 3V3 仅作电平参考
+J10,SWD,4,SWDIO,PA13,SWD · 3V3 仅作电平参考
+J10,SWD,5,NRST,—,SWD · 3V3 仅作电平参考
+J11,WH ENC,1,GND,—,新增轮轴 A/B 编码器 · 输出轴 1024 计数/转
+J11,WH ENC,2,WH_A,PB6,新增轮轴 A/B 编码器 · 输出轴 1024 计数/转
+J11,WH ENC,3,WH_B,PB7,新增轮轴 A/B 编码器 · 输出轴 1024 计数/转
+J11,WH ENC,4,3V3,—,新增轮轴 A/B 编码器 · 输出轴 1024 计数/转
+J12,I2C,1,3V3,—,LSM6DSOX 0x6A + P28 SHT45 0x44，短总线
+J12,I2C,2,SCL,PB8,LSM6DSOX 0x6A + P28 SHT45 0x44，短总线
+J12,I2C,3,SDA,PB9,LSM6DSOX 0x6A + P28 SHT45 0x44，短总线
+J12,I2C,4,GND,—,LSM6DSOX 0x6A + P28 SHT45 0x44，短总线

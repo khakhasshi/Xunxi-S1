@@ -1,0 +1,18 @@
+{
+  "ms": 7720,
+  "label": "模拟热靶 A",
+  "bearing": 6.15,
+  "manual_range_m": 2.6,
+  "x": 3.486,
+  "y": 0.281,
+  "origin_x": 0.901,
+  "origin_y": 0.0,
+  "ppm": 796,
+  "payout_mm": 576,
+  "allowance_m": 0.314,
+  "test_reference_m": [
+    3.5,
+    0.28
+  ],
+  "test_error_m": 0.014
+}
