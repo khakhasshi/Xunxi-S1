@@ -1,0 +1,6949 @@
+{
+  "case": "straight",
+  "driver": "haiku55-vector",
+  "model": {
+    "providerID": "amazon-bedrock",
+    "id": "us.anthropic.claude-haiku-5-5",
+    "variant": "medium"
+  },
+  "reference_only": {
+    "slot": 3,
+    "method": "E",
+    "target": [
+      1.7,
+      0.06
+    ],
+    "objects": [],
+    "driver": "haiku55-vector",
+    "signal": "normal"
+  },
+  "status": "found",
+  "reason": "已找到目标：视线无遮挡、距离 ≤ 0.30 m，停车采气复核通过",
+  "sim_s": 27.3,
+  "wall_s": 68.38,
+  "off": true,
+  "events": [
+    [
+      0.0,
+      "启动四个 MCU，读取载荷身份"
+    ],
+    [
+      0.3,
+      "传感节点就绪，轮驱使能"
+    ],
+    [
+      0.7,
+      "actuate · 原地左右扫描寻找示踪源，保持停止，读取热成像、风和测距数据"
+    ],
+    [
+      6.72,
+      "逐轴序列到期；解除全部轴输出"
+    ],
+    [
+      6.8,
+      "actuate · 未见示踪源，前进约6米并左右探头，同时读取热成像、风和测距，再决定新视点"
+    ],
+    [
+      12.82,
+      "逐轴序列到期；解除全部轴输出"
+    ],
+    [
+      12.9,
+      "actuate · 原地左探扫描，读取热成像、风和测距，未定位示踪源前不采样"
+    ],
+    [
+      15.92,
+      "逐轴序列到期；解除全部轴输出"
+    ],
+    [
+      16.0,
+      "actuate · 当前视点未见示踪源，短距前进约0.3m并转头换位，同时读取热成像、风和测距，之后再决定是否采样"
+    ],
+    [
+      21.02,
+      "逐轴序列到期；解除全部轴输出"
+    ],
+    [
+      21.1,
+      "actuate · 原地左探扫描，读取热成像、风和测距，未定位示踪源前不采样"
+    ],
+    [
+      24.12,
+      "逐轴序列到期；解除全部轴输出"
+    ],
+    [
+      24.2,
+      "actuate · 当前视点未确认示踪源，沿约3-5度左偏的方位小步前进，然后原地左探读取热成像、风和测距，未定位前不采样"
+    ],
+    [
+      25.8,
+      "近距信标，停车等待复核；解除全部轴输出"
+    ],
+    [
+      25.9,
+      "actuate · 已到近距信标位置，停车并保持静止，采样 H00 气体通道 3 秒以确认"
+    ],
+    [
+      27.3,
+      "已找到目标：视线无遮挡、距离 ≤ 0.30 m，停车采气复核通过"
+    ]
+  ],
+  "decisions": [
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "us.anthropic.claude-haiku-5-5",
+        "variant": "medium"
+      },
+      "session": "ses_d7f65a949ffehJFQukYbMeQK7z",
+      "at_s": 0.7,
+      "observation": {
+        "sim_s": 0.7,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.0,
+          0.0
+        ],
+        "yaw_deg": 0.049,
+        "joints_deg": [
+          -0.0,
+          0.6,
+          0.0,
+          0.0,
+          -0.1,
+          -0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          -0.0,
+          -0.0,
+          0.8,
+          -0.0
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "hotspot_visible_now": false,
+        "bearing_history": [],
+        "near_beacon": false,
+        "tension_n": 0.56,
+        "paid_m": 0.0,
+        "prior_actions": [],
+        "control": "direct_vector",
+        "last_instrument_frame": {},
+        "previous_keyframe_readbacks": []
+      },
+      "latency_s": 6.895,
+      "usage": {
+        "input": 4,
+        "output": 1209,
+        "reasoning": 0,
+        "cache": {
+          "read": 5416,
+          "write": 11536
+        }
+      },
+      "cost_usd": 0.0023111660000000003,
+      "decision": {
+        "action": "actuate",
+        "reason": "原地左右扫描寻找示踪源，保持停止，读取热成像、风和测距数据",
+        "frames": [
+          {
+            "seconds": 2,
+            "joints_deg": [
+              -25,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wheel_pwm": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "winch_mm_s": 0,
+            "sensors": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            }
+          },
+          {
+            "seconds": 2,
+            "joints_deg": [
+              25,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wheel_pwm": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "winch_mm_s": 0,
+            "sensors": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            }
+          },
+          {
+            "seconds": 2,
+            "joints_deg": [
+              -25,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wheel_pwm": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "winch_mm_s": 0,
+            "sensors": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            }
+          }
+        ],
+        "seconds": 6.0
+      },
+      "last_ack": {
+        "t_s": 6.7,
+        "keyframe": 2,
+        "selected": {
+          "gas": [],
+          "wind": [
+            "H00"
+          ],
+          "thermal": true,
+          "range": [
+            "front",
+            "rear"
+          ]
+        },
+        "accepted_joints_deg": [
+          -25.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_wheel_pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted_winch_mm_s": 0,
+        "wheel_encoder_rad_s": [
+          -0.03,
+          -0.03,
+          -0.03,
+          -0.03
+        ],
+        "pump_on": {
+          "H00": false,
+          "B03": false,
+          "B09": false,
+          "B13": false
+        },
+        "ppm": {
+          "H00": null,
+          "B03": null,
+          "B09": null,
+          "B13": null
+        },
+        "wind_m_s": {
+          "H00": [
+            -0.08,
+            0.0
+          ]
+        },
+        "front_sectors_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "rear_clearance_m": null
+      },
+      "keyframe_readbacks": [
+        {
+          "t_s": 2.7,
+          "keyframe": 0,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            -25.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "accepted_winch_mm_s": 0,
+          "wheel_encoder_rad_s": [
+            -0.07,
+            -0.07,
+            -0.07,
+            -0.07
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        },
+        {
+          "t_s": 4.7,
+          "keyframe": 1,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            25.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "accepted_winch_mm_s": 0,
+          "wheel_encoder_rad_s": [
+            -0.05,
+            -0.05,
+            -0.05,
+            -0.05
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        },
+        {
+          "t_s": 6.7,
+          "keyframe": 2,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            -25.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "accepted_winch_mm_s": 0,
+          "wheel_encoder_rad_s": [
+            -0.03,
+            -0.03,
+            -0.03,
+            -0.03
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        }
+      ],
+      "result": "逐轴序列到期",
+      "end_s": 6.72
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "us.anthropic.claude-haiku-5-5",
+        "variant": "medium"
+      },
+      "session": "ses_d7f65a949ffehJFQukYbMeQK7z",
+      "at_s": 6.8,
+      "observation": {
+        "sim_s": 6.8,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          -0.006,
+          0.0
+        ],
+        "yaw_deg": 0.247,
+        "joints_deg": [
+          -26.1,
+          0.6,
+          0.0,
+          -0.0,
+          -0.1,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          -0.0,
+          0.7,
+          -0.0
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "hotspot_visible_now": false,
+        "bearing_history": [
+          {
+            "from_s": 0.72,
+            "at_xy_m": [
+              0.0,
+              0.0
+            ],
+            "to_s": 6.7,
+            "to_xy_m": [
+              -0.006,
+              0.0
+            ],
+            "head_yaw_deg": 24.8,
+            "bearing_field_deg": -0.0
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 0.22,
+        "paid_m": 0.0,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "actuate",
+              "reason": "原地左右扫描寻找示踪源，保持停止，读取热成像、风和测距数据",
+              "frames": [
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 6.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 6.72
+          }
+        ],
+        "control": "direct_vector",
+        "last_instrument_frame": {
+          "t_s": 6.7,
+          "keyframe": 2,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            -25.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "accepted_winch_mm_s": 0,
+          "wheel_encoder_rad_s": [
+            -0.03,
+            -0.03,
+            -0.03,
+            -0.03
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        },
+        "previous_keyframe_readbacks": [
+          {
+            "t_s": 2.7,
+            "keyframe": 0,
+            "selected": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            },
+            "accepted_joints_deg": [
+              -25.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted_wheel_pwm": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "accepted_winch_mm_s": 0,
+            "wheel_encoder_rad_s": [
+              -0.07,
+              -0.07,
+              -0.07,
+              -0.07
+            ],
+            "pump_on": {
+              "H00": false,
+              "B03": false,
+              "B09": false,
+              "B13": false
+            },
+            "ppm": {
+              "H00": null,
+              "B03": null,
+              "B09": null,
+              "B13": null
+            },
+            "wind_m_s": {
+              "H00": [
+                -0.08,
+                0.0
+              ]
+            },
+            "front_sectors_m": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "rear_clearance_m": null
+          },
+          {
+            "t_s": 4.7,
+            "keyframe": 1,
+            "selected": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            },
+            "accepted_joints_deg": [
+              25.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted_wheel_pwm": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "accepted_winch_mm_s": 0,
+            "wheel_encoder_rad_s": [
+              -0.05,
+              -0.05,
+              -0.05,
+              -0.05
+            ],
+            "pump_on": {
+              "H00": false,
+              "B03": false,
+              "B09": false,
+              "B13": false
+            },
+            "ppm": {
+              "H00": null,
+              "B03": null,
+              "B09": null,
+              "B13": null
+            },
+            "wind_m_s": {
+              "H00": [
+                -0.08,
+                0.0
+              ]
+            },
+            "front_sectors_m": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "rear_clearance_m": null
+          },
+          {
+            "t_s": 6.7,
+            "keyframe": 2,
+            "selected": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            },
+            "accepted_joints_deg": [
+              -25.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted_wheel_pwm": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "accepted_winch_mm_s": 0,
+            "wheel_encoder_rad_s": [
+              -0.03,
+              -0.03,
+              -0.03,
+              -0.03
+            ],
+            "pump_on": {
+              "H00": false,
+              "B03": false,
+              "B09": false,
+              "B13": false
+            },
+            "ppm": {
+              "H00": null,
+              "B03": null,
+              "B09": null,
+              "B13": null
+            },
+            "wind_m_s": {
+              "H00": [
+                -0.08,
+                0.0
+              ]
+            },
+            "front_sectors_m": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "rear_clearance_m": null
+          }
+        ]
+      },
+      "latency_s": 6.302,
+      "usage": {
+        "input": 4,
+        "output": 945,
+        "reasoning": 0,
+        "cache": {
+          "read": 15504,
+          "write": 3438
+        }
+      },
+      "cost_usd": 0.0011634590000000002,
+      "decision": {
+        "action": "actuate",
+        "reason": "未见示踪源，前进约6米并左右探头，同时读取热成像、风和测距，再决定新视点",
+        "frames": [
+          {
+            "seconds": 3,
+            "joints_deg": [
+              -20,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wheel_pwm": [
+              430,
+              450,
+              450,
+              430
+            ],
+            "winch_mm_s": 110,
+            "sensors": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            }
+          },
+          {
+            "seconds": 3,
+            "joints_deg": [
+              20,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wheel_pwm": [
+              430,
+              450,
+              450,
+              430
+            ],
+            "winch_mm_s": 110,
+            "sensors": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            }
+          }
+        ],
+        "seconds": 6.0
+      },
+      "last_ack": {
+        "t_s": 12.8,
+        "keyframe": 1,
+        "selected": {
+          "gas": [],
+          "wind": [
+            "H00"
+          ],
+          "thermal": true,
+          "range": [
+            "front",
+            "rear"
+          ]
+        },
+        "accepted_joints_deg": [
+          20.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_wheel_pwm": [
+          430,
+          450,
+          450,
+          430
+        ],
+        "accepted_winch_mm_s": 110,
+        "wheel_encoder_rad_s": [
+          6.6,
+          6.62,
+          6.62,
+          6.63
+        ],
+        "pump_on": {
+          "H00": false,
+          "B03": false,
+          "B09": false,
+          "B13": false
+        },
+        "ppm": {
+          "H00": null,
+          "B03": null,
+          "B09": null,
+          "B13": null
+        },
+        "wind_m_s": {
+          "H00": [
+            -0.08,
+            0.0
+          ]
+        },
+        "front_sectors_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "rear_clearance_m": null
+      },
+      "keyframe_readbacks": [
+        {
+          "t_s": 9.8,
+          "keyframe": 0,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            -20.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            430,
+            450,
+            450,
+            430
+          ],
+          "accepted_winch_mm_s": 110,
+          "wheel_encoder_rad_s": [
+            6.6,
+            6.62,
+            6.62,
+            6.63
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        },
+        {
+          "t_s": 12.8,
+          "keyframe": 1,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            20.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            430,
+            450,
+            450,
+            430
+          ],
+          "accepted_winch_mm_s": 110,
+          "wheel_encoder_rad_s": [
+            6.6,
+            6.62,
+            6.62,
+            6.63
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        }
+      ],
+      "result": "逐轴序列到期",
+      "end_s": 12.82
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "us.anthropic.claude-haiku-5-5",
+        "variant": "medium"
+      },
+      "session": "ses_d7f65a949ffehJFQukYbMeQK7z",
+      "at_s": 12.9,
+      "observation": {
+        "sim_s": 12.9,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.628,
+          0.006
+        ],
+        "yaw_deg": 0.949,
+        "joints_deg": [
+          20.0,
+          0.6,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "hotspot_visible_now": false,
+        "bearing_history": [
+          {
+            "from_s": 0.72,
+            "at_xy_m": [
+              0.0,
+              0.0
+            ],
+            "to_s": 6.7,
+            "to_xy_m": [
+              -0.006,
+              0.0
+            ],
+            "head_yaw_deg": 24.8,
+            "bearing_field_deg": -0.0
+          },
+          {
+            "from_s": 6.82,
+            "at_xy_m": [
+              -0.007,
+              0.0
+            ],
+            "to_s": 12.8,
+            "to_xy_m": [
+              0.619,
+              0.006
+            ],
+            "head_yaw_deg": -19.1,
+            "bearing_field_deg": 9.8
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 0.0,
+        "paid_m": 0.657,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "actuate",
+              "reason": "原地左右扫描寻找示踪源，保持停止，读取热成像、风和测距数据",
+              "frames": [
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 6.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 6.72
+          },
+          {
+            "at_s": 6.8,
+            "decision": {
+              "action": "actuate",
+              "reason": "未见示踪源，前进约6米并左右探头，同时读取热成像、风和测距，再决定新视点",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    -20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 6.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 12.82
+          }
+        ],
+        "control": "direct_vector",
+        "last_instrument_frame": {
+          "t_s": 12.8,
+          "keyframe": 1,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            20.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            430,
+            450,
+            450,
+            430
+          ],
+          "accepted_winch_mm_s": 110,
+          "wheel_encoder_rad_s": [
+            6.6,
+            6.62,
+            6.62,
+            6.63
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        },
+        "previous_keyframe_readbacks": [
+          {
+            "t_s": 9.8,
+            "keyframe": 0,
+            "selected": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            },
+            "accepted_joints_deg": [
+              -20.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted_wheel_pwm": [
+              430,
+              450,
+              450,
+              430
+            ],
+            "accepted_winch_mm_s": 110,
+            "wheel_encoder_rad_s": [
+              6.6,
+              6.62,
+              6.62,
+              6.63
+            ],
+            "pump_on": {
+              "H00": false,
+              "B03": false,
+              "B09": false,
+              "B13": false
+            },
+            "ppm": {
+              "H00": null,
+              "B03": null,
+              "B09": null,
+              "B13": null
+            },
+            "wind_m_s": {
+              "H00": [
+                -0.08,
+                0.0
+              ]
+            },
+            "front_sectors_m": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "rear_clearance_m": null
+          },
+          {
+            "t_s": 12.8,
+            "keyframe": 1,
+            "selected": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            },
+            "accepted_joints_deg": [
+              20.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted_wheel_pwm": [
+              430,
+              450,
+              450,
+              430
+            ],
+            "accepted_winch_mm_s": 110,
+            "wheel_encoder_rad_s": [
+              6.6,
+              6.62,
+              6.62,
+              6.63
+            ],
+            "pump_on": {
+              "H00": false,
+              "B03": false,
+              "B09": false,
+              "B13": false
+            },
+            "ppm": {
+              "H00": null,
+              "B03": null,
+              "B09": null,
+              "B13": null
+            },
+            "wind_m_s": {
+              "H00": [
+                -0.08,
+                0.0
+              ]
+            },
+            "front_sectors_m": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "rear_clearance_m": null
+          }
+        ]
+      },
+      "latency_s": 8.508,
+      "usage": {
+        "input": 4,
+        "output": 1662,
+        "reasoning": 0,
+        "cache": {
+          "read": 15504,
+          "write": 3558
+        }
+      },
+      "cost_usd": 0.0015743090000000003,
+      "result": "空回复，保持 OFF 重试一次",
+      "end_s": 12.9
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "us.anthropic.claude-haiku-5-5",
+        "variant": "medium"
+      },
+      "session": "ses_d7f65a949ffehJFQukYbMeQK7z",
+      "at_s": 12.9,
+      "observation": {
+        "sim_s": 12.9,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.628,
+          0.006
+        ],
+        "yaw_deg": 0.949,
+        "joints_deg": [
+          20.0,
+          0.6,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.7,
+          0.0
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "hotspot_visible_now": false,
+        "bearing_history": [
+          {
+            "from_s": 0.72,
+            "at_xy_m": [
+              0.0,
+              0.0
+            ],
+            "to_s": 6.7,
+            "to_xy_m": [
+              -0.006,
+              0.0
+            ],
+            "head_yaw_deg": 24.8,
+            "bearing_field_deg": -0.0
+          },
+          {
+            "from_s": 6.82,
+            "at_xy_m": [
+              -0.007,
+              0.0
+            ],
+            "to_s": 12.8,
+            "to_xy_m": [
+              0.619,
+              0.006
+            ],
+            "head_yaw_deg": -19.1,
+            "bearing_field_deg": 9.8
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 0.0,
+        "paid_m": 0.657,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "actuate",
+              "reason": "原地左右扫描寻找示踪源，保持停止，读取热成像、风和测距数据",
+              "frames": [
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 6.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 6.72
+          },
+          {
+            "at_s": 6.8,
+            "decision": {
+              "action": "actuate",
+              "reason": "未见示踪源，前进约6米并左右探头，同时读取热成像、风和测距，再决定新视点",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    -20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 6.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 12.82
+          }
+        ],
+        "control": "direct_vector",
+        "last_instrument_frame": {
+          "t_s": 12.8,
+          "keyframe": 1,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            20.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            430,
+            450,
+            450,
+            430
+          ],
+          "accepted_winch_mm_s": 110,
+          "wheel_encoder_rad_s": [
+            6.6,
+            6.62,
+            6.62,
+            6.63
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        },
+        "previous_keyframe_readbacks": [
+          {
+            "t_s": 9.8,
+            "keyframe": 0,
+            "selected": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            },
+            "accepted_joints_deg": [
+              -20.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted_wheel_pwm": [
+              430,
+              450,
+              450,
+              430
+            ],
+            "accepted_winch_mm_s": 110,
+            "wheel_encoder_rad_s": [
+              6.6,
+              6.62,
+              6.62,
+              6.63
+            ],
+            "pump_on": {
+              "H00": false,
+              "B03": false,
+              "B09": false,
+              "B13": false
+            },
+            "ppm": {
+              "H00": null,
+              "B03": null,
+              "B09": null,
+              "B13": null
+            },
+            "wind_m_s": {
+              "H00": [
+                -0.08,
+                0.0
+              ]
+            },
+            "front_sectors_m": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "rear_clearance_m": null
+          },
+          {
+            "t_s": 12.8,
+            "keyframe": 1,
+            "selected": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            },
+            "accepted_joints_deg": [
+              20.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted_wheel_pwm": [
+              430,
+              450,
+              450,
+              430
+            ],
+            "accepted_winch_mm_s": 110,
+            "wheel_encoder_rad_s": [
+              6.6,
+              6.62,
+              6.62,
+              6.63
+            ],
+            "pump_on": {
+              "H00": false,
+              "B03": false,
+              "B09": false,
+              "B13": false
+            },
+            "ppm": {
+              "H00": null,
+              "B03": null,
+              "B09": null,
+              "B13": null
+            },
+            "wind_m_s": {
+              "H00": [
+                -0.08,
+                0.0
+              ]
+            },
+            "front_sectors_m": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "rear_clearance_m": null
+          }
+        ]
+      },
+      "latency_s": 3.915,
+      "usage": {
+        "input": 4,
+        "output": 578,
+        "reasoning": 0,
+        "cache": {
+          "read": 15504,
+          "write": 3583
+        }
+      },
+      "cost_usd": 0.0009815465,
+      "decision": {
+        "action": "actuate",
+        "reason": "原地左探扫描，读取热成像、风和测距，未定位示踪源前不采样",
+        "frames": [
+          {
+            "seconds": 3,
+            "joints_deg": [
+              -20,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wheel_pwm": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "winch_mm_s": 0,
+            "sensors": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            }
+          }
+        ],
+        "seconds": 3.0
+      },
+      "last_ack": {
+        "t_s": 15.9,
+        "keyframe": 0,
+        "selected": {
+          "gas": [],
+          "wind": [
+            "H00"
+          ],
+          "thermal": true,
+          "range": [
+            "front",
+            "rear"
+          ]
+        },
+        "accepted_joints_deg": [
+          -20.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_wheel_pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted_winch_mm_s": 0,
+        "wheel_encoder_rad_s": [
+          -0.0,
+          -0.0,
+          0.0,
+          0.0
+        ],
+        "pump_on": {
+          "H00": false,
+          "B03": false,
+          "B09": false,
+          "B13": false
+        },
+        "ppm": {
+          "H00": null,
+          "B03": null,
+          "B09": null,
+          "B13": null
+        },
+        "wind_m_s": {
+          "H00": [
+            -0.08,
+            0.0
+          ]
+        },
+        "front_sectors_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "rear_clearance_m": null
+      },
+      "keyframe_readbacks": [
+        {
+          "t_s": 15.9,
+          "keyframe": 0,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            -20.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "accepted_winch_mm_s": 0,
+          "wheel_encoder_rad_s": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        }
+      ],
+      "result": "逐轴序列到期",
+      "end_s": 15.92
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "us.anthropic.claude-haiku-5-5",
+        "variant": "medium"
+      },
+      "session": "ses_d7f65a949ffehJFQukYbMeQK7z",
+      "at_s": 16.0,
+      "observation": {
+        "sim_s": 16.0,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.631,
+          0.006
+        ],
+        "yaw_deg": 1.344,
+        "joints_deg": [
+          -20.0,
+          0.6,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.7,
+          -0.0
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "hotspot_visible_now": false,
+        "bearing_history": [
+          {
+            "from_s": 0.72,
+            "at_xy_m": [
+              0.0,
+              0.0
+            ],
+            "to_s": 6.7,
+            "to_xy_m": [
+              -0.006,
+              0.0
+            ],
+            "head_yaw_deg": 24.8,
+            "bearing_field_deg": -0.0
+          },
+          {
+            "from_s": 6.82,
+            "at_xy_m": [
+              -0.007,
+              0.0
+            ],
+            "to_s": 12.8,
+            "to_xy_m": [
+              0.619,
+              0.006
+            ],
+            "head_yaw_deg": -19.1,
+            "bearing_field_deg": 9.8
+          },
+          {
+            "from_s": 12.92,
+            "at_xy_m": [
+              0.628,
+              0.006
+            ],
+            "to_s": 15.9,
+            "to_xy_m": [
+              0.631,
+              0.006
+            ],
+            "head_yaw_deg": 21.3,
+            "bearing_field_deg": 2.0
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 0.0,
+        "paid_m": 0.66,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "actuate",
+              "reason": "原地左右扫描寻找示踪源，保持停止，读取热成像、风和测距数据",
+              "frames": [
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 6.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 6.72
+          },
+          {
+            "at_s": 6.8,
+            "decision": {
+              "action": "actuate",
+              "reason": "未见示踪源，前进约6米并左右探头，同时读取热成像、风和测距，再决定新视点",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    -20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 6.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 12.82
+          },
+          {
+            "at_s": 12.9,
+            "result": "空回复，保持 OFF 重试一次",
+            "end_s": 12.9
+          },
+          {
+            "at_s": 12.9,
+            "decision": {
+              "action": "actuate",
+              "reason": "原地左探扫描，读取热成像、风和测距，未定位示踪源前不采样",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    -20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 3.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 15.92
+          }
+        ],
+        "control": "direct_vector",
+        "last_instrument_frame": {
+          "t_s": 15.9,
+          "keyframe": 0,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            -20.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "accepted_winch_mm_s": 0,
+          "wheel_encoder_rad_s": [
+            -0.0,
+            -0.0,
+            0.0,
+            0.0
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        },
+        "previous_keyframe_readbacks": [
+          {
+            "t_s": 15.9,
+            "keyframe": 0,
+            "selected": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            },
+            "accepted_joints_deg": [
+              -20.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted_wheel_pwm": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "accepted_winch_mm_s": 0,
+            "wheel_encoder_rad_s": [
+              -0.0,
+              -0.0,
+              0.0,
+              0.0
+            ],
+            "pump_on": {
+              "H00": false,
+              "B03": false,
+              "B09": false,
+              "B13": false
+            },
+            "ppm": {
+              "H00": null,
+              "B03": null,
+              "B09": null,
+              "B13": null
+            },
+            "wind_m_s": {
+              "H00": [
+                -0.08,
+                0.0
+              ]
+            },
+            "front_sectors_m": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "rear_clearance_m": null
+          }
+        ]
+      },
+      "latency_s": 7.91,
+      "usage": {
+        "input": 4,
+        "output": 1451,
+        "reasoning": 0,
+        "cache": {
+          "read": 15504,
+          "write": 3586
+        }
+      },
+      "cost_usd": 0.001462109,
+      "decision": {
+        "action": "actuate",
+        "reason": "当前视点未见示踪源，短距前进约0.3m并转头换位，同时读取热成像、风和测距，之后再决定是否采样",
+        "frames": [
+          {
+            "seconds": 3,
+            "joints_deg": [
+              15,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wheel_pwm": [
+              430,
+              450,
+              450,
+              430
+            ],
+            "winch_mm_s": 110,
+            "sensors": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            }
+          },
+          {
+            "seconds": 2,
+            "joints_deg": [
+              -15,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wheel_pwm": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "winch_mm_s": 0,
+            "sensors": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            }
+          }
+        ],
+        "seconds": 5.0
+      },
+      "last_ack": {
+        "t_s": 21.0,
+        "keyframe": 1,
+        "selected": {
+          "gas": [],
+          "wind": [
+            "H00"
+          ],
+          "thermal": true,
+          "range": [
+            "front",
+            "rear"
+          ]
+        },
+        "accepted_joints_deg": [
+          -15.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_wheel_pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted_winch_mm_s": 0,
+        "wheel_encoder_rad_s": [
+          -0.0,
+          0.0,
+          -0.0,
+          0.0
+        ],
+        "pump_on": {
+          "H00": false,
+          "B03": false,
+          "B09": false,
+          "B13": false
+        },
+        "ppm": {
+          "H00": null,
+          "B03": null,
+          "B09": null,
+          "B13": null
+        },
+        "wind_m_s": {
+          "H00": [
+            -0.08,
+            0.0
+          ]
+        },
+        "front_sectors_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "rear_clearance_m": null
+      },
+      "keyframe_readbacks": [
+        {
+          "t_s": 19.0,
+          "keyframe": 0,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            15.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            430,
+            450,
+            450,
+            430
+          ],
+          "accepted_winch_mm_s": 110,
+          "wheel_encoder_rad_s": [
+            6.6,
+            6.62,
+            6.62,
+            6.63
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        },
+        {
+          "t_s": 21.0,
+          "keyframe": 1,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            -15.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "accepted_winch_mm_s": 0,
+          "wheel_encoder_rad_s": [
+            -0.0,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        }
+      ],
+      "result": "逐轴序列到期",
+      "end_s": 21.02
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "us.anthropic.claude-haiku-5-5",
+        "variant": "medium"
+      },
+      "session": "ses_d7f65a949ffehJFQukYbMeQK7z",
+      "at_s": 21.1,
+      "observation": {
+        "sim_s": 21.1,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.946,
+          0.014
+        ],
+        "yaw_deg": 1.755,
+        "joints_deg": [
+          -15.0,
+          0.6,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.7,
+          -0.0
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "hotspot_visible_now": false,
+        "bearing_history": [
+          {
+            "from_s": 0.72,
+            "at_xy_m": [
+              0.0,
+              0.0
+            ],
+            "to_s": 6.7,
+            "to_xy_m": [
+              -0.006,
+              0.0
+            ],
+            "head_yaw_deg": 24.8,
+            "bearing_field_deg": -0.0
+          },
+          {
+            "from_s": 6.82,
+            "at_xy_m": [
+              -0.007,
+              0.0
+            ],
+            "to_s": 12.8,
+            "to_xy_m": [
+              0.619,
+              0.006
+            ],
+            "head_yaw_deg": -19.1,
+            "bearing_field_deg": 9.8
+          },
+          {
+            "from_s": 12.92,
+            "at_xy_m": [
+              0.628,
+              0.006
+            ],
+            "to_s": 15.9,
+            "to_xy_m": [
+              0.631,
+              0.006
+            ],
+            "head_yaw_deg": 21.3,
+            "bearing_field_deg": 2.0
+          },
+          {
+            "from_s": 16.02,
+            "at_xy_m": [
+              0.631,
+              0.006
+            ],
+            "to_s": 21.0,
+            "to_xy_m": [
+              0.946,
+              0.014
+            ],
+            "head_yaw_deg": 16.7,
+            "bearing_field_deg": 4.7
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 0.0,
+        "paid_m": 0.99,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "actuate",
+              "reason": "原地左右扫描寻找示踪源，保持停止，读取热成像、风和测距数据",
+              "frames": [
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 6.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 6.72
+          },
+          {
+            "at_s": 6.8,
+            "decision": {
+              "action": "actuate",
+              "reason": "未见示踪源，前进约6米并左右探头，同时读取热成像、风和测距，再决定新视点",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    -20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 6.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 12.82
+          },
+          {
+            "at_s": 12.9,
+            "result": "空回复，保持 OFF 重试一次",
+            "end_s": 12.9
+          },
+          {
+            "at_s": 12.9,
+            "decision": {
+              "action": "actuate",
+              "reason": "原地左探扫描，读取热成像、风和测距，未定位示踪源前不采样",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    -20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 3.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 15.92
+          },
+          {
+            "at_s": 16.0,
+            "decision": {
+              "action": "actuate",
+              "reason": "当前视点未见示踪源，短距前进约0.3m并转头换位，同时读取热成像、风和测距，之后再决定是否采样",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    15,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -15,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 5.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 21.02
+          }
+        ],
+        "control": "direct_vector",
+        "last_instrument_frame": {
+          "t_s": 21.0,
+          "keyframe": 1,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            -15.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "accepted_winch_mm_s": 0,
+          "wheel_encoder_rad_s": [
+            -0.0,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        },
+        "previous_keyframe_readbacks": [
+          {
+            "t_s": 19.0,
+            "keyframe": 0,
+            "selected": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            },
+            "accepted_joints_deg": [
+              15.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted_wheel_pwm": [
+              430,
+              450,
+              450,
+              430
+            ],
+            "accepted_winch_mm_s": 110,
+            "wheel_encoder_rad_s": [
+              6.6,
+              6.62,
+              6.62,
+              6.63
+            ],
+            "pump_on": {
+              "H00": false,
+              "B03": false,
+              "B09": false,
+              "B13": false
+            },
+            "ppm": {
+              "H00": null,
+              "B03": null,
+              "B09": null,
+              "B13": null
+            },
+            "wind_m_s": {
+              "H00": [
+                -0.08,
+                0.0
+              ]
+            },
+            "front_sectors_m": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "rear_clearance_m": null
+          },
+          {
+            "t_s": 21.0,
+            "keyframe": 1,
+            "selected": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            },
+            "accepted_joints_deg": [
+              -15.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted_wheel_pwm": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "accepted_winch_mm_s": 0,
+            "wheel_encoder_rad_s": [
+              -0.0,
+              0.0,
+              -0.0,
+              0.0
+            ],
+            "pump_on": {
+              "H00": false,
+              "B03": false,
+              "B09": false,
+              "B13": false
+            },
+            "ppm": {
+              "H00": null,
+              "B03": null,
+              "B09": null,
+              "B13": null
+            },
+            "wind_m_s": {
+              "H00": [
+                -0.08,
+                0.0
+              ]
+            },
+            "front_sectors_m": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "rear_clearance_m": null
+          }
+        ]
+      },
+      "latency_s": 6.485,
+      "usage": {
+        "input": 4,
+        "output": 1322,
+        "reasoning": 0,
+        "cache": {
+          "read": 15504,
+          "write": 4414
+        }
+      },
+      "cost_usd": 0.001505009,
+      "result": "空回复，保持 OFF 重试一次",
+      "end_s": 21.1
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "us.anthropic.claude-haiku-5-5",
+        "variant": "medium"
+      },
+      "session": "ses_d7f65a949ffehJFQukYbMeQK7z",
+      "at_s": 21.1,
+      "observation": {
+        "sim_s": 21.1,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.946,
+          0.014
+        ],
+        "yaw_deg": 1.755,
+        "joints_deg": [
+          -15.0,
+          0.6,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.7,
+          -0.0
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "hotspot_visible_now": false,
+        "bearing_history": [
+          {
+            "from_s": 0.72,
+            "at_xy_m": [
+              0.0,
+              0.0
+            ],
+            "to_s": 6.7,
+            "to_xy_m": [
+              -0.006,
+              0.0
+            ],
+            "head_yaw_deg": 24.8,
+            "bearing_field_deg": -0.0
+          },
+          {
+            "from_s": 6.82,
+            "at_xy_m": [
+              -0.007,
+              0.0
+            ],
+            "to_s": 12.8,
+            "to_xy_m": [
+              0.619,
+              0.006
+            ],
+            "head_yaw_deg": -19.1,
+            "bearing_field_deg": 9.8
+          },
+          {
+            "from_s": 12.92,
+            "at_xy_m": [
+              0.628,
+              0.006
+            ],
+            "to_s": 15.9,
+            "to_xy_m": [
+              0.631,
+              0.006
+            ],
+            "head_yaw_deg": 21.3,
+            "bearing_field_deg": 2.0
+          },
+          {
+            "from_s": 16.02,
+            "at_xy_m": [
+              0.631,
+              0.006
+            ],
+            "to_s": 21.0,
+            "to_xy_m": [
+              0.946,
+              0.014
+            ],
+            "head_yaw_deg": 16.7,
+            "bearing_field_deg": 4.7
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 0.0,
+        "paid_m": 0.99,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "actuate",
+              "reason": "原地左右扫描寻找示踪源，保持停止，读取热成像、风和测距数据",
+              "frames": [
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 6.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 6.72
+          },
+          {
+            "at_s": 6.8,
+            "decision": {
+              "action": "actuate",
+              "reason": "未见示踪源，前进约6米并左右探头，同时读取热成像、风和测距，再决定新视点",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    -20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 6.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 12.82
+          },
+          {
+            "at_s": 12.9,
+            "result": "空回复，保持 OFF 重试一次",
+            "end_s": 12.9
+          },
+          {
+            "at_s": 12.9,
+            "decision": {
+              "action": "actuate",
+              "reason": "原地左探扫描，读取热成像、风和测距，未定位示踪源前不采样",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    -20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 3.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 15.92
+          },
+          {
+            "at_s": 16.0,
+            "decision": {
+              "action": "actuate",
+              "reason": "当前视点未见示踪源，短距前进约0.3m并转头换位，同时读取热成像、风和测距，之后再决定是否采样",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    15,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -15,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 5.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 21.02
+          }
+        ],
+        "control": "direct_vector",
+        "last_instrument_frame": {
+          "t_s": 21.0,
+          "keyframe": 1,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            -15.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "accepted_winch_mm_s": 0,
+          "wheel_encoder_rad_s": [
+            -0.0,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        },
+        "previous_keyframe_readbacks": [
+          {
+            "t_s": 19.0,
+            "keyframe": 0,
+            "selected": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            },
+            "accepted_joints_deg": [
+              15.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted_wheel_pwm": [
+              430,
+              450,
+              450,
+              430
+            ],
+            "accepted_winch_mm_s": 110,
+            "wheel_encoder_rad_s": [
+              6.6,
+              6.62,
+              6.62,
+              6.63
+            ],
+            "pump_on": {
+              "H00": false,
+              "B03": false,
+              "B09": false,
+              "B13": false
+            },
+            "ppm": {
+              "H00": null,
+              "B03": null,
+              "B09": null,
+              "B13": null
+            },
+            "wind_m_s": {
+              "H00": [
+                -0.08,
+                0.0
+              ]
+            },
+            "front_sectors_m": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "rear_clearance_m": null
+          },
+          {
+            "t_s": 21.0,
+            "keyframe": 1,
+            "selected": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            },
+            "accepted_joints_deg": [
+              -15.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted_wheel_pwm": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "accepted_winch_mm_s": 0,
+            "wheel_encoder_rad_s": [
+              -0.0,
+              0.0,
+              -0.0,
+              0.0
+            ],
+            "pump_on": {
+              "H00": false,
+              "B03": false,
+              "B09": false,
+              "B13": false
+            },
+            "ppm": {
+              "H00": null,
+              "B03": null,
+              "B09": null,
+              "B13": null
+            },
+            "wind_m_s": {
+              "H00": [
+                -0.08,
+                0.0
+              ]
+            },
+            "front_sectors_m": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "rear_clearance_m": null
+          }
+        ]
+      },
+      "latency_s": 3.573,
+      "usage": {
+        "input": 4,
+        "output": 477,
+        "reasoning": 0,
+        "cache": {
+          "read": 15504,
+          "write": 4439
+        }
+      },
+      "cost_usd": 0.0010436965,
+      "decision": {
+        "action": "actuate",
+        "reason": "原地左探扫描，读取热成像、风和测距，未定位示踪源前不采样",
+        "frames": [
+          {
+            "seconds": 3,
+            "joints_deg": [
+              -20,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wheel_pwm": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "winch_mm_s": 0,
+            "sensors": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            }
+          }
+        ],
+        "seconds": 3.0
+      },
+      "last_ack": {
+        "t_s": 24.1,
+        "keyframe": 0,
+        "selected": {
+          "gas": [],
+          "wind": [
+            "H00"
+          ],
+          "thermal": true,
+          "range": [
+            "front",
+            "rear"
+          ]
+        },
+        "accepted_joints_deg": [
+          -20.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_wheel_pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted_winch_mm_s": 0,
+        "wheel_encoder_rad_s": [
+          0.0,
+          -0.0,
+          -0.0,
+          0.0
+        ],
+        "pump_on": {
+          "H00": false,
+          "B03": false,
+          "B09": false,
+          "B13": false
+        },
+        "ppm": {
+          "H00": null,
+          "B03": null,
+          "B09": null,
+          "B13": null
+        },
+        "wind_m_s": {
+          "H00": [
+            -0.08,
+            0.0
+          ]
+        },
+        "front_sectors_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "rear_clearance_m": null
+      },
+      "keyframe_readbacks": [
+        {
+          "t_s": 24.1,
+          "keyframe": 0,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            -20.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "accepted_winch_mm_s": 0,
+          "wheel_encoder_rad_s": [
+            0.0,
+            -0.0,
+            -0.0,
+            0.0
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        }
+      ],
+      "result": "逐轴序列到期",
+      "end_s": 24.12
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "us.anthropic.claude-haiku-5-5",
+        "variant": "medium"
+      },
+      "session": "ses_d7f65a949ffehJFQukYbMeQK7z",
+      "at_s": 24.2,
+      "observation": {
+        "sim_s": 24.2,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.946,
+          0.014
+        ],
+        "yaw_deg": 1.976,
+        "joints_deg": [
+          -20.0,
+          0.6,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.7,
+          -0.0
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "hotspot_visible_now": false,
+        "bearing_history": [
+          {
+            "from_s": 0.72,
+            "at_xy_m": [
+              0.0,
+              0.0
+            ],
+            "to_s": 6.7,
+            "to_xy_m": [
+              -0.006,
+              0.0
+            ],
+            "head_yaw_deg": 24.8,
+            "bearing_field_deg": -0.0
+          },
+          {
+            "from_s": 6.82,
+            "at_xy_m": [
+              -0.007,
+              0.0
+            ],
+            "to_s": 12.8,
+            "to_xy_m": [
+              0.619,
+              0.006
+            ],
+            "head_yaw_deg": -19.1,
+            "bearing_field_deg": 9.8
+          },
+          {
+            "from_s": 12.92,
+            "at_xy_m": [
+              0.628,
+              0.006
+            ],
+            "to_s": 15.9,
+            "to_xy_m": [
+              0.631,
+              0.006
+            ],
+            "head_yaw_deg": 21.3,
+            "bearing_field_deg": 2.0
+          },
+          {
+            "from_s": 16.02,
+            "at_xy_m": [
+              0.631,
+              0.006
+            ],
+            "to_s": 21.0,
+            "to_xy_m": [
+              0.946,
+              0.014
+            ],
+            "head_yaw_deg": 16.7,
+            "bearing_field_deg": 4.7
+          },
+          {
+            "from_s": 21.12,
+            "at_xy_m": [
+              0.946,
+              0.014
+            ],
+            "to_s": 24.1,
+            "to_xy_m": [
+              0.946,
+              0.014
+            ],
+            "head_yaw_deg": 22.0,
+            "bearing_field_deg": 3.1
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 0.0,
+        "paid_m": 0.99,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "actuate",
+              "reason": "原地左右扫描寻找示踪源，保持停止，读取热成像、风和测距数据",
+              "frames": [
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 6.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 6.72
+          },
+          {
+            "at_s": 6.8,
+            "decision": {
+              "action": "actuate",
+              "reason": "未见示踪源，前进约6米并左右探头，同时读取热成像、风和测距，再决定新视点",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    -20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 6.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 12.82
+          },
+          {
+            "at_s": 12.9,
+            "result": "空回复，保持 OFF 重试一次",
+            "end_s": 12.9
+          },
+          {
+            "at_s": 12.9,
+            "decision": {
+              "action": "actuate",
+              "reason": "原地左探扫描，读取热成像、风和测距，未定位示踪源前不采样",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    -20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 3.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 15.92
+          },
+          {
+            "at_s": 16.0,
+            "decision": {
+              "action": "actuate",
+              "reason": "当前视点未见示踪源，短距前进约0.3m并转头换位，同时读取热成像、风和测距，之后再决定是否采样",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    15,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -15,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 5.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 21.02
+          },
+          {
+            "at_s": 21.1,
+            "result": "空回复，保持 OFF 重试一次",
+            "end_s": 21.1
+          },
+          {
+            "at_s": 21.1,
+            "decision": {
+              "action": "actuate",
+              "reason": "原地左探扫描，读取热成像、风和测距，未定位示踪源前不采样",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    -20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 3.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 24.12
+          }
+        ],
+        "control": "direct_vector",
+        "last_instrument_frame": {
+          "t_s": 24.1,
+          "keyframe": 0,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            -20.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "accepted_winch_mm_s": 0,
+          "wheel_encoder_rad_s": [
+            0.0,
+            -0.0,
+            -0.0,
+            0.0
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        },
+        "previous_keyframe_readbacks": [
+          {
+            "t_s": 24.1,
+            "keyframe": 0,
+            "selected": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            },
+            "accepted_joints_deg": [
+              -20.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted_wheel_pwm": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "accepted_winch_mm_s": 0,
+            "wheel_encoder_rad_s": [
+              0.0,
+              -0.0,
+              -0.0,
+              0.0
+            ],
+            "pump_on": {
+              "H00": false,
+              "B03": false,
+              "B09": false,
+              "B13": false
+            },
+            "ppm": {
+              "H00": null,
+              "B03": null,
+              "B09": null,
+              "B13": null
+            },
+            "wind_m_s": {
+              "H00": [
+                -0.08,
+                0.0
+              ]
+            },
+            "front_sectors_m": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "rear_clearance_m": null
+          }
+        ]
+      },
+      "latency_s": 6.38,
+      "usage": {
+        "input": 4,
+        "output": 1209,
+        "reasoning": 0,
+        "cache": {
+          "read": 15504,
+          "write": 4436
+        }
+      },
+      "cost_usd": 0.001445884,
+      "decision": {
+        "action": "actuate",
+        "reason": "当前视点未确认示踪源，沿约3-5度左偏的方位小步前进，然后原地左探读取热成像、风和测距，未定位前不采样",
+        "frames": [
+          {
+            "seconds": 3,
+            "joints_deg": [
+              -10,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wheel_pwm": [
+              430,
+              450,
+              450,
+              430
+            ],
+            "winch_mm_s": 110,
+            "sensors": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            }
+          },
+          {
+            "seconds": 2,
+            "joints_deg": [
+              -20,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wheel_pwm": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "winch_mm_s": 0,
+            "sensors": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            }
+          }
+        ],
+        "seconds": 5.0
+      },
+      "last_ack": {
+        "t_s": 25.7,
+        "keyframe": 0,
+        "selected": {
+          "gas": [],
+          "wind": [
+            "H00"
+          ],
+          "thermal": true,
+          "range": [
+            "front",
+            "rear"
+          ]
+        },
+        "accepted_joints_deg": [
+          -10.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_wheel_pwm": [
+          430,
+          450,
+          450,
+          430
+        ],
+        "accepted_winch_mm_s": 110,
+        "wheel_encoder_rad_s": [
+          6.6,
+          6.62,
+          6.62,
+          6.63
+        ],
+        "pump_on": {
+          "H00": false,
+          "B03": false,
+          "B09": false,
+          "B13": false
+        },
+        "ppm": {
+          "H00": null,
+          "B03": null,
+          "B09": null,
+          "B13": null
+        },
+        "wind_m_s": {
+          "H00": [
+            -0.08,
+            0.0
+          ]
+        },
+        "front_sectors_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "rear_clearance_m": null
+      },
+      "keyframe_readbacks": [
+        {
+          "t_s": 25.7,
+          "keyframe": 0,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            -10.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            430,
+            450,
+            450,
+            430
+          ],
+          "accepted_winch_mm_s": 110,
+          "wheel_encoder_rad_s": [
+            6.6,
+            6.62,
+            6.62,
+            6.63
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        }
+      ],
+      "result": "近距信标，停车等待复核",
+      "end_s": 25.8
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "us.anthropic.claude-haiku-5-5",
+        "variant": "medium"
+      },
+      "session": "ses_d7f65a949ffehJFQukYbMeQK7z",
+      "at_s": 25.9,
+      "observation": {
+        "sim_s": 25.9,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          1.116,
+          0.02
+        ],
+        "yaw_deg": 2.004,
+        "joints_deg": [
+          -10.0,
+          0.6,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.9,
+          -0.0
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "hotspot_visible_now": false,
+        "bearing_history": [
+          {
+            "from_s": 0.72,
+            "at_xy_m": [
+              0.0,
+              0.0
+            ],
+            "to_s": 6.7,
+            "to_xy_m": [
+              -0.006,
+              0.0
+            ],
+            "head_yaw_deg": 24.8,
+            "bearing_field_deg": -0.0
+          },
+          {
+            "from_s": 6.82,
+            "at_xy_m": [
+              -0.007,
+              0.0
+            ],
+            "to_s": 12.8,
+            "to_xy_m": [
+              0.619,
+              0.006
+            ],
+            "head_yaw_deg": -19.1,
+            "bearing_field_deg": 9.8
+          },
+          {
+            "from_s": 12.92,
+            "at_xy_m": [
+              0.628,
+              0.006
+            ],
+            "to_s": 15.9,
+            "to_xy_m": [
+              0.631,
+              0.006
+            ],
+            "head_yaw_deg": 21.3,
+            "bearing_field_deg": 2.0
+          },
+          {
+            "from_s": 16.02,
+            "at_xy_m": [
+              0.631,
+              0.006
+            ],
+            "to_s": 21.0,
+            "to_xy_m": [
+              0.946,
+              0.014
+            ],
+            "head_yaw_deg": 16.7,
+            "bearing_field_deg": 4.7
+          },
+          {
+            "from_s": 21.12,
+            "at_xy_m": [
+              0.946,
+              0.014
+            ],
+            "to_s": 24.1,
+            "to_xy_m": [
+              0.946,
+              0.014
+            ],
+            "head_yaw_deg": 22.0,
+            "bearing_field_deg": 3.1
+          },
+          {
+            "from_s": 24.22,
+            "at_xy_m": [
+              0.946,
+              0.014
+            ],
+            "to_s": 25.78,
+            "to_xy_m": [
+              1.105,
+              0.019
+            ],
+            "head_yaw_deg": 12.0,
+            "bearing_field_deg": 9.4
+          }
+        ],
+        "near_beacon": true,
+        "tension_n": 0.0,
+        "paid_m": 1.162,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "actuate",
+              "reason": "原地左右扫描寻找示踪源，保持停止，读取热成像、风和测距数据",
+              "frames": [
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -25,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 6.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 6.72
+          },
+          {
+            "at_s": 6.8,
+            "decision": {
+              "action": "actuate",
+              "reason": "未见示踪源，前进约6米并左右探头，同时读取热成像、风和测距，再决定新视点",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    -20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 6.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 12.82
+          },
+          {
+            "at_s": 12.9,
+            "result": "空回复，保持 OFF 重试一次",
+            "end_s": 12.9
+          },
+          {
+            "at_s": 12.9,
+            "decision": {
+              "action": "actuate",
+              "reason": "原地左探扫描，读取热成像、风和测距，未定位示踪源前不采样",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    -20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 3.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 15.92
+          },
+          {
+            "at_s": 16.0,
+            "decision": {
+              "action": "actuate",
+              "reason": "当前视点未见示踪源，短距前进约0.3m并转头换位，同时读取热成像、风和测距，之后再决定是否采样",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    15,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -15,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 5.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 21.02
+          },
+          {
+            "at_s": 21.1,
+            "result": "空回复，保持 OFF 重试一次",
+            "end_s": 21.1
+          },
+          {
+            "at_s": 21.1,
+            "decision": {
+              "action": "actuate",
+              "reason": "原地左探扫描，读取热成像、风和测距，未定位示踪源前不采样",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    -20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 3.0
+            },
+            "result": "逐轴序列到期",
+            "end_s": 24.12
+          },
+          {
+            "at_s": 24.2,
+            "decision": {
+              "action": "actuate",
+              "reason": "当前视点未确认示踪源，沿约3-5度左偏的方位小步前进，然后原地左探读取热成像、风和测距，未定位前不采样",
+              "frames": [
+                {
+                  "seconds": 3,
+                  "joints_deg": [
+                    -10,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    430,
+                    450,
+                    450,
+                    430
+                  ],
+                  "winch_mm_s": 110,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                },
+                {
+                  "seconds": 2,
+                  "joints_deg": [
+                    -20,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "wheel_pwm": [
+                    0,
+                    0,
+                    0,
+                    0
+                  ],
+                  "winch_mm_s": 0,
+                  "sensors": {
+                    "gas": [],
+                    "wind": [
+                      "H00"
+                    ],
+                    "thermal": true,
+                    "range": [
+                      "front",
+                      "rear"
+                    ]
+                  }
+                }
+              ],
+              "seconds": 5.0
+            },
+            "result": "近距信标，停车等待复核",
+            "end_s": 25.8
+          }
+        ],
+        "control": "direct_vector",
+        "last_instrument_frame": {
+          "t_s": 25.7,
+          "keyframe": 0,
+          "selected": {
+            "gas": [],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            -10.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            430,
+            450,
+            450,
+            430
+          ],
+          "accepted_winch_mm_s": 110,
+          "wheel_encoder_rad_s": [
+            6.6,
+            6.62,
+            6.62,
+            6.63
+          ],
+          "pump_on": {
+            "H00": false,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": null,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        },
+        "previous_keyframe_readbacks": [
+          {
+            "t_s": 25.7,
+            "keyframe": 0,
+            "selected": {
+              "gas": [],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            },
+            "accepted_joints_deg": [
+              -10.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "accepted_wheel_pwm": [
+              430,
+              450,
+              450,
+              430
+            ],
+            "accepted_winch_mm_s": 110,
+            "wheel_encoder_rad_s": [
+              6.6,
+              6.62,
+              6.62,
+              6.63
+            ],
+            "pump_on": {
+              "H00": false,
+              "B03": false,
+              "B09": false,
+              "B13": false
+            },
+            "ppm": {
+              "H00": null,
+              "B03": null,
+              "B09": null,
+              "B13": null
+            },
+            "wind_m_s": {
+              "H00": [
+                -0.08,
+                0.0
+              ]
+            },
+            "front_sectors_m": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "rear_clearance_m": null
+          }
+        ]
+      },
+      "latency_s": 4.37,
+      "usage": {
+        "input": 4,
+        "output": 735,
+        "reasoning": 0,
+        "cache": {
+          "read": 15504,
+          "write": 4929
+        }
+      },
+      "cost_usd": 0.0012529715,
+      "decision": {
+        "action": "actuate",
+        "reason": "已到近距信标位置，停车并保持静止，采样 H00 气体通道 3 秒以确认",
+        "frames": [
+          {
+            "seconds": 3,
+            "joints_deg": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "wheel_pwm": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "winch_mm_s": 0,
+            "sensors": {
+              "gas": [
+                "H00"
+              ],
+              "wind": [
+                "H00"
+              ],
+              "thermal": true,
+              "range": [
+                "front",
+                "rear"
+              ]
+            }
+          }
+        ],
+        "seconds": 3.0
+      },
+      "last_ack": {
+        "t_s": 27.2,
+        "keyframe": 0,
+        "selected": {
+          "gas": [
+            "H00"
+          ],
+          "wind": [
+            "H00"
+          ],
+          "thermal": true,
+          "range": [
+            "front",
+            "rear"
+          ]
+        },
+        "accepted_joints_deg": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "accepted_wheel_pwm": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "accepted_winch_mm_s": 0,
+        "wheel_encoder_rad_s": [
+          0.0,
+          0.0,
+          -0.0,
+          -0.0
+        ],
+        "pump_on": {
+          "H00": true,
+          "B03": false,
+          "B09": false,
+          "B13": false
+        },
+        "ppm": {
+          "H00": 986,
+          "B03": null,
+          "B09": null,
+          "B13": null
+        },
+        "wind_m_s": {
+          "H00": [
+            -0.08,
+            0.0
+          ]
+        },
+        "front_sectors_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "rear_clearance_m": null
+      },
+      "keyframe_readbacks": [
+        {
+          "t_s": 27.2,
+          "keyframe": 0,
+          "selected": {
+            "gas": [
+              "H00"
+            ],
+            "wind": [
+              "H00"
+            ],
+            "thermal": true,
+            "range": [
+              "front",
+              "rear"
+            ]
+          },
+          "accepted_joints_deg": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "accepted_wheel_pwm": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "accepted_winch_mm_s": 0,
+          "wheel_encoder_rad_s": [
+            0.0,
+            0.0,
+            -0.0,
+            -0.0
+          ],
+          "pump_on": {
+            "H00": true,
+            "B03": false,
+            "B09": false,
+            "B13": false
+          },
+          "ppm": {
+            "H00": 986,
+            "B03": null,
+            "B09": null,
+            "B13": null
+          },
+          "wind_m_s": {
+            "H00": [
+              -0.08,
+              0.0
+            ]
+          },
+          "front_sectors_m": [
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "rear_clearance_m": null
+        }
+      ],
+      "result": "found",
+      "end_s": 27.3
+    }
+  ]
+}

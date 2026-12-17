@@ -302,16 +302,26 @@ def document():
     return ET.tostring(root, encoding='unicode') + '\n'
 
 
-def load(*, visuals=False, dt=DT, mu=TIRE_MU):
-    if visuals:
+def load(*, visuals=False, dt=DT, mu=TIRE_MU, obstacles=(), fixtures=()):
+    if visuals and not obstacles and not fixtures:
         m = mj.MjModel.from_xml_path(str(XML))
     else:
         # Keep every inertial and contact field identical for quick sweeps.
         root = ET.parse(XML).getroot()
-        for parent in root.iter():
-            for node in list(parent):
-                if node.tag == 'mesh' or (node.tag == 'geom' and 'mesh' in node.attrib):
-                    parent.remove(node)
+        if not visuals:
+            for parent in root.iter():
+                for node in list(parent):
+                    if node.tag == 'mesh' or (node.tag == 'geom' and 'mesh' in node.attrib):
+                        parent.remove(node)
+        else:
+            root.find('compiler').set('meshdir', str(FOLDER / 'meshes'))
+        for i, (x, y, half_x, half_y, height) in enumerate(obstacles):
+            tag(root.find('worldbody'), 'geom', name=f'barrier_{i}', type='box',
+                pos=(x, y, height / 2), size=(half_x, half_y, height / 2),
+                group='5', contype='1', conaffinity='6', rgba='.46 .48 .50 1')
+        for fixture in fixtures:
+            tag(root.find('worldbody'), 'geom', group='5', contype='1', conaffinity='6',
+                rgba='.46 .48 .50 1', **fixture)
         m = mj.MjModel.from_xml_string(ET.tostring(root, encoding='unicode'))
     m.opt.timestep = dt
     for i in range(m.ngeom):

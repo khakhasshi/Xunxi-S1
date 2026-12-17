@@ -57,9 +57,21 @@ typedef struct PACKED {
     uint16_t uncertainty_mm, bad_frames;
     uint8_t valid, digital;
     int16_t joints[15];
+#ifdef S1_VECTOR_SIL
+    int16_t wheels[4];
+#endif
 } Telemetry;
 
+#ifdef S1_VECTOR_SIL
+#ifndef S1_SIL
+#error "Vector actuation is a simulation-only protocol"
+#endif
+typedef struct PACKED { int16_t joints[15], wheels[4], winch; } VectorSet;
+void vector_step(const Command *, const Raw *, const VectorSet *, uint32_t);
+_Static_assert(sizeof(VectorSet)==40 && sizeof(Telemetry)==88, "Vector wire format");
+#else
 _Static_assert(sizeof(Raw) == 33 && sizeof(Command) == 6 && sizeof(Telemetry) == 80, "B2 wire format");
+#endif
 extern volatile uint32_t ticks;
 extern Telemetry status;
 void control_step(const Command *cmd, const Raw *raw, uint32_t dt_ms);

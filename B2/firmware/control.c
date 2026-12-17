@@ -125,6 +125,9 @@ static unsigned acquire(const Raw *s, uint32_t dt_ms) {
 }
 
 static void neutral(void) {
+#ifdef S1_VECTOR_SIL
+    for (unsigned i=0;i<4;i++) status.wheels[i]=0;
+#endif
     status.flags = 0;
     status.demand = 0;
     status.pwm = 0;

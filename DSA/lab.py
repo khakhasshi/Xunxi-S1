@@ -15,6 +15,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 import numpy as np
 from aiohttp import WSMsgType, web
 from online import trial
+from docking import fixture
 from replay import NICKNAMES, compact, contrasts, display_sample, scenario_for
 from rig import ENDS, OUT, ROOT, arrays
 
@@ -22,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 
 def configuration(options):
-    if not isinstance(options, dict) or set(options) != {
+    if not isinstance(options, dict) or set(options)-{'dock','method'} != {
         'scene',
         'side',
         'first',
@@ -31,6 +32,9 @@ def configuration(options):
         'recover',
     }:
         raise ValueError('无效的演练参数')
+    dock=options.get('dock',0)
+    if type(dock) is not int or dock not in (0,3,5) or options.get('method','E') not in ('E','Ew'):
+        raise ValueError('无效的载荷配置或估计器')
     if options['scene'] not in NICKNAMES or type(options['recover']) is not bool:
         raise ValueError('场景或回撤模式无效')
     if any(type(options[k]) is not int for k in ('side', 'first', 'sample', 'width')):
@@ -83,6 +87,9 @@ def execute_trial(options, send, stop):
             recover=options['recover'],
             on_view=view,
             stop=stop,
+            dock_fixture=fixture(options['dock']) if options.get('dock') else None,
+            method=options.get('method','E'),
+            on_inventory=lambda sites,modules:send(json.dumps({'sites':sites,'inventory':modules})),
         )
         binary = BytesIO()
         with ZipFile(binary, 'w', compression=ZIP_DEFLATED) as z:
@@ -111,7 +118,7 @@ def create_app():
 
     async def home(request):
         template = await asyncio.to_thread((OUT / 'S1_DSA_lab.html').read_text)
-        page = template.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-stream="true">', 1)
+        page = template.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-stream="true" data-docks="true">', 1)
         return web.Response(text=page, content_type='text/html', headers={'Cache-Control': 'no-store'})
 
     async def run(request):

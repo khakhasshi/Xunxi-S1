@@ -1,0 +1,2484 @@
+{
+  "case": "occluded",
+  "driver": "astra",
+  "model": {
+    "providerID": "amazon-bedrock",
+    "id": "openai.gpt-6-astra-ultrafast",
+    "variant": "medium"
+  },
+  "reference_only": {
+    "slot": 3,
+    "method": "E",
+    "target": [
+      3.4,
+      0.7
+    ],
+    "objects": [
+      {
+        "kind": "wall",
+        "xy": [
+          1.5,
+          -0.2
+        ],
+        "rot": 0
+      }
+    ],
+    "driver": "astra",
+    "signal": "normal"
+  },
+  "status": "model_stop",
+  "reason": "多视点左右扫描仍无可靠方位，近场信标未亮，决策额度耗尽，停车",
+  "sim_s": 75.8,
+  "wall_s": 96.92,
+  "off": true,
+  "events": [
+    [
+      0.0,
+      "启动四个 MCU，读取载荷身份"
+    ],
+    [
+      0.3,
+      "传感节点就绪，轮驱使能"
+    ],
+    [
+      0.7,
+      "scan · 停车左右扫描，获取示踪方位"
+    ],
+    [
+      8.72,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      8.8,
+      "drive · 前方余量足够，直行换视点寻找信标"
+    ],
+    [
+      13.82,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      13.9,
+      "scan · 前方受阻，停车左右扫描，从新视点寻找信标方位"
+    ],
+    [
+      21.92,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      22.0,
+      "drive · 右侧无近距回波，缓慢右转前进换视点，保留前方余量"
+    ],
+    [
+      26.0,
+      "近距保护停车；解除驱动等待模型"
+    ],
+    [
+      26.1,
+      "reverse · 前方近距受阻，后方无近距回波，缓慢后退偏转以获得绕行空间"
+    ],
+    [
+      34.12,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      34.2,
+      "drive · 左前方余量较大，缓慢左弯前进换视点，保留障碍间距"
+    ],
+    [
+      40.22,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      40.3,
+      "scan · 新视点停车左右扫描，寻找信标实测方位并复核示踪信号"
+    ],
+    [
+      48.32,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      48.4,
+      "drive · 右侧回波较远，短程缓慢右弯换视点，保留前方避障余量"
+    ],
+    [
+      51.42,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      51.5,
+      "look · 前方近距受阻，停车向右探看绕行空间与信标实测方位"
+    ],
+    [
+      57.52,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      57.6,
+      "reverse · 前方近障且未见信标，后退偏转腾出右侧绕行空间"
+    ],
+    [
+      65.62,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      65.7,
+      "scan · 后退获得新视点，停车左右扫描，寻找可信的实测信标方位"
+    ],
+    [
+      75.72,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      75.8,
+      "多视点左右扫描仍无可靠方位，近场信标未亮，决策额度耗尽，停车"
+    ]
+  ],
+  "decisions": [
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b241ffeaguXcwTw75bJe7",
+      "at_s": 0.7,
+      "observation": {
+        "sim_s": 0.7,
+        "remaining_calls": 12,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.0,
+          0.0
+        ],
+        "yaw_deg": 0.049,
+        "joints_deg": [
+          -0.0,
+          0.6,
+          0.0,
+          0.0,
+          -0.1,
+          -0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          -0.0,
+          -0.0,
+          0.8,
+          -0.0
+        ],
+        "front_sectors_right_to_left_m": [
+          1.26,
+          1.07,
+          1.05,
+          1.07,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [],
+        "near_beacon": false,
+        "tension_n": 0.56,
+        "paid_m": 0.0,
+        "prior_actions": []
+      },
+      "latency_s": 3.014,
+      "usage": {
+        "input": 2,
+        "output": 26,
+        "reasoning": 9,
+        "cache": {
+          "read": 0,
+          "write": 10683
+        }
+      },
+      "cost_usd": 0.8930295,
+      "decision": {
+        "action": "scan",
+        "seconds": 8,
+        "reason": "停车左右扫描，获取示踪方位"
+      },
+      "result": "动作到期",
+      "end_s": 8.72
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b241ffeaguXcwTw75bJe7",
+      "at_s": 8.8,
+      "observation": {
+        "sim_s": 8.8,
+        "remaining_calls": 11,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          -0.012,
+          -0.001
+        ],
+        "yaw_deg": -8.922,
+        "joints_deg": [
+          23.0,
+          0.6,
+          9.1,
+          1.6,
+          -0.1,
+          -0.4,
+          -0.8,
+          0.0,
+          0.9,
+          0.5,
+          -0.1,
+          -1.6,
+          -9.0,
+          0.7,
+          0.1
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          1.17,
+          1.09,
+          1.09
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 7.6,
+            "ppm": [
+              669,
+              686,
+              653,
+              640
+            ]
+          },
+          {
+            "t": 7.8,
+            "ppm": [
+              659,
+              689,
+              651,
+              631
+            ]
+          },
+          {
+            "t": 8.0,
+            "ppm": [
+              666,
+              688,
+              657,
+              642
+            ]
+          },
+          {
+            "t": 8.2,
+            "ppm": [
+              660,
+              696,
+              649,
+              644
+            ]
+          },
+          {
+            "t": 8.4,
+            "ppm": [
+              659,
+              692,
+              654,
+              644
+            ]
+          },
+          {
+            "t": 8.6,
+            "ppm": [
+              649,
+              683,
+              660,
+              637
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [],
+        "near_beacon": false,
+        "tension_n": 0.41,
+        "paid_m": 0.0,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "停车左右扫描，获取示踪方位"
+            },
+            "result": "动作到期",
+            "end_s": 8.72
+          }
+        ]
+      },
+      "latency_s": 2.062,
+      "usage": {
+        "input": 2,
+        "output": 44,
+        "reasoning": 46,
+        "cache": {
+          "read": 0,
+          "write": 10873
+        }
+      },
+      "cost_usd": 0.9268545,
+      "decision": {
+        "action": "drive",
+        "seconds": 5,
+        "speed_mm_s": 120,
+        "steer_deg": 0,
+        "reason": "前方余量足够，直行换视点寻找信标"
+      },
+      "result": "动作到期",
+      "end_s": 13.82
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b241ffeaguXcwTw75bJe7",
+      "at_s": 13.9,
+      "observation": {
+        "sim_s": 13.9,
+        "remaining_calls": 10,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.541,
+          -0.008
+        ],
+        "yaw_deg": -0.798,
+        "joints_deg": [
+          -0.0,
+          0.6,
+          0.0,
+          0.0,
+          -0.1,
+          0.2,
+          0.3,
+          0.0,
+          0.3,
+          0.3,
+          -0.1,
+          0.1,
+          0.0,
+          0.8,
+          -0.0
+        ],
+        "front_sectors_right_to_left_m": [
+          0.62,
+          0.53,
+          0.51,
+          0.52,
+          0.61
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 7.6,
+            "ppm": [
+              669,
+              686,
+              653,
+              640
+            ]
+          },
+          {
+            "t": 7.8,
+            "ppm": [
+              659,
+              689,
+              651,
+              631
+            ]
+          },
+          {
+            "t": 8.0,
+            "ppm": [
+              666,
+              688,
+              657,
+              642
+            ]
+          },
+          {
+            "t": 8.2,
+            "ppm": [
+              660,
+              696,
+              649,
+              644
+            ]
+          },
+          {
+            "t": 8.4,
+            "ppm": [
+              659,
+              692,
+              654,
+              644
+            ]
+          },
+          {
+            "t": 8.6,
+            "ppm": [
+              649,
+              683,
+              660,
+              637
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [],
+        "near_beacon": false,
+        "tension_n": 1.2,
+        "paid_m": 0.526,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "停车左右扫描，获取示踪方位"
+            },
+            "result": "动作到期",
+            "end_s": 8.72
+          },
+          {
+            "at_s": 8.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 5,
+              "speed_mm_s": 120,
+              "steer_deg": 0,
+              "reason": "前方余量足够，直行换视点寻找信标"
+            },
+            "result": "动作到期",
+            "end_s": 13.82
+          }
+        ]
+      },
+      "latency_s": 1.346,
+      "usage": {
+        "input": 2,
+        "output": 34,
+        "reasoning": 20,
+        "cache": {
+          "read": 0,
+          "write": 10955
+        }
+      },
+      "cost_usd": 0.9217395,
+      "decision": {
+        "action": "scan",
+        "seconds": 8,
+        "reason": "前方受阻，停车左右扫描，从新视点寻找信标方位"
+      },
+      "result": "动作到期",
+      "end_s": 21.92
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b241ffeaguXcwTw75bJe7",
+      "at_s": 22.0,
+      "observation": {
+        "sim_s": 22.0,
+        "remaining_calls": 9,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.526,
+          -0.008
+        ],
+        "yaw_deg": -9.715,
+        "joints_deg": [
+          23.0,
+          0.6,
+          9.1,
+          1.6,
+          -0.1,
+          -0.3,
+          -0.6,
+          0.0,
+          1.1,
+          0.6,
+          -0.1,
+          -1.5,
+          -9.0,
+          0.7,
+          0.1
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          0.78,
+          0.6,
+          0.56,
+          0.56
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 20.8,
+            "ppm": [
+              639,
+              678,
+              666,
+              647
+            ]
+          },
+          {
+            "t": 21.0,
+            "ppm": [
+              628,
+              679,
+              662,
+              648
+            ]
+          },
+          {
+            "t": 21.2,
+            "ppm": [
+              634,
+              677,
+              661,
+              657
+            ]
+          },
+          {
+            "t": 21.4,
+            "ppm": [
+              638,
+              685,
+              668,
+              649
+            ]
+          },
+          {
+            "t": 21.6,
+            "ppm": [
+              640,
+              684,
+              661,
+              649
+            ]
+          },
+          {
+            "t": 21.8,
+            "ppm": [
+              642,
+              689,
+              668,
+              648
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [],
+        "near_beacon": false,
+        "tension_n": 0.54,
+        "paid_m": 0.53,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "停车左右扫描，获取示踪方位"
+            },
+            "result": "动作到期",
+            "end_s": 8.72
+          },
+          {
+            "at_s": 8.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 5,
+              "speed_mm_s": 120,
+              "steer_deg": 0,
+              "reason": "前方余量足够，直行换视点寻找信标"
+            },
+            "result": "动作到期",
+            "end_s": 13.82
+          },
+          {
+            "at_s": 13.9,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "前方受阻，停车左右扫描，从新视点寻找信标方位"
+            },
+            "result": "动作到期",
+            "end_s": 21.92
+          }
+        ]
+      },
+      "latency_s": 2.716,
+      "usage": {
+        "input": 2,
+        "output": 54,
+        "reasoning": 105,
+        "cache": {
+          "read": 0,
+          "write": 11016
+        }
+      },
+      "cost_usd": 0.961422,
+      "decision": {
+        "action": "drive",
+        "seconds": 4,
+        "speed_mm_s": 100,
+        "steer_deg": -3,
+        "reason": "右侧无近距回波，缓慢右转前进换视点，保留前方余量"
+      },
+      "result": "近距保护停车",
+      "end_s": 26.0
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b241ffeaguXcwTw75bJe7",
+      "at_s": 26.1,
+      "observation": {
+        "sim_s": 26.1,
+        "remaining_calls": 8,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.889,
+          -0.047
+        ],
+        "yaw_deg": -8.889,
+        "joints_deg": [
+          3.0,
+          0.6,
+          2.3,
+          2.4,
+          -0.1,
+          1.7,
+          1.6,
+          0.0,
+          0.4,
+          -0.0,
+          -0.2,
+          0.6,
+          1.6,
+          1.0,
+          2.9
+        ],
+        "front_sectors_right_to_left_m": [
+          0.25,
+          0.19,
+          0.18,
+          0.18,
+          0.19
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 20.8,
+            "ppm": [
+              639,
+              678,
+              666,
+              647
+            ]
+          },
+          {
+            "t": 21.0,
+            "ppm": [
+              628,
+              679,
+              662,
+              648
+            ]
+          },
+          {
+            "t": 21.2,
+            "ppm": [
+              634,
+              677,
+              661,
+              657
+            ]
+          },
+          {
+            "t": 21.4,
+            "ppm": [
+              638,
+              685,
+              668,
+              649
+            ]
+          },
+          {
+            "t": 21.6,
+            "ppm": [
+              640,
+              684,
+              661,
+              649
+            ]
+          },
+          {
+            "t": 21.8,
+            "ppm": [
+              642,
+              689,
+              668,
+              648
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [],
+        "near_beacon": false,
+        "tension_n": 1.2,
+        "paid_m": 0.875,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "停车左右扫描，获取示踪方位"
+            },
+            "result": "动作到期",
+            "end_s": 8.72
+          },
+          {
+            "at_s": 8.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 5,
+              "speed_mm_s": 120,
+              "steer_deg": 0,
+              "reason": "前方余量足够，直行换视点寻找信标"
+            },
+            "result": "动作到期",
+            "end_s": 13.82
+          },
+          {
+            "at_s": 13.9,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "前方受阻，停车左右扫描，从新视点寻找信标方位"
+            },
+            "result": "动作到期",
+            "end_s": 21.92
+          },
+          {
+            "at_s": 22.0,
+            "decision": {
+              "action": "drive",
+              "seconds": 4,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "右侧无近距回波，缓慢右转前进换视点，保留前方余量"
+            },
+            "result": "近距保护停车",
+            "end_s": 26.0
+          }
+        ]
+      },
+      "latency_s": 2.435,
+      "usage": {
+        "input": 2,
+        "output": 55,
+        "reasoning": 76,
+        "cache": {
+          "read": 0,
+          "write": 11105
+        }
+      },
+      "cost_usd": 0.9595245,
+      "decision": {
+        "action": "reverse",
+        "seconds": 8,
+        "speed_mm_s": 110,
+        "steer_deg": 3,
+        "reason": "前方近距受阻，后方无近距回波，缓慢后退偏转以获得绕行空间"
+      },
+      "result": "动作到期",
+      "end_s": 34.12
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b241ffeaguXcwTw75bJe7",
+      "at_s": 34.2,
+      "observation": {
+        "sim_s": 34.2,
+        "remaining_calls": 7,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.035,
+          -0.036
+        ],
+        "yaw_deg": 0.824,
+        "joints_deg": [
+          -3.0,
+          0.6,
+          -1.9,
+          -1.0,
+          -0.1,
+          -0.5,
+          -0.8,
+          0.0,
+          -1.9,
+          -1.7,
+          -0.1,
+          -2.6,
+          -2.0,
+          0.8,
+          -1.4
+        ],
+        "front_sectors_right_to_left_m": [
+          1.18,
+          1.03,
+          1.02,
+          1.05,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 20.8,
+            "ppm": [
+              639,
+              678,
+              666,
+              647
+            ]
+          },
+          {
+            "t": 21.0,
+            "ppm": [
+              628,
+              679,
+              662,
+              648
+            ]
+          },
+          {
+            "t": 21.2,
+            "ppm": [
+              634,
+              677,
+              661,
+              657
+            ]
+          },
+          {
+            "t": 21.4,
+            "ppm": [
+              638,
+              685,
+              668,
+              649
+            ]
+          },
+          {
+            "t": 21.6,
+            "ppm": [
+              640,
+              684,
+              661,
+              649
+            ]
+          },
+          {
+            "t": 21.8,
+            "ppm": [
+              642,
+              689,
+              668,
+              648
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [],
+        "near_beacon": false,
+        "tension_n": 0.91,
+        "paid_m": 0.081,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "停车左右扫描，获取示踪方位"
+            },
+            "result": "动作到期",
+            "end_s": 8.72
+          },
+          {
+            "at_s": 8.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 5,
+              "speed_mm_s": 120,
+              "steer_deg": 0,
+              "reason": "前方余量足够，直行换视点寻找信标"
+            },
+            "result": "动作到期",
+            "end_s": 13.82
+          },
+          {
+            "at_s": 13.9,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "前方受阻，停车左右扫描，从新视点寻找信标方位"
+            },
+            "result": "动作到期",
+            "end_s": 21.92
+          },
+          {
+            "at_s": 22.0,
+            "decision": {
+              "action": "drive",
+              "seconds": 4,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "右侧无近距回波，缓慢右转前进换视点，保留前方余量"
+            },
+            "result": "近距保护停车",
+            "end_s": 26.0
+          },
+          {
+            "at_s": 26.1,
+            "decision": {
+              "action": "reverse",
+              "seconds": 8,
+              "speed_mm_s": 110,
+              "steer_deg": 3,
+              "reason": "前方近距受阻，后方无近距回波，缓慢后退偏转以获得绕行空间"
+            },
+            "result": "动作到期",
+            "end_s": 34.12
+          }
+        ]
+      },
+      "latency_s": 2.621,
+      "usage": {
+        "input": 2,
+        "output": 54,
+        "reasoning": 99,
+        "cache": {
+          "read": 0,
+          "write": 11190
+        }
+      },
+      "cost_usd": 0.973797,
+      "decision": {
+        "action": "drive",
+        "seconds": 6,
+        "speed_mm_s": 100,
+        "steer_deg": 3,
+        "reason": "左前方余量较大，缓慢左弯前进换视点，保留障碍间距"
+      },
+      "result": "动作到期",
+      "end_s": 40.22
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b241ffeaguXcwTw75bJe7",
+      "at_s": 40.3,
+      "observation": {
+        "sim_s": 40.3,
+        "remaining_calls": 6,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.592,
+          0.019
+        ],
+        "yaw_deg": 10.339,
+        "joints_deg": [
+          -3.0,
+          0.6,
+          -2.3,
+          -2.4,
+          -0.1,
+          -1.9,
+          -1.9,
+          0.0,
+          -1.2,
+          -1.2,
+          -0.1,
+          -1.5,
+          -2.3,
+          0.8,
+          -2.6
+        ],
+        "front_sectors_right_to_left_m": [
+          0.5,
+          0.47,
+          0.47,
+          0.5,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 20.8,
+            "ppm": [
+              639,
+              678,
+              666,
+              647
+            ]
+          },
+          {
+            "t": 21.0,
+            "ppm": [
+              628,
+              679,
+              662,
+              648
+            ]
+          },
+          {
+            "t": 21.2,
+            "ppm": [
+              634,
+              677,
+              661,
+              657
+            ]
+          },
+          {
+            "t": 21.4,
+            "ppm": [
+              638,
+              685,
+              668,
+              649
+            ]
+          },
+          {
+            "t": 21.6,
+            "ppm": [
+              640,
+              684,
+              661,
+              649
+            ]
+          },
+          {
+            "t": 21.8,
+            "ppm": [
+              642,
+              689,
+              668,
+              648
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [],
+        "near_beacon": false,
+        "tension_n": 1.09,
+        "paid_m": 0.591,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "停车左右扫描，获取示踪方位"
+            },
+            "result": "动作到期",
+            "end_s": 8.72
+          },
+          {
+            "at_s": 8.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 5,
+              "speed_mm_s": 120,
+              "steer_deg": 0,
+              "reason": "前方余量足够，直行换视点寻找信标"
+            },
+            "result": "动作到期",
+            "end_s": 13.82
+          },
+          {
+            "at_s": 13.9,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "前方受阻，停车左右扫描，从新视点寻找信标方位"
+            },
+            "result": "动作到期",
+            "end_s": 21.92
+          },
+          {
+            "at_s": 22.0,
+            "decision": {
+              "action": "drive",
+              "seconds": 4,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "右侧无近距回波，缓慢右转前进换视点，保留前方余量"
+            },
+            "result": "近距保护停车",
+            "end_s": 26.0
+          },
+          {
+            "at_s": 26.1,
+            "decision": {
+              "action": "reverse",
+              "seconds": 8,
+              "speed_mm_s": 110,
+              "steer_deg": 3,
+              "reason": "前方近距受阻，后方无近距回波，缓慢后退偏转以获得绕行空间"
+            },
+            "result": "动作到期",
+            "end_s": 34.12
+          },
+          {
+            "at_s": 34.2,
+            "decision": {
+              "action": "drive",
+              "seconds": 6,
+              "speed_mm_s": 100,
+              "steer_deg": 3,
+              "reason": "左前方余量较大，缓慢左弯前进换视点，保留障碍间距"
+            },
+            "result": "动作到期",
+            "end_s": 40.22
+          }
+        ]
+      },
+      "latency_s": 1.39,
+      "usage": {
+        "input": 2,
+        "output": 38,
+        "reasoning": 45,
+        "cache": {
+          "read": 0,
+          "write": 11277
+        }
+      },
+      "cost_usd": 0.9578745,
+      "decision": {
+        "action": "scan",
+        "seconds": 8,
+        "reason": "新视点停车左右扫描，寻找信标实测方位并复核示踪信号"
+      },
+      "result": "动作到期",
+      "end_s": 48.32
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b241ffeaguXcwTw75bJe7",
+      "at_s": 48.4,
+      "observation": {
+        "sim_s": 48.4,
+        "remaining_calls": 5,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.582,
+          0.015
+        ],
+        "yaw_deg": -3.958,
+        "joints_deg": [
+          23.0,
+          0.6,
+          9.0,
+          1.3,
+          -0.1,
+          -1.2,
+          -1.9,
+          0.0,
+          -0.2,
+          -0.5,
+          -0.1,
+          -2.0,
+          -9.3,
+          0.7,
+          0.2
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          0.65,
+          0.52,
+          0.5,
+          0.5
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 47.2,
+            "ppm": [
+              633,
+              666,
+              640,
+              null
+            ]
+          },
+          {
+            "t": 47.4,
+            "ppm": [
+              629,
+              665,
+              640,
+              643
+            ]
+          },
+          {
+            "t": 47.6,
+            "ppm": [
+              621,
+              664,
+              646,
+              627
+            ]
+          },
+          {
+            "t": 47.8,
+            "ppm": [
+              626,
+              669,
+              646,
+              630
+            ]
+          },
+          {
+            "t": 48.0,
+            "ppm": [
+              616,
+              660,
+              null,
+              635
+            ]
+          },
+          {
+            "t": 48.2,
+            "ppm": [
+              628,
+              null,
+              646,
+              633
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [],
+        "near_beacon": false,
+        "tension_n": 0.53,
+        "paid_m": 0.594,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "停车左右扫描，获取示踪方位"
+            },
+            "result": "动作到期",
+            "end_s": 8.72
+          },
+          {
+            "at_s": 8.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 5,
+              "speed_mm_s": 120,
+              "steer_deg": 0,
+              "reason": "前方余量足够，直行换视点寻找信标"
+            },
+            "result": "动作到期",
+            "end_s": 13.82
+          },
+          {
+            "at_s": 13.9,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "前方受阻，停车左右扫描，从新视点寻找信标方位"
+            },
+            "result": "动作到期",
+            "end_s": 21.92
+          },
+          {
+            "at_s": 22.0,
+            "decision": {
+              "action": "drive",
+              "seconds": 4,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "右侧无近距回波，缓慢右转前进换视点，保留前方余量"
+            },
+            "result": "近距保护停车",
+            "end_s": 26.0
+          },
+          {
+            "at_s": 26.1,
+            "decision": {
+              "action": "reverse",
+              "seconds": 8,
+              "speed_mm_s": 110,
+              "steer_deg": 3,
+              "reason": "前方近距受阻，后方无近距回波，缓慢后退偏转以获得绕行空间"
+            },
+            "result": "动作到期",
+            "end_s": 34.12
+          },
+          {
+            "at_s": 34.2,
+            "decision": {
+              "action": "drive",
+              "seconds": 6,
+              "speed_mm_s": 100,
+              "steer_deg": 3,
+              "reason": "左前方余量较大，缓慢左弯前进换视点，保留障碍间距"
+            },
+            "result": "动作到期",
+            "end_s": 40.22
+          },
+          {
+            "at_s": 40.3,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "新视点停车左右扫描，寻找信标实测方位并复核示踪信号"
+            },
+            "result": "动作到期",
+            "end_s": 48.32
+          }
+        ]
+      },
+      "latency_s": 2.953,
+      "usage": {
+        "input": 2,
+        "output": 56,
+        "reasoning": 162,
+        "cache": {
+          "read": 0,
+          "write": 11342
+        }
+      },
+      "cost_usd": 1.007787,
+      "decision": {
+        "action": "drive",
+        "seconds": 3,
+        "speed_mm_s": 100,
+        "steer_deg": -3,
+        "reason": "右侧回波较远，短程缓慢右弯换视点，保留前方避障余量"
+      },
+      "result": "动作到期",
+      "end_s": 51.42
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b241ffeaguXcwTw75bJe7",
+      "at_s": 51.5,
+      "observation": {
+        "sim_s": 51.5,
+        "remaining_calls": 4,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.85,
+          0.015
+        ],
+        "yaw_deg": -1.967,
+        "joints_deg": [
+          3.0,
+          0.6,
+          2.2,
+          2.2,
+          -0.1,
+          1.2,
+          0.8,
+          0.0,
+          -0.0,
+          -2.5,
+          -0.1,
+          0.2,
+          1.4,
+          0.8,
+          3.0
+        ],
+        "front_sectors_right_to_left_m": [
+          0.28,
+          0.22,
+          0.21,
+          0.21,
+          0.23
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 47.2,
+            "ppm": [
+              633,
+              666,
+              640,
+              null
+            ]
+          },
+          {
+            "t": 47.4,
+            "ppm": [
+              629,
+              665,
+              640,
+              643
+            ]
+          },
+          {
+            "t": 47.6,
+            "ppm": [
+              621,
+              664,
+              646,
+              627
+            ]
+          },
+          {
+            "t": 47.8,
+            "ppm": [
+              626,
+              669,
+              646,
+              630
+            ]
+          },
+          {
+            "t": 48.0,
+            "ppm": [
+              616,
+              660,
+              null,
+              635
+            ]
+          },
+          {
+            "t": 48.2,
+            "ppm": [
+              628,
+              null,
+              646,
+              633
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [],
+        "near_beacon": false,
+        "tension_n": 1.13,
+        "paid_m": 0.838,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "停车左右扫描，获取示踪方位"
+            },
+            "result": "动作到期",
+            "end_s": 8.72
+          },
+          {
+            "at_s": 8.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 5,
+              "speed_mm_s": 120,
+              "steer_deg": 0,
+              "reason": "前方余量足够，直行换视点寻找信标"
+            },
+            "result": "动作到期",
+            "end_s": 13.82
+          },
+          {
+            "at_s": 13.9,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "前方受阻，停车左右扫描，从新视点寻找信标方位"
+            },
+            "result": "动作到期",
+            "end_s": 21.92
+          },
+          {
+            "at_s": 22.0,
+            "decision": {
+              "action": "drive",
+              "seconds": 4,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "右侧无近距回波，缓慢右转前进换视点，保留前方余量"
+            },
+            "result": "近距保护停车",
+            "end_s": 26.0
+          },
+          {
+            "at_s": 26.1,
+            "decision": {
+              "action": "reverse",
+              "seconds": 8,
+              "speed_mm_s": 110,
+              "steer_deg": 3,
+              "reason": "前方近距受阻，后方无近距回波，缓慢后退偏转以获得绕行空间"
+            },
+            "result": "动作到期",
+            "end_s": 34.12
+          },
+          {
+            "at_s": 34.2,
+            "decision": {
+              "action": "drive",
+              "seconds": 6,
+              "speed_mm_s": 100,
+              "steer_deg": 3,
+              "reason": "左前方余量较大，缓慢左弯前进换视点，保留障碍间距"
+            },
+            "result": "动作到期",
+            "end_s": 40.22
+          },
+          {
+            "at_s": 40.3,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "新视点停车左右扫描，寻找信标实测方位并复核示踪信号"
+            },
+            "result": "动作到期",
+            "end_s": 48.32
+          },
+          {
+            "at_s": 48.4,
+            "decision": {
+              "action": "drive",
+              "seconds": 3,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "右侧回波较远，短程缓慢右弯换视点，保留前方避障余量"
+            },
+            "result": "动作到期",
+            "end_s": 51.42
+          }
+        ]
+      },
+      "latency_s": 3.225,
+      "usage": {
+        "input": 2,
+        "output": 43,
+        "reasoning": 128,
+        "cache": {
+          "read": 0,
+          "write": 11432
+        }
+      },
+      "cost_usd": 0.999702,
+      "decision": {
+        "action": "look",
+        "seconds": 6,
+        "side": "right",
+        "reason": "前方近距受阻，停车向右探看绕行空间与信标实测方位"
+      },
+      "result": "动作到期",
+      "end_s": 57.52
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b241ffeaguXcwTw75bJe7",
+      "at_s": 57.6,
+      "observation": {
+        "sim_s": 57.6,
+        "remaining_calls": 3,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.836,
+          0.017
+        ],
+        "yaw_deg": -7.192,
+        "joints_deg": [
+          23.0,
+          0.6,
+          9.5,
+          2.3,
+          -0.1,
+          0.4,
+          -0.2,
+          0.0,
+          0.6,
+          -0.2,
+          -0.1,
+          -2.3,
+          -9.5,
+          0.7,
+          0.2
+        ],
+        "front_sectors_right_to_left_m": [
+          0.65,
+          0.35,
+          0.27,
+          0.25,
+          0.25
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 56.4,
+            "ppm": [
+              622,
+              712,
+              681,
+              666
+            ]
+          },
+          {
+            "t": 56.6,
+            "ppm": [
+              623,
+              702,
+              684,
+              672
+            ]
+          },
+          {
+            "t": 56.8,
+            "ppm": [
+              636,
+              698,
+              681,
+              667
+            ]
+          },
+          {
+            "t": 57.0,
+            "ppm": [
+              620,
+              694,
+              null,
+              660
+            ]
+          },
+          {
+            "t": 57.2,
+            "ppm": [
+              630,
+              696,
+              683,
+              663
+            ]
+          },
+          {
+            "t": 57.4,
+            "ppm": [
+              632,
+              701,
+              676,
+              670
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [],
+        "near_beacon": false,
+        "tension_n": 0.63,
+        "paid_m": 0.841,
+        "prior_actions": [
+          {
+            "at_s": 8.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 5,
+              "speed_mm_s": 120,
+              "steer_deg": 0,
+              "reason": "前方余量足够，直行换视点寻找信标"
+            },
+            "result": "动作到期",
+            "end_s": 13.82
+          },
+          {
+            "at_s": 13.9,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "前方受阻，停车左右扫描，从新视点寻找信标方位"
+            },
+            "result": "动作到期",
+            "end_s": 21.92
+          },
+          {
+            "at_s": 22.0,
+            "decision": {
+              "action": "drive",
+              "seconds": 4,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "右侧无近距回波，缓慢右转前进换视点，保留前方余量"
+            },
+            "result": "近距保护停车",
+            "end_s": 26.0
+          },
+          {
+            "at_s": 26.1,
+            "decision": {
+              "action": "reverse",
+              "seconds": 8,
+              "speed_mm_s": 110,
+              "steer_deg": 3,
+              "reason": "前方近距受阻，后方无近距回波，缓慢后退偏转以获得绕行空间"
+            },
+            "result": "动作到期",
+            "end_s": 34.12
+          },
+          {
+            "at_s": 34.2,
+            "decision": {
+              "action": "drive",
+              "seconds": 6,
+              "speed_mm_s": 100,
+              "steer_deg": 3,
+              "reason": "左前方余量较大，缓慢左弯前进换视点，保留障碍间距"
+            },
+            "result": "动作到期",
+            "end_s": 40.22
+          },
+          {
+            "at_s": 40.3,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "新视点停车左右扫描，寻找信标实测方位并复核示踪信号"
+            },
+            "result": "动作到期",
+            "end_s": 48.32
+          },
+          {
+            "at_s": 48.4,
+            "decision": {
+              "action": "drive",
+              "seconds": 3,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "右侧回波较远，短程缓慢右弯换视点，保留前方避障余量"
+            },
+            "result": "动作到期",
+            "end_s": 51.42
+          },
+          {
+            "at_s": 51.5,
+            "decision": {
+              "action": "look",
+              "seconds": 6,
+              "side": "right",
+              "reason": "前方近距受阻，停车向右探看绕行空间与信标实测方位"
+            },
+            "result": "动作到期",
+            "end_s": 57.52
+          }
+        ]
+      },
+      "latency_s": 2.598,
+      "usage": {
+        "input": 2,
+        "output": 50,
+        "reasoning": 122,
+        "cache": {
+          "read": 0,
+          "write": 11453
+        }
+      },
+      "cost_usd": 1.0017645,
+      "decision": {
+        "action": "reverse",
+        "seconds": 8,
+        "speed_mm_s": 110,
+        "steer_deg": 3,
+        "reason": "前方近障且未见信标，后退偏转腾出右侧绕行空间"
+      },
+      "result": "动作到期",
+      "end_s": 65.62
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b241ffeaguXcwTw75bJe7",
+      "at_s": 65.7,
+      "observation": {
+        "sim_s": 65.7,
+        "remaining_calls": 2,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          -0.015,
+          -0.062
+        ],
+        "yaw_deg": 4.236,
+        "joints_deg": [
+          -3.0,
+          0.6,
+          -2.3,
+          -1.5,
+          -0.1,
+          -1.2,
+          -1.3,
+          0.0,
+          -2.2,
+          -1.8,
+          -0.1,
+          -2.6,
+          -1.9,
+          0.8,
+          -0.9
+        ],
+        "front_sectors_right_to_left_m": [
+          1.24,
+          1.08,
+          1.07,
+          1.1,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 56.4,
+            "ppm": [
+              622,
+              712,
+              681,
+              666
+            ]
+          },
+          {
+            "t": 56.6,
+            "ppm": [
+              623,
+              702,
+              684,
+              672
+            ]
+          },
+          {
+            "t": 56.8,
+            "ppm": [
+              636,
+              698,
+              681,
+              667
+            ]
+          },
+          {
+            "t": 57.0,
+            "ppm": [
+              620,
+              694,
+              null,
+              660
+            ]
+          },
+          {
+            "t": 57.2,
+            "ppm": [
+              630,
+              696,
+              683,
+              663
+            ]
+          },
+          {
+            "t": 57.4,
+            "ppm": [
+              632,
+              701,
+              676,
+              670
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [],
+        "near_beacon": false,
+        "tension_n": 0.97,
+        "paid_m": 0.058,
+        "prior_actions": [
+          {
+            "at_s": 13.9,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "前方受阻，停车左右扫描，从新视点寻找信标方位"
+            },
+            "result": "动作到期",
+            "end_s": 21.92
+          },
+          {
+            "at_s": 22.0,
+            "decision": {
+              "action": "drive",
+              "seconds": 4,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "右侧无近距回波，缓慢右转前进换视点，保留前方余量"
+            },
+            "result": "近距保护停车",
+            "end_s": 26.0
+          },
+          {
+            "at_s": 26.1,
+            "decision": {
+              "action": "reverse",
+              "seconds": 8,
+              "speed_mm_s": 110,
+              "steer_deg": 3,
+              "reason": "前方近距受阻，后方无近距回波，缓慢后退偏转以获得绕行空间"
+            },
+            "result": "动作到期",
+            "end_s": 34.12
+          },
+          {
+            "at_s": 34.2,
+            "decision": {
+              "action": "drive",
+              "seconds": 6,
+              "speed_mm_s": 100,
+              "steer_deg": 3,
+              "reason": "左前方余量较大，缓慢左弯前进换视点，保留障碍间距"
+            },
+            "result": "动作到期",
+            "end_s": 40.22
+          },
+          {
+            "at_s": 40.3,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "新视点停车左右扫描，寻找信标实测方位并复核示踪信号"
+            },
+            "result": "动作到期",
+            "end_s": 48.32
+          },
+          {
+            "at_s": 48.4,
+            "decision": {
+              "action": "drive",
+              "seconds": 3,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "右侧回波较远，短程缓慢右弯换视点，保留前方避障余量"
+            },
+            "result": "动作到期",
+            "end_s": 51.42
+          },
+          {
+            "at_s": 51.5,
+            "decision": {
+              "action": "look",
+              "seconds": 6,
+              "side": "right",
+              "reason": "前方近距受阻，停车向右探看绕行空间与信标实测方位"
+            },
+            "result": "动作到期",
+            "end_s": 57.52
+          },
+          {
+            "at_s": 57.6,
+            "decision": {
+              "action": "reverse",
+              "seconds": 8,
+              "speed_mm_s": 110,
+              "steer_deg": 3,
+              "reason": "前方近障且未见信标，后退偏转腾出右侧绕行空间"
+            },
+            "result": "动作到期",
+            "end_s": 65.62
+          }
+        ]
+      },
+      "latency_s": 2.72,
+      "usage": {
+        "input": 2,
+        "output": 37,
+        "reasoning": 100,
+        "cache": {
+          "read": 0,
+          "write": 11456
+        }
+      },
+      "cost_usd": 0.990462,
+      "decision": {
+        "action": "scan",
+        "seconds": 10,
+        "reason": "后退获得新视点，停车左右扫描，寻找可信的实测信标方位"
+      },
+      "result": "动作到期",
+      "end_s": 75.72
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b241ffeaguXcwTw75bJe7",
+      "at_s": 75.8,
+      "observation": {
+        "sim_s": 75.8,
+        "remaining_calls": 1,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          -0.034,
+          -0.066
+        ],
+        "yaw_deg": -7.964,
+        "joints_deg": [
+          23.0,
+          0.6,
+          9.0,
+          1.4,
+          -0.1,
+          -1.1,
+          -1.8,
+          0.0,
+          -0.3,
+          -0.6,
+          -0.1,
+          -2.1,
+          -9.2,
+          0.7,
+          1.2
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          1.26,
+          1.13,
+          1.13
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 74.6,
+            "ppm": [
+              614,
+              652,
+              641,
+              633
+            ]
+          },
+          {
+            "t": 74.8,
+            "ppm": [
+              618,
+              654,
+              644,
+              626
+            ]
+          },
+          {
+            "t": 75.0,
+            "ppm": [
+              611,
+              654,
+              null,
+              631
+            ]
+          },
+          {
+            "t": 75.2,
+            "ppm": [
+              620,
+              658,
+              644,
+              633
+            ]
+          },
+          {
+            "t": 75.4,
+            "ppm": [
+              620,
+              666,
+              640,
+              631
+            ]
+          },
+          {
+            "t": 75.6,
+            "ppm": [
+              615,
+              651,
+              649,
+              636
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [],
+        "near_beacon": false,
+        "tension_n": 0.62,
+        "paid_m": 0.055,
+        "prior_actions": [
+          {
+            "at_s": 22.0,
+            "decision": {
+              "action": "drive",
+              "seconds": 4,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "右侧无近距回波，缓慢右转前进换视点，保留前方余量"
+            },
+            "result": "近距保护停车",
+            "end_s": 26.0
+          },
+          {
+            "at_s": 26.1,
+            "decision": {
+              "action": "reverse",
+              "seconds": 8,
+              "speed_mm_s": 110,
+              "steer_deg": 3,
+              "reason": "前方近距受阻，后方无近距回波，缓慢后退偏转以获得绕行空间"
+            },
+            "result": "动作到期",
+            "end_s": 34.12
+          },
+          {
+            "at_s": 34.2,
+            "decision": {
+              "action": "drive",
+              "seconds": 6,
+              "speed_mm_s": 100,
+              "steer_deg": 3,
+              "reason": "左前方余量较大，缓慢左弯前进换视点，保留障碍间距"
+            },
+            "result": "动作到期",
+            "end_s": 40.22
+          },
+          {
+            "at_s": 40.3,
+            "decision": {
+              "action": "scan",
+              "seconds": 8,
+              "reason": "新视点停车左右扫描，寻找信标实测方位并复核示踪信号"
+            },
+            "result": "动作到期",
+            "end_s": 48.32
+          },
+          {
+            "at_s": 48.4,
+            "decision": {
+              "action": "drive",
+              "seconds": 3,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "右侧回波较远，短程缓慢右弯换视点，保留前方避障余量"
+            },
+            "result": "动作到期",
+            "end_s": 51.42
+          },
+          {
+            "at_s": 51.5,
+            "decision": {
+              "action": "look",
+              "seconds": 6,
+              "side": "right",
+              "reason": "前方近距受阻，停车向右探看绕行空间与信标实测方位"
+            },
+            "result": "动作到期",
+            "end_s": 57.52
+          },
+          {
+            "at_s": 57.6,
+            "decision": {
+              "action": "reverse",
+              "seconds": 8,
+              "speed_mm_s": 110,
+              "steer_deg": 3,
+              "reason": "前方近障且未见信标，后退偏转腾出右侧绕行空间"
+            },
+            "result": "动作到期",
+            "end_s": 65.62
+          },
+          {
+            "at_s": 65.7,
+            "decision": {
+              "action": "scan",
+              "seconds": 10,
+              "reason": "后退获得新视点，停车左右扫描，寻找可信的实测信标方位"
+            },
+            "result": "动作到期",
+            "end_s": 75.72
+          }
+        ]
+      },
+      "latency_s": 2.136,
+      "usage": {
+        "input": 2,
+        "output": 42,
+        "reasoning": 44,
+        "cache": {
+          "read": 0,
+          "write": 11457
+        }
+      },
+      "cost_usd": 0.9737145,
+      "decision": {
+        "action": "stop",
+        "seconds": 0,
+        "reason": "多视点左右扫描仍无可靠方位，近场信标未亮，决策额度耗尽，停车"
+      },
+      "result": "模型主动结束",
+      "end_s": 75.8
+    }
+  ]
+}

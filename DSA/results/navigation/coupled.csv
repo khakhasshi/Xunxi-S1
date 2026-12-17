@@ -1,0 +1,7 @@
+﻿field,side,seed,method,hint_side,hint_y_m,reason,ending,contact,head_x_m,head_y_m,tail_x_m,frames_per_node,peak_nm,cap_s,outputs_off
+low_slab,1,27,Ew,1,0.1456164693160275,review,review_station,0,2.825,-0.057,1.013,2414,2.301,0.0,1
+low_slab,1,27,E,1,0.1456164693160275,review,review_station,0,2.825,-0.057,1.013,2414,2.301,0.0,1
+low_slab,-1,27,Ew,-1,-0.16436050731921048,review,review_station,0,2.825,0.063,1.012,2414,2.12,0.0,1
+low_slab,-1,27,E,-1,-0.16436050731921048,review,review_station,0,2.825,0.063,1.012,2414,2.12,0.0,1
+baffle,1,0,Ew,0,,weak_gradient,no_direction,0,0.683,0.014,-1.13,1700,2.12,0.0,1
+baffle,1,0,E,0,,weak_gradient,no_direction,0,0.683,0.014,-1.13,1700,2.12,0.0,1

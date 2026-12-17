@@ -1,0 +1,42 @@
+{
+  "stations": {
+    "3": {
+      "joint_types": "YY",
+      "sample_count": 42,
+      "adjacent_clearance_lower_bound_mm": 7.5
+    },
+    "9": {
+      "joint_types": "YY",
+      "sample_count": 42,
+      "adjacent_clearance_lower_bound_mm": 7.5
+    },
+    "13": {
+      "joint_types": "YP",
+      "sample_count": 36,
+      "adjacent_clearance_lower_bound_mm": 7.5
+    }
+  },
+  "nominal_positive_overlaps": [],
+  "foam_removed_cm3_per_node": 31.509,
+  "wind_guard_to_saddle_mm": 0.4,
+  "gas_inlet_mm": [
+    47.0,
+    -2.4,
+    37.7
+  ],
+  "wind_center_mm": [
+    53.0,
+    -14.8,
+    37.3
+  ],
+  "exhaust_mm": [
+    44.25,
+    27.5,
+    37.7
+  ],
+  "formed_bore_volume_ml": {
+    "S08": 0.1065,
+    "S09": 0.3057,
+    "S10": 0.1379
+  }
+}

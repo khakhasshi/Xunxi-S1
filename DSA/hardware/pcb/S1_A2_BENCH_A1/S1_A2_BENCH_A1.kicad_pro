@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "filename": "S1_A2_BENCH_A1.kicad_pro",
+    "version": 1
+  },
+  "sheets": [
+    [
+      "d71abdfc-9547-563d-9cb9-8705bc1f93b4",
+      "Root"
+    ]
+  ],
+  "board": {
+    "design_settings": {
+      "meta": {
+        "version": 2
+      },
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.18,
+        "min_copper_edge_clearance": 0.35,
+        "min_through_hole_diameter": 0.3,
+        "min_hole_to_hole": 0.25
+      }
+    }
+  }
+}

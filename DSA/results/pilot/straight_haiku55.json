@@ -1,0 +1,886 @@
+{
+  "case": "straight",
+  "driver": "haiku55",
+  "model": {
+    "providerID": "amazon-bedrock",
+    "id": "us.anthropic.claude-haiku-5-5",
+    "variant": "medium"
+  },
+  "reference_only": {
+    "slot": 3,
+    "method": "E",
+    "target": [
+      1.7,
+      0.06
+    ],
+    "objects": [],
+    "driver": "haiku55",
+    "signal": "normal"
+  },
+  "status": "found",
+  "reason": "已找到目标：视线无遮挡、距离 ≤ 0.30 m，停车采气复核通过",
+  "sim_s": 17.94,
+  "wall_s": 29.21,
+  "off": true,
+  "events": [
+    [
+      0.0,
+      "启动四个 MCU，读取载荷身份"
+    ],
+    [
+      0.3,
+      "传感节点就绪，轮驱使能"
+    ],
+    [
+      0.7,
+      "drive · 热点可见且视场方位约2.5°，基本在前方；前方3.2m内无回波，先短距离前进靠近，暂不采样。"
+    ],
+    [
+      3.72,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      3.8,
+      "drive · 热点仍可见，视场方位约3.1°，基本在前方；前方3.2m内无回波，继续短距离前进靠近，暂不采样。"
+    ],
+    [
+      7.82,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      7.9,
+      "drive · 热点仍可见，视场方位约4.2°，基本在前方；前方3.2m内无回波，继续短距离前进。暂不采样，未到近信标确认。"
+    ],
+    [
+      10.92,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      11.0,
+      "drive · 热点仍可见，视场方位已增至约5.6°并持续向左漂移，前方3.2m内无回波。小幅左偏继续前进，暂不采样，未到近信标确认。"
+    ],
+    [
+      14.02,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      14.1,
+      "drive · 热点仍可见，视场方位增至约6.7°并继续向左漂移，前方3.2m内无回波。小幅左偏继续靠近，暂不采样，未确认近信标。"
+    ],
+    [
+      16.5,
+      "近距信标触发，停车等待复核；解除驱动等待模型"
+    ],
+    [
+      16.6,
+      "sample · 近距信标已触发，停车后居中采样复核，暂不移动。"
+    ],
+    [
+      17.94,
+      "已找到目标：视线无遮挡、距离 ≤ 0.30 m，停车采气复核通过"
+    ]
+  ],
+  "decisions": [
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "us.anthropic.claude-haiku-5-5",
+        "variant": "medium"
+      },
+      "session": "ses_d7f742dbfffex3z8MhH35daSrA",
+      "at_s": 0.7,
+      "observation": {
+        "sim_s": 0.7,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.0,
+          0.0
+        ],
+        "yaw_deg": 0.049,
+        "joints_deg": [
+          -0.0,
+          0.6,
+          0.0,
+          0.0,
+          -0.1,
+          -0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          -0.0,
+          -0.0,
+          0.8,
+          -0.0
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": true,
+        "bearing_history": [
+          {
+            "from_s": 0.0,
+            "at_xy_m": [
+              0,
+              0
+            ],
+            "to_s": 0.68,
+            "to_xy_m": [
+              0.0,
+              0.0
+            ],
+            "head_yaw_deg": 0.0,
+            "bearing_field_deg": 2.5
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 0.56,
+        "paid_m": 0.0,
+        "prior_actions": []
+      },
+      "latency_s": 4.647,
+      "usage": {
+        "input": 4,
+        "output": 353,
+        "reasoning": 0,
+        "cache": {
+          "read": 5416,
+          "write": 11057
+        }
+      },
+      "cost_usd": 0.0017745035,
+      "decision": {
+        "action": "drive",
+        "seconds": 3,
+        "speed_mm_s": 80,
+        "steer_deg": 0,
+        "reason": "热点可见且视场方位约2.5°，基本在前方；前方3.2m内无回波，先短距离前进靠近，暂不采样。"
+      },
+      "result": "动作到期",
+      "end_s": 3.72
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "us.anthropic.claude-haiku-5-5",
+        "variant": "medium"
+      },
+      "session": "ses_d7f742dbfffex3z8MhH35daSrA",
+      "at_s": 3.8,
+      "observation": {
+        "sim_s": 3.8,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.215,
+          0.0
+        ],
+        "yaw_deg": 0.16,
+        "joints_deg": [
+          -0.0,
+          0.6,
+          -0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          -0.0,
+          0.0,
+          0.8,
+          -0.0
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": true,
+        "bearing_history": [
+          {
+            "from_s": 0.0,
+            "at_xy_m": [
+              0,
+              0
+            ],
+            "to_s": 3.78,
+            "to_xy_m": [
+              0.213,
+              0.0
+            ],
+            "head_yaw_deg": 0.2,
+            "bearing_field_deg": 3.1
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 1.13,
+        "paid_m": 0.205,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "drive",
+              "seconds": 3,
+              "speed_mm_s": 80,
+              "steer_deg": 0,
+              "reason": "热点可见且视场方位约2.5°，基本在前方；前方3.2m内无回波，先短距离前进靠近，暂不采样。"
+            },
+            "result": "动作到期",
+            "end_s": 3.72
+          }
+        ]
+      },
+      "latency_s": 3.272,
+      "usage": {
+        "input": 4,
+        "output": 349,
+        "reasoning": 0,
+        "cache": {
+          "read": 15504,
+          "write": 1098
+        }
+      },
+      "cost_usd": 0.000513909,
+      "decision": {
+        "action": "drive",
+        "seconds": 4,
+        "speed_mm_s": 80,
+        "steer_deg": 0,
+        "reason": "热点仍可见，视场方位约3.1°，基本在前方；前方3.2m内无回波，继续短距离前进靠近，暂不采样。"
+      },
+      "result": "动作到期",
+      "end_s": 7.82
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "us.anthropic.claude-haiku-5-5",
+        "variant": "medium"
+      },
+      "session": "ses_d7f742dbfffex3z8MhH35daSrA",
+      "at_s": 7.9,
+      "observation": {
+        "sim_s": 7.9,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.508,
+          0.002
+        ],
+        "yaw_deg": 0.301,
+        "joints_deg": [
+          -0.0,
+          0.6,
+          -0.0,
+          -0.0,
+          -0.1,
+          0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.8,
+          -0.0
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": true,
+        "bearing_history": [
+          {
+            "from_s": 0.0,
+            "at_xy_m": [
+              0,
+              0
+            ],
+            "to_s": 7.88,
+            "to_xy_m": [
+              0.506,
+              0.002
+            ],
+            "head_yaw_deg": 0.3,
+            "bearing_field_deg": 4.2
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 1.13,
+        "paid_m": 0.497,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "drive",
+              "seconds": 3,
+              "speed_mm_s": 80,
+              "steer_deg": 0,
+              "reason": "热点可见且视场方位约2.5°，基本在前方；前方3.2m内无回波，先短距离前进靠近，暂不采样。"
+            },
+            "result": "动作到期",
+            "end_s": 3.72
+          },
+          {
+            "at_s": 3.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 4,
+              "speed_mm_s": 80,
+              "steer_deg": 0,
+              "reason": "热点仍可见，视场方位约3.1°，基本在前方；前方3.2m内无回波，继续短距离前进靠近，暂不采样。"
+            },
+            "result": "动作到期",
+            "end_s": 7.82
+          }
+        ]
+      },
+      "latency_s": 3.065,
+      "usage": {
+        "input": 4,
+        "output": 274,
+        "reasoning": 0,
+        "cache": {
+          "read": 15504,
+          "write": 1230
+        }
+      },
+      "cost_usd": 0.0004908089999999999,
+      "decision": {
+        "action": "drive",
+        "seconds": 3,
+        "speed_mm_s": 80,
+        "steer_deg": 0,
+        "reason": "热点仍可见，视场方位约4.2°，基本在前方；前方3.2m内无回波，继续短距离前进。暂不采样，未到近信标确认。"
+      },
+      "result": "动作到期",
+      "end_s": 10.92
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "us.anthropic.claude-haiku-5-5",
+        "variant": "medium"
+      },
+      "session": "ses_d7f742dbfffex3z8MhH35daSrA",
+      "at_s": 11.0,
+      "observation": {
+        "sim_s": 11.0,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.723,
+          0.003
+        ],
+        "yaw_deg": 0.393,
+        "joints_deg": [
+          -0.0,
+          0.6,
+          -0.0,
+          -0.0,
+          -0.1,
+          0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.8,
+          -0.0
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": true,
+        "bearing_history": [
+          {
+            "from_s": 0.0,
+            "at_xy_m": [
+              0,
+              0
+            ],
+            "to_s": 10.98,
+            "to_xy_m": [
+              0.721,
+              0.003
+            ],
+            "head_yaw_deg": 0.4,
+            "bearing_field_deg": 5.6
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 1.12,
+        "paid_m": 0.712,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "drive",
+              "seconds": 3,
+              "speed_mm_s": 80,
+              "steer_deg": 0,
+              "reason": "热点可见且视场方位约2.5°，基本在前方；前方3.2m内无回波，先短距离前进靠近，暂不采样。"
+            },
+            "result": "动作到期",
+            "end_s": 3.72
+          },
+          {
+            "at_s": 3.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 4,
+              "speed_mm_s": 80,
+              "steer_deg": 0,
+              "reason": "热点仍可见，视场方位约3.1°，基本在前方；前方3.2m内无回波，继续短距离前进靠近，暂不采样。"
+            },
+            "result": "动作到期",
+            "end_s": 7.82
+          },
+          {
+            "at_s": 7.9,
+            "decision": {
+              "action": "drive",
+              "seconds": 3,
+              "speed_mm_s": 80,
+              "steer_deg": 0,
+              "reason": "热点仍可见，视场方位约4.2°，基本在前方；前方3.2m内无回波，继续短距离前进。暂不采样，未到近信标确认。"
+            },
+            "result": "动作到期",
+            "end_s": 10.92
+          }
+        ]
+      },
+      "latency_s": 3.392,
+      "usage": {
+        "input": 4,
+        "output": 338,
+        "reasoning": 0,
+        "cache": {
+          "read": 15504,
+          "write": 1367
+        }
+      },
+      "cost_usd": 0.0005448465,
+      "decision": {
+        "action": "drive",
+        "seconds": 3,
+        "speed_mm_s": 80,
+        "steer_deg": 1,
+        "reason": "热点仍可见，视场方位已增至约5.6°并持续向左漂移，前方3.2m内无回波。小幅左偏继续前进，暂不采样，未到近信标确认。"
+      },
+      "result": "动作到期",
+      "end_s": 14.02
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "us.anthropic.claude-haiku-5-5",
+        "variant": "medium"
+      },
+      "session": "ses_d7f742dbfffex3z8MhH35daSrA",
+      "at_s": 14.1,
+      "observation": {
+        "sim_s": 14.1,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.939,
+          0.007
+        ],
+        "yaw_deg": 1.633,
+        "joints_deg": [
+          -1.0,
+          0.6,
+          -0.6,
+          -0.5,
+          -0.1,
+          -0.2,
+          -0.0,
+          0.0,
+          0.1,
+          0.2,
+          -0.1,
+          -0.1,
+          -0.5,
+          0.8,
+          -1.0
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": true,
+        "bearing_history": [
+          {
+            "from_s": 0.0,
+            "at_xy_m": [
+              0,
+              0
+            ],
+            "to_s": 14.08,
+            "to_xy_m": [
+              0.937,
+              0.007
+            ],
+            "head_yaw_deg": 2.6,
+            "bearing_field_deg": 6.7
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 1.12,
+        "paid_m": 0.926,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "drive",
+              "seconds": 3,
+              "speed_mm_s": 80,
+              "steer_deg": 0,
+              "reason": "热点可见且视场方位约2.5°，基本在前方；前方3.2m内无回波，先短距离前进靠近，暂不采样。"
+            },
+            "result": "动作到期",
+            "end_s": 3.72
+          },
+          {
+            "at_s": 3.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 4,
+              "speed_mm_s": 80,
+              "steer_deg": 0,
+              "reason": "热点仍可见，视场方位约3.1°，基本在前方；前方3.2m内无回波，继续短距离前进靠近，暂不采样。"
+            },
+            "result": "动作到期",
+            "end_s": 7.82
+          },
+          {
+            "at_s": 7.9,
+            "decision": {
+              "action": "drive",
+              "seconds": 3,
+              "speed_mm_s": 80,
+              "steer_deg": 0,
+              "reason": "热点仍可见，视场方位约4.2°，基本在前方；前方3.2m内无回波，继续短距离前进。暂不采样，未到近信标确认。"
+            },
+            "result": "动作到期",
+            "end_s": 10.92
+          },
+          {
+            "at_s": 11.0,
+            "decision": {
+              "action": "drive",
+              "seconds": 3,
+              "speed_mm_s": 80,
+              "steer_deg": 1,
+              "reason": "热点仍可见，视场方位已增至约5.6°并持续向左漂移，前方3.2m内无回波。小幅左偏继续前进，暂不采样，未到近信标确认。"
+            },
+            "result": "动作到期",
+            "end_s": 14.02
+          }
+        ]
+      },
+      "latency_s": 3.414,
+      "usage": {
+        "input": 4,
+        "output": 366,
+        "reasoning": 0,
+        "cache": {
+          "read": 15504,
+          "write": 1512
+        }
+      },
+      "cost_usd": 0.000580184,
+      "decision": {
+        "action": "drive",
+        "seconds": 3,
+        "speed_mm_s": 80,
+        "steer_deg": 1.5,
+        "reason": "热点仍可见，视场方位增至约6.7°并继续向左漂移，前方3.2m内无回波。小幅左偏继续靠近，暂不采样，未确认近信标。"
+      },
+      "result": "近距信标触发，停车等待复核",
+      "end_s": 16.5
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "us.anthropic.claude-haiku-5-5",
+        "variant": "medium"
+      },
+      "session": "ses_d7f742dbfffex3z8MhH35daSrA",
+      "at_s": 16.6,
+      "observation": {
+        "sim_s": 16.6,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          1.108,
+          0.014
+        ],
+        "yaw_deg": 2.9,
+        "joints_deg": [
+          -1.5,
+          0.6,
+          -1.0,
+          -0.9,
+          -0.1,
+          -0.4,
+          -0.3,
+          0.0,
+          0.1,
+          0.3,
+          -0.2,
+          -0.1,
+          -0.7,
+          1.0,
+          -1.5
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": true,
+        "bearing_history": [
+          {
+            "from_s": 0.0,
+            "at_xy_m": [
+              0,
+              0
+            ],
+            "to_s": 16.58,
+            "to_xy_m": [
+              1.105,
+              0.014
+            ],
+            "head_yaw_deg": 4.4,
+            "bearing_field_deg": 7.8
+          }
+        ],
+        "near_beacon": true,
+        "tension_n": 1.14,
+        "paid_m": 1.095,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "drive",
+              "seconds": 3,
+              "speed_mm_s": 80,
+              "steer_deg": 0,
+              "reason": "热点可见且视场方位约2.5°，基本在前方；前方3.2m内无回波，先短距离前进靠近，暂不采样。"
+            },
+            "result": "动作到期",
+            "end_s": 3.72
+          },
+          {
+            "at_s": 3.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 4,
+              "speed_mm_s": 80,
+              "steer_deg": 0,
+              "reason": "热点仍可见，视场方位约3.1°，基本在前方；前方3.2m内无回波，继续短距离前进靠近，暂不采样。"
+            },
+            "result": "动作到期",
+            "end_s": 7.82
+          },
+          {
+            "at_s": 7.9,
+            "decision": {
+              "action": "drive",
+              "seconds": 3,
+              "speed_mm_s": 80,
+              "steer_deg": 0,
+              "reason": "热点仍可见，视场方位约4.2°，基本在前方；前方3.2m内无回波，继续短距离前进。暂不采样，未到近信标确认。"
+            },
+            "result": "动作到期",
+            "end_s": 10.92
+          },
+          {
+            "at_s": 11.0,
+            "decision": {
+              "action": "drive",
+              "seconds": 3,
+              "speed_mm_s": 80,
+              "steer_deg": 1,
+              "reason": "热点仍可见，视场方位已增至约5.6°并持续向左漂移，前方3.2m内无回波。小幅左偏继续前进，暂不采样，未到近信标确认。"
+            },
+            "result": "动作到期",
+            "end_s": 14.02
+          },
+          {
+            "at_s": 14.1,
+            "decision": {
+              "action": "drive",
+              "seconds": 3,
+              "speed_mm_s": 80,
+              "steer_deg": 1.5,
+              "reason": "热点仍可见，视场方位增至约6.7°并继续向左漂移，前方3.2m内无回波。小幅左偏继续靠近，暂不采样，未确认近信标。"
+            },
+            "result": "近距信标触发，停车等待复核",
+            "end_s": 16.5
+          }
+        ]
+      },
+      "latency_s": 2.708,
+      "usage": {
+        "input": 4,
+        "output": 168,
+        "reasoning": 0,
+        "cache": {
+          "read": 15504,
+          "write": 1667
+        }
+      },
+      "cost_usd": 0.0004925964999999999,
+      "decision": {
+        "action": "sample",
+        "seconds": 4,
+        "reason": "近距信标已触发，停车后居中采样复核，暂不移动。"
+      },
+      "result": "found",
+      "end_s": 17.94
+    }
+  ]
+}

@@ -92,7 +92,7 @@ class Controller:
     sil_id = 0x10
     sil_image = IMAGES / 'S1_B2_sil.elf'
 
-    def __init__(self, port=None):
+    def __init__(self, port=None, *, sil_devices=()):
         self.seq = 0
         self.frames = Queue(maxsize=128)
         self.lapses = []
@@ -100,6 +100,8 @@ class Controller:
         self.proc = None
         self.closed = False
         if port:
+            if sil_devices:
+                raise ValueError('Virtual devices require the SIL target')
             import serial
 
             self.kind = 0x11
@@ -119,6 +121,7 @@ class Controller:
                 '-no-reboot',
                 '-kernel',
                 str(self.sil_image),
+                *sil_devices,
             ]
             self.proc = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0)
             self.rx, self.tx = self.proc.stdout, self.proc.stdin
@@ -184,15 +187,20 @@ class Controller:
         if not self.port and (raw is None or len(raw) != TRANSDUCERS.size):
             raise ValueError('SIL requires one raw sensor packet')
         cmd = COMMAND.pack(mode, gait, speed, steer)
+        return self._exchange(cmd + (raw or b''))
+
+    def _exchange(self, payload):
         self.seq = (self.seq + 1) & 65535
-        self.tx.write(pack(self.kind, self.seq, cmd + (raw or b'')))
+        self.tx.write(pack(self.kind, self.seq, payload))
         end = monotonic() + 0.55
         while True:
             kind, seq, msg = self.receive(end - monotonic())
             if kind == 0xE0:
                 self.lapses.append(int.from_bytes(msg, 'little'))
             if seq == self.seq and kind == self.kind | 0x80:
-                return decode(msg)
+                return self.decode_status(msg)
+
+    decode_status = staticmethod(decode)
 
     def close(self):
         if self.closed:

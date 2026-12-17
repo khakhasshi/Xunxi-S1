@@ -38,8 +38,10 @@
           >可用净宽（mm）<input type="number" id="space" min="100" max="1500" step="1" value="450" required
         /></label>
         <label class="checkbox"><input id="recover" type="checkbox" />复核后尝试按收缆计长回撤</label>
+        <label>上电前装配<select id="dock"><option value="0">原四节点基准</option><option value="3">互换背甲装 B03</option><option value="5">同一背甲改装 B05</option></select></label>
+        <label>闭环估计器<select id="liveMethod"><option value="E">E · 气流与热斑</option><option value="Ew">Ew · 仅气流</option></select></label>
         <p>
-          四个 QEMU 实例将按方案 E 采样并控制 MuJoCo 蛇身。局部净宽小于 360 mm
+          模块化模式先读取三个辅助节点的 UART 身份公告，再绑定标定与测点位置。局部净宽小于 360 mm
           或初筛信号过弱时提前结束。可随时停止。
         </p>
         <div>

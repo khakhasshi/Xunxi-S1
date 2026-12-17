@@ -1,5 +1,13 @@
 # 寻息 S1 · DSA 01 变形阵列与分布式感知
 
+[三维任务沙盘：放置目标和障碍、切换载荷、运行与回放](PLAYGROUND.md)
+
+[B03、B09、B13 专用传感舱：FreeCAD 装配、试配尺寸与测点接口](hardware/pod/README.md)
+
+[中段模块化 A2：B03 ↔ B05 载荷互换、上电识别与换位对照](hardware/swap/README.md)
+
+[后续研发：Ew / E 障碍场地自主绕行与整蛇通行评分](NAVIGATION.md)
+
 **把蛇身当作一把会变形的尺。** H00、B03、B09、B13 直列时能测到浓度变化，却很难判断左右。让鼻端依次向左、向右、再向左，三个腹部测点就能帮助区分「鼻端换了位置」和「整片环境一起变化」。
 
 [六页中文报告](results/S1_DSA_report.pdf) · [离线实验台，下载后用浏览器打开](results/S1_DSA_lab.html) · [四节点完整记录](results/closed_loop.csv) · [仅含传感器的盲测输入](results/closed_loop.sensors.json) · [方案对照](results/comparison.csv)

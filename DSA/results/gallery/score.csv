@@ -1,0 +1,7 @@
+﻿run,seed,method,truth_side,entrance_reason,bay_hint_side,stop,max_link_error_m,payout_mm,peak_n,corner_s,contact,mission_pass
+E_0_1,0,E,1,wind_shear,0,returned,0.342,15,1.82,0.0,,False
+E_0_1_sidefeed,0,E,1,wind_shear,1,return_timeout,0.35,0,2.02,22.668,,False
+E_6_-1,6,E,-1,wind_shear,0,returned,0.244,14,1.12,0.0,,False
+Ew_0_1,0,Ew,1,wind_shear,0,returned,0.342,15,1.82,0.0,,False
+Ew_0_1_sidefeed,0,Ew,1,wind_shear,1,return_timeout,0.35,0,2.02,22.668,,False
+Ew_6_-1,6,Ew,-1,wind_shear,0,returned,0.244,14,1.12,0.0,,False

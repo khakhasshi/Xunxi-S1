@@ -1,0 +1,272 @@
+{
+  "case": "straight",
+  "driver": "astra",
+  "model": {
+    "providerID": "amazon-bedrock",
+    "id": "openai.gpt-6-astra-ultrafast",
+    "variant": "medium"
+  },
+  "reference_only": {
+    "slot": 3,
+    "method": "E",
+    "target": [
+      1.7,
+      0.06
+    ],
+    "objects": [],
+    "driver": "astra",
+    "signal": "normal"
+  },
+  "status": "found",
+  "reason": "已找到目标：视线无遮挡、距离 ≤ 0.30 m，停车采气复核通过",
+  "sim_s": 10.08,
+  "wall_s": 11.39,
+  "off": true,
+  "events": [
+    [
+      0.0,
+      "启动四个 MCU，读取载荷身份"
+    ],
+    [
+      0.3,
+      "传感节点就绪，轮驱使能"
+    ],
+    [
+      0.7,
+      "drive · 前方无近障，直进建立第二观测点"
+    ],
+    [
+      8.62,
+      "近距信标触发，停车等待复核；解除驱动等待模型"
+    ],
+    [
+      8.7,
+      "sample · 近距信标已亮，保持停车并开启气泵居中采样确认"
+    ],
+    [
+      10.08,
+      "已找到目标：视线无遮挡、距离 ≤ 0.30 m，停车采气复核通过"
+    ]
+  ],
+  "decisions": [
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f83fc68ffeAzyiwMKCq23wNG",
+      "at_s": 0.7,
+      "observation": {
+        "sim_s": 0.7,
+        "remaining_calls": 12,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.0,
+          0.0
+        ],
+        "yaw_deg": 0.049,
+        "joints_deg": [
+          -0.0,
+          0.6,
+          0.0,
+          0.0,
+          -0.1,
+          -0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          -0.0,
+          -0.0,
+          0.8,
+          -0.0
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": true,
+        "bearing_history": [
+          {
+            "from_s": 0.0,
+            "at_xy_m": [
+              0,
+              0
+            ],
+            "to_s": 0.68,
+            "to_xy_m": [
+              0.0,
+              0.0
+            ],
+            "head_yaw_deg": 0.0,
+            "bearing_field_deg": 2.5
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 0.56,
+        "paid_m": 0.0,
+        "prior_actions": []
+      },
+      "latency_s": 3.035,
+      "usage": {
+        "input": 2,
+        "output": 42,
+        "reasoning": 27,
+        "cache": {
+          "read": 0,
+          "write": 10734
+        }
+      },
+      "cost_usd": 0.908457,
+      "decision": {
+        "action": "drive",
+        "seconds": 10,
+        "speed_mm_s": 150,
+        "steer_deg": 0,
+        "reason": "前方无近障，直进建立第二观测点"
+      },
+      "result": "近距信标触发，停车等待复核",
+      "end_s": 8.62
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f83fc68ffeAzyiwMKCq23wNG",
+      "at_s": 8.7,
+      "observation": {
+        "sim_s": 8.7,
+        "remaining_calls": 11,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          1.12,
+          0.004
+        ],
+        "yaw_deg": 0.333,
+        "joints_deg": [
+          -0.0,
+          0.6,
+          -0.0,
+          -0.0,
+          -0.1,
+          -0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          0.0,
+          0.0,
+          0.8,
+          -0.0
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": true,
+        "bearing_history": [
+          {
+            "from_s": 0.0,
+            "at_xy_m": [
+              0,
+              0
+            ],
+            "to_s": 8.68,
+            "to_xy_m": [
+              1.116,
+              0.004
+            ],
+            "head_yaw_deg": 0.3,
+            "bearing_field_deg": 12.6
+          }
+        ],
+        "near_beacon": true,
+        "tension_n": 1.4,
+        "paid_m": 1.1,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "drive",
+              "seconds": 10,
+              "speed_mm_s": 150,
+              "steer_deg": 0,
+              "reason": "前方无近障，直进建立第二观测点"
+            },
+            "result": "近距信标触发，停车等待复核",
+            "end_s": 8.62
+          }
+        ]
+      },
+      "latency_s": 1.169,
+      "usage": {
+        "input": 2,
+        "output": 34,
+        "reasoning": 0,
+        "cache": {
+          "read": 0,
+          "write": 10816
+        }
+      },
+      "cost_usd": 0.903672,
+      "decision": {
+        "action": "sample",
+        "seconds": 8,
+        "reason": "近距信标已亮，保持停车并开启气泵居中采样确认"
+      },
+      "result": "found",
+      "end_s": 10.08
+    }
+  ]
+}

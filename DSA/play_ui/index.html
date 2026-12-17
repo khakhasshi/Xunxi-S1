@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>寻息 S1 · 三维任务沙盘</title>
+    <link rel="stylesheet" href="/ui/world.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <b>Ｓ1</b><span>寻息实验室<small>XUNXI ROBOTICS</small></span>
+      </div>
+      <div class="divider"></div>
+      <div class="heading">三维任务沙盘 <em>FIELD SIM</em></div>
+      <div class="right"><i></i> 本地仿真</div>
+    </header>
+    <main>
+      <section class="arena">
+        <div class="viewport" id="viewport">
+          <div class="viewtop">
+            <span class="tag" id="mode">场景编辑</span><span id="sceneTitle">搜救训练场</span>
+          </div>
+          <div class="camera">
+            <button id="overview">全景</button><button id="follow">跟随</button
+            ><button id="overhead">俯视</button>
+          </div>
+          <div id="verdict" hidden><small>MISSION REPORT</small><b></b><span></span></div>
+          <div class="tip" id="tip">加载 S1 机械模型…</div>
+          <div class="axis">+X 前进　 /　 +Y 左侧</div>
+        </div>
+        <section class="strip">
+          <div>
+            <small>任务时钟</small><strong id="clock">0.0 <em>s</em></strong>
+          </div>
+          <div><small>当前阶段</small><strong id="phase">准备布场</strong></div>
+          <div><small>轮速</small><strong id="speed">—</strong></div>
+          <div><small>缆张力</small><strong id="pull">—</strong></div>
+        </section>
+        <section class="timeline">
+          <div class="title"><b>任务轨迹</b><span id="frames">运行后可回放</span></div>
+          <div class="transport">
+            <button id="play" disabled>▶ 回放</button
+            ><input
+              id="seek"
+              type="range"
+              min="0"
+              max="0"
+              value="0"
+              disabled
+              aria-label="任务回放位置"
+            /><output id="stamp">0.0 s</output>
+          </div>
+          <ol id="events">
+            <li><time>00.0</time>等待任务开始</li>
+          </ol>
+        </section>
+      </section>
+      <aside>
+        <section>
+          <div class="title"><b>场景编排</b><span>01 / WORLD</span></div>
+          <label
+            >训练预设<select id="preset">
+              <option value="intro">入门 · 物资搜索</option>
+              <option value="detour">进阶 · 障碍绕行</option>
+              <option value="blocked">挑战 · 封堵断墙</option>
+              <option value="staggered">复测 · 错位断墙</option>
+              <option value="empty">空场 · 自行布置</option>
+            </select></label
+          >
+          <div class="tools" id="tools">
+            <button data-tool="select">↖ 选择 / 移动</button><button data-tool="target">◎ 放置目标</button
+            ><button data-tool="crate">▣ 物资箱</button><button data-tool="wall">▰ 混凝土断墙</button
+            ><button data-tool="pipe">▱ 横置管道</button><button data-tool="rubble">◆ 碎石堆</button>
+          </div>
+          <div id="selection">未选择障碍</div>
+          <div class="actions">
+            <button id="rotate" disabled>旋转 90°</button><button id="delete" disabled>移除</button
+            ><button id="clear">清空障碍</button>
+          </div>
+        </section>
+        <section>
+          <div class="title"><b>机器人配置</b><span>02 / PAYLOAD</span></div>
+          <label
+            >可拆传感背甲<select id="slot">
+              <option value="3">B03 · 偏航 / 偏航</option>
+              <option value="5">B05 · 俯仰 / 偏航</option>
+            </select></label
+          >
+          <label
+            >感知方案<select id="method">
+              <option value="E">E · 四点采气＋风速＋热像方位</option>
+              <option value="Ew">Ew · 四点采气＋风速</option>
+            </select></label
+          >
+          <div class="nodes" id="nodes"></div>
+          <small>校正 CO₂ · ppm，关泵或无效帧显示 —</small>
+          <label
+            >行进步态<select id="motion">
+              <option value="wave">大幅蛇行 · 近障收直</option>
+              <option value="straight">直列轮驱 · 原基准</option>
+            </select></label
+          >
+          <small id="gaitReadout">开阔处启用 22° 行进波，速度设定不变。</small>
+          <label
+            >信号条件<select id="signal">
+              <option value="normal">示踪源与热靶</option>
+              <option value="decoy">反侧干扰热靶</option>
+              <option value="absent">无源对照</option>
+            </select></label
+          >
+          <details id="pilotPanel" hidden>
+            <summary>模型观测、决策与执行</summary>
+            <pre id="pilotTrace"></pre>
+          </details>
+        </section>
+        <section class="mission">
+          <div class="title"><b>执行任务</b><span>03 / RUN</span></div>
+          <fieldset id="driver">
+            <legend>驾驶方式</legend>
+            <label><input type="radio" name="pilot" value="classic" checked />纯算法</label>
+            <label><input type="radio" name="pilot" value="model" />大模型</label>
+          </fieldset>
+          <label id="modelLabel" hidden
+            >驾驶模型<select id="drivingModel" aria-label="驾驶模型"></select
+          ></label>
+          <label id="authorityLabel" hidden
+            >模型权限<select id="authority">
+              <option value="model-vector">逐轴驱动＋逐点感知</option>
+              <option value="model">高层动作＋预设步态</option>
+            </select></label
+          >
+          <small id="driverInfo">本地规划器，不调用模型。</small>
+          <p id="notice" role="status">点击地面放置目标。机器人需接近目标、停车并确认信号。</p>
+          <button id="start" disabled>▶　开始任务</button><button id="stop" disabled>■　停止</button>
+          <button id="relay" hidden>↻　续接原任务</button>
+        </section>
+      </aside>
+    </main>
+    <footer>MuJoCo 整蛇动力学　·　四节点 QEMU　·　可编辑场景使用合成示踪场，非现场性能评估</footer>
+    <script type="module" src="/ui/world.js"></script>
+  </body>
+</html>

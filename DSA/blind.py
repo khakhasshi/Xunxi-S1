@@ -7,11 +7,13 @@ from pathlib import Path
 
 import numpy as np
 from estimate import NODES, Window, estimate
+from docking import validate_sites
 
 
 def observe(data, method='E'):
-    if set(data) != {'sites', 'windows', 'wind_m_s', 'bearing_rad'} or tuple(data['sites']) != NODES:
-        raise ValueError('Expected sites H00 B03 B09 B13, windows, wind_m_s, bearing_rad only')
+    if set(data) != {'sites', 'windows', 'wind_m_s', 'bearing_rad'}:
+        raise ValueError('Expected sites, windows, wind_m_s, bearing_rad only')
+    validate_sites(data['sites'])
     windows = []
     for row in data['windows']:
         if set(row) != {'time_s', 'estimated_xy_m', 'calibrated_ppm', 'good'}:
@@ -39,9 +41,10 @@ def observe(data, method='E'):
     )
 
 
-def export_observation(windows, wind, bearing, out):
+def export_observation(windows, wind, bearing, out, sites=NODES):
+    validate_sites(sites)
     data = {
-        'sites': NODES,
+        'sites': sites,
         'wind_m_s': np.asarray(wind).tolist(),
         'bearing_rad': bearing,
         'windows': [

@@ -4,13 +4,19 @@
 
 #ifdef S1_SIL
 #define CLOCK_HZ 168000000u // Fixed SYSCLK of netduinoplus2 in QEMU
-#ifdef S1_ARRAY_SIL
+#ifdef S1_VECTOR_SIL
+#define RX_ID 0x14
+#elif defined(S1_ARRAY_SIL)
 #define RX_ID 0x12
 extern void array_step(const Command *, const Raw *, uint32_t);
 #else
 #define RX_ID 0x10
 #endif
+#ifdef S1_VECTOR_SIL
+#define RX_LEN (sizeof(Command) + sizeof(Raw) + sizeof(VectorSet))
+#else
 #define RX_LEN (sizeof(Command) + sizeof(Raw))
+#endif
 #else
 #define CLOCK_HZ 16000000u // STM32 reset clock: internal HSI, no PLL
 #define RX_ID 0x11
@@ -108,6 +114,15 @@ static void run(void) {
     uint32_t last_byte = 0;
     uint8_t announce[] = {'B', '2', RX_ID, 1, 20};
     send_frame(USART1, 0x80, 0, announce, sizeof(announce));
+#ifdef S1_DOCK_SIL
+    // Two independent SIL fixtures, modelling the base address straps and
+    // the payload's read-only 1-Wire ROM. Never compiled for the physical bench.
+    volatile const uint8_t *base = (volatile const uint8_t *)0x20010000u;
+    volatile const uint8_t *rom = (volatile const uint8_t *)0x20010100u;
+    uint8_t identity[10] = {1, *base};
+    for (unsigned i = 0; i < 8; ++i) identity[i+2] = rom[i];
+    send_frame(USART1, 0x81, 0, identity, sizeof(identity));
+#endif
     for (;;) {
         if (link_lost || overrun) {
             bool lost = link_lost;
@@ -175,7 +190,9 @@ static void run(void) {
         seen = true;
         seq = next;
         last_good = now;
-#if defined(S1_SIL) && defined(S1_ARRAY_SIL)
+#if defined(S1_VECTOR_SIL)
+        vector_step(cmd, input, (const VectorSet *)(input + 1), dt);
+#elif defined(S1_SIL) && defined(S1_ARRAY_SIL)
         array_step(cmd, input, dt);
 #else
         control_step(cmd, input, dt);

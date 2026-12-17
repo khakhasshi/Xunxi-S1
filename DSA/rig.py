@@ -15,6 +15,7 @@ OUT = ROOT / 'results'
 PROFILES = ROOT / 'profiles'
 sys.path.insert(0, str(ROOT.parent / 'B2'))
 from estimate import NODES
+from docking import validate_sites
 from plant import PERIOD, Snake
 from wire import Controller, Mode
 
@@ -52,7 +53,7 @@ def request(at, profile):
     return Mode.SAMPLE, 0, 0, side
 
 
-def fk(origin, yaw, joints):
+def fk(origin, yaw, joints, abdominal_port=(0.052, 0.), stations=STATIONS):
     """Local planar forward kinematics from B02 wheel/gyro and joint feedback.
 
     The first two abdominal links share the horizontal heading of B02 (J02 is pitch).
@@ -66,23 +67,34 @@ def fk(origin, yaw, joints):
         if j % 3 != 2:
             yaw += joints[j - 1]
         axis = direction(yaw)
-        if j in STATIONS:
-            result.append(pivot - 0.052 * axis)
+        if j in stations:
+            right = np.array((axis[1], -axis[0]))
+            result.append(pivot - abdominal_port[0] * axis + abdominal_port[1] * right)
         pivot -= 0.104 * axis
     return np.array(result)
 
 
 class Rig(Snake):
-    def __init__(self):
-        super().__init__()
-        self.ids = [self.m.body(k).id for k in NAMES]
+    def __init__(self, model=None, *, pod_layout=False, stations=STATIONS):
+        super().__init__(model)
+        self.stations=tuple(stations)
+        self.names=('H00',*[f'B{j:02}' for j in self.stations])
+        validate_sites(self.names)
+        self.ids = [self.m.body(k).id for k in self.names]
         self.spine = [self.m.body(f'B{i:02d}').id for i in range(1, 15)] + [self.tail]
         self.offsets = np.array([[-0.16142, 0, -0.016]] + [[0.052, 0, 0.031]] * 3)
+        self.wind_offsets = self.offsets
+        if pod_layout:
+            fit = json.loads((ROOT/'hardware/pod/fit.json').read_text())
+            self.offsets[1:] = np.asarray(fit['gas_inlet_mm'])*.001
+            self.wind_offsets = self.offsets.copy()
+            self.wind_offsets[1:] = np.asarray(fit['wind_center_mm'])*.001
 
-    def ports(self):
+    def ports(self, *, wind=False):
         # Used exclusively by the environment, never as estimator inputs.
+        offsets = self.wind_offsets if wind else self.offsets
         points = self.d.xpos[self.ids] + np.einsum(
-            'ijk,ik->ij', self.d.xmat[self.ids].reshape(4, 3, 3), self.offsets
+            'ijk,ik->ij', self.d.xmat[self.ids].reshape(4, 3, 3), offsets
         )
         points[:, :2] -= self.origin
         return points
@@ -105,7 +117,7 @@ class Rig(Snake):
             'time': at,
             'ports': self.ports(),
             'links': links,
-            'xy': fk(origin, yaw, measured),
+            'xy': fk(origin, yaw, measured, self.offsets[1,:2], self.stations),
             'base': origin,
             'yaw': yaw,
             'measured': measured,

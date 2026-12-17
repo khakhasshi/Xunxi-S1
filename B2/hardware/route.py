@@ -115,7 +115,7 @@ class Router:
         if start != end:
             self.segments.append((net, start, end))
 
-    def run(self):
+    def run(self, priority=()):
         # Connect power pads to the two continuous internal planes. Plated
         # headers already contact these layers. No through-vias inside pads.
         points = [(net, p) for net in (G, V) for p in self.pins[net] if not p[2]]
@@ -134,7 +134,7 @@ class Router:
                 jobs.append((length, net, src, target))
                 remaining.remove(src)
                 visited.append(src)
-        for _, net, src, dst in sorted(jobs):
+        for _, net, src, dst in sorted(jobs, key=lambda job: (job[1] not in priority, job)):
             goals = {(dst[0], dst[1], 0)}
             if dst[2]:
                 goals.add((dst[0], dst[1], 1))

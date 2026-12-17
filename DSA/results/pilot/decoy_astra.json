@@ -1,0 +1,1667 @@
+{
+  "case": "decoy",
+  "driver": "astra",
+  "model": {
+    "providerID": "amazon-bedrock",
+    "id": "openai.gpt-6-astra-ultrafast",
+    "variant": "medium"
+  },
+  "reference_only": {
+    "slot": 3,
+    "method": "E",
+    "target": [
+      2.0,
+      0.4
+    ],
+    "objects": [],
+    "driver": "astra",
+    "signal": "decoy"
+  },
+  "status": "boundary",
+  "reason": "越出试验区保护边界",
+  "sim_s": 57.300000000000004,
+  "wall_s": 78.02,
+  "off": true,
+  "events": [
+    [
+      0.0,
+      "启动四个 MCU，读取载荷身份"
+    ],
+    [
+      0.3,
+      "传感节点就绪，轮驱使能"
+    ],
+    [
+      0.7,
+      "scan · 制动左右扫描，核对热源方位与时序"
+    ],
+    [
+      6.72,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      6.8,
+      "drive · 前方无障碍，沿实测方位直进，换位核验热源"
+    ],
+    [
+      16.82,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      16.9,
+      "drive · 实测方位持续右偏，缓慢右弯推进，接近后复核"
+    ],
+    [
+      21.92,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      22.0,
+      "scan · 停车左右扫描，从新位置复测方位，排除短暂热斑"
+    ],
+    [
+      28.02,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      28.1,
+      "drive · 前方无回波，按历史右侧方位缓慢右弯推进，换位寻找信标"
+    ],
+    [
+      38.12,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      38.2,
+      "scan · 停车左右扫描，以新视点复测方位，核对旧热斑是否持续"
+    ],
+    [
+      44.22,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      44.3,
+      "drive · 前方无障碍回波，沿历史右侧方位缓弯推进，继续寻找近距信标"
+    ],
+    [
+      54.32,
+      "动作到期；解除驱动等待模型"
+    ],
+    [
+      54.4,
+      "drive · 前方无回波，保持当前航向长步推进，等待近距信标后停车采样"
+    ],
+    [
+      57.3,
+      "越出试验区保护边界"
+    ]
+  ],
+  "decisions": [
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b41fffexDmsqbR9ZgFNPl",
+      "at_s": 0.7,
+      "observation": {
+        "sim_s": 0.7,
+        "remaining_calls": 12,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          0.0,
+          0.0
+        ],
+        "yaw_deg": 0.049,
+        "joints_deg": [
+          -0.0,
+          0.6,
+          0.0,
+          0.0,
+          -0.1,
+          -0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.0,
+          -0.1,
+          -0.0,
+          -0.0,
+          0.8,
+          -0.0
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": true,
+        "bearing_history": [
+          {
+            "from_s": 0.0,
+            "at_xy_m": [
+              0,
+              0
+            ],
+            "to_s": 0.68,
+            "head_yaw_deg": 0.0,
+            "bearing_field_deg": -13.3
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 0.56,
+        "paid_m": 0.0,
+        "prior_actions": []
+      },
+      "latency_s": 2.95,
+      "usage": {
+        "input": 2,
+        "output": 31,
+        "reasoning": 27,
+        "cache": {
+          "read": 0,
+          "write": 10721
+        }
+      },
+      "cost_usd": 0.9037545,
+      "decision": {
+        "action": "scan",
+        "seconds": 6,
+        "reason": "制动左右扫描，核对热源方位与时序"
+      },
+      "result": "动作到期",
+      "end_s": 6.72
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b41fffexDmsqbR9ZgFNPl",
+      "at_s": 6.8,
+      "observation": {
+        "sim_s": 6.8,
+        "remaining_calls": 11,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          -0.01,
+          0.0
+        ],
+        "yaw_deg": -8.658,
+        "joints_deg": [
+          23.0,
+          0.6,
+          9.0,
+          1.4,
+          -0.1,
+          -0.6,
+          -0.9,
+          0.0,
+          1.0,
+          0.7,
+          -0.1,
+          -1.4,
+          -8.9,
+          0.7,
+          0.1
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 5.6,
+            "ppm": [
+              null,
+              857,
+              809,
+              773
+            ]
+          },
+          {
+            "t": 5.8,
+            "ppm": [
+              830,
+              851,
+              814,
+              778
+            ]
+          },
+          {
+            "t": 6.0,
+            "ppm": [
+              826,
+              852,
+              810,
+              769
+            ]
+          },
+          {
+            "t": 6.2,
+            "ppm": [
+              826,
+              860,
+              814,
+              782
+            ]
+          },
+          {
+            "t": 6.4,
+            "ppm": [
+              813,
+              856,
+              802,
+              771
+            ]
+          },
+          {
+            "t": 6.6,
+            "ppm": [
+              816,
+              860,
+              812,
+              782
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": true,
+        "bearing_history": [
+          {
+            "from_s": 0.0,
+            "at_xy_m": [
+              0,
+              0
+            ],
+            "to_s": 1.22,
+            "head_yaw_deg": 20.9,
+            "bearing_field_deg": -15.8
+          },
+          {
+            "from_s": 3.98,
+            "at_xy_m": [
+              -0.007,
+              -0.001
+            ],
+            "to_s": 6.78,
+            "head_yaw_deg": -31.7,
+            "bearing_field_deg": -9.3
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 0.47,
+        "paid_m": 0.0,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "scan",
+              "seconds": 6,
+              "reason": "制动左右扫描，核对热源方位与时序"
+            },
+            "result": "动作到期",
+            "end_s": 6.72
+          }
+        ]
+      },
+      "latency_s": 1.363,
+      "usage": {
+        "input": 2,
+        "output": 49,
+        "reasoning": 24,
+        "cache": {
+          "read": 0,
+          "write": 10972
+        }
+      },
+      "cost_usd": 0.929412,
+      "decision": {
+        "action": "drive",
+        "seconds": 10,
+        "speed_mm_s": 150,
+        "steer_deg": 0,
+        "reason": "前方无障碍，沿实测方位直进，换位核验热源"
+      },
+      "result": "动作到期",
+      "end_s": 16.82
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b41fffexDmsqbR9ZgFNPl",
+      "at_s": 16.9,
+      "observation": {
+        "sim_s": 16.9,
+        "remaining_calls": 10,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          1.423,
+          -0.022
+        ],
+        "yaw_deg": -0.875,
+        "joints_deg": [
+          -0.0,
+          0.6,
+          -0.0,
+          -0.0,
+          -0.1,
+          -0.0,
+          -0.0,
+          0.0,
+          0.0,
+          0.1,
+          -0.1,
+          0.1,
+          0.1,
+          0.8,
+          0.0
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 5.6,
+            "ppm": [
+              null,
+              857,
+              809,
+              773
+            ]
+          },
+          {
+            "t": 5.8,
+            "ppm": [
+              830,
+              851,
+              814,
+              778
+            ]
+          },
+          {
+            "t": 6.0,
+            "ppm": [
+              826,
+              852,
+              810,
+              769
+            ]
+          },
+          {
+            "t": 6.2,
+            "ppm": [
+              826,
+              860,
+              814,
+              782
+            ]
+          },
+          {
+            "t": 6.4,
+            "ppm": [
+              813,
+              856,
+              802,
+              771
+            ]
+          },
+          {
+            "t": 6.6,
+            "ppm": [
+              816,
+              860,
+              812,
+              782
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [
+          {
+            "from_s": 0.0,
+            "at_xy_m": [
+              0,
+              0
+            ],
+            "to_s": 1.22,
+            "head_yaw_deg": 20.9,
+            "bearing_field_deg": -15.8
+          },
+          {
+            "from_s": 3.98,
+            "at_xy_m": [
+              -0.007,
+              -0.001
+            ],
+            "to_s": 15.56,
+            "head_yaw_deg": -0.9,
+            "bearing_field_deg": -37.7
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 1.3,
+        "paid_m": 1.4,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "scan",
+              "seconds": 6,
+              "reason": "制动左右扫描，核对热源方位与时序"
+            },
+            "result": "动作到期",
+            "end_s": 6.72
+          },
+          {
+            "at_s": 6.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 10,
+              "speed_mm_s": 150,
+              "steer_deg": 0,
+              "reason": "前方无障碍，沿实测方位直进，换位核验热源"
+            },
+            "result": "动作到期",
+            "end_s": 16.82
+          }
+        ]
+      },
+      "latency_s": 2.931,
+      "usage": {
+        "input": 2,
+        "output": 50,
+        "reasoning": 104,
+        "cache": {
+          "read": 0,
+          "write": 11054
+        }
+      },
+      "cost_usd": 0.962907,
+      "decision": {
+        "action": "drive",
+        "seconds": 5,
+        "speed_mm_s": 100,
+        "steer_deg": -3,
+        "reason": "实测方位持续右偏，缓慢右弯推进，接近后复核"
+      },
+      "result": "动作到期",
+      "end_s": 21.92
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b41fffexDmsqbR9ZgFNPl",
+      "at_s": 22.0,
+      "observation": {
+        "sim_s": 22.0,
+        "remaining_calls": 9,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          1.887,
+          -0.069
+        ],
+        "yaw_deg": -9.304,
+        "joints_deg": [
+          3.0,
+          0.6,
+          2.3,
+          2.4,
+          -0.1,
+          1.6,
+          1.4,
+          0.0,
+          0.2,
+          -0.1,
+          -0.1,
+          0.5,
+          1.6,
+          0.8,
+          3.0
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 5.6,
+            "ppm": [
+              null,
+              857,
+              809,
+              773
+            ]
+          },
+          {
+            "t": 5.8,
+            "ppm": [
+              830,
+              851,
+              814,
+              778
+            ]
+          },
+          {
+            "t": 6.0,
+            "ppm": [
+              826,
+              852,
+              810,
+              769
+            ]
+          },
+          {
+            "t": 6.2,
+            "ppm": [
+              826,
+              860,
+              814,
+              782
+            ]
+          },
+          {
+            "t": 6.4,
+            "ppm": [
+              813,
+              856,
+              802,
+              771
+            ]
+          },
+          {
+            "t": 6.6,
+            "ppm": [
+              816,
+              860,
+              812,
+              782
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [
+          {
+            "from_s": 0.0,
+            "at_xy_m": [
+              0,
+              0
+            ],
+            "to_s": 1.22,
+            "head_yaw_deg": 20.9,
+            "bearing_field_deg": -15.8
+          },
+          {
+            "from_s": 3.98,
+            "at_xy_m": [
+              -0.007,
+              -0.001
+            ],
+            "to_s": 15.56,
+            "head_yaw_deg": -0.9,
+            "bearing_field_deg": -37.7
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 1.14,
+        "paid_m": 1.867,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "scan",
+              "seconds": 6,
+              "reason": "制动左右扫描，核对热源方位与时序"
+            },
+            "result": "动作到期",
+            "end_s": 6.72
+          },
+          {
+            "at_s": 6.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 10,
+              "speed_mm_s": 150,
+              "steer_deg": 0,
+              "reason": "前方无障碍，沿实测方位直进，换位核验热源"
+            },
+            "result": "动作到期",
+            "end_s": 16.82
+          },
+          {
+            "at_s": 16.9,
+            "decision": {
+              "action": "drive",
+              "seconds": 5,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "实测方位持续右偏，缓慢右弯推进，接近后复核"
+            },
+            "result": "动作到期",
+            "end_s": 21.92
+          }
+        ]
+      },
+      "latency_s": 2.007,
+      "usage": {
+        "input": 2,
+        "output": 35,
+        "reasoning": 48,
+        "cache": {
+          "read": 0,
+          "write": 11136
+        }
+      },
+      "cost_usd": 0.946242,
+      "decision": {
+        "action": "scan",
+        "seconds": 6,
+        "reason": "停车左右扫描，从新位置复测方位，排除短暂热斑"
+      },
+      "result": "动作到期",
+      "end_s": 28.02
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b41fffexDmsqbR9ZgFNPl",
+      "at_s": 28.1,
+      "observation": {
+        "sim_s": 28.1,
+        "remaining_calls": 8,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          1.876,
+          -0.068
+        ],
+        "yaw_deg": -12.465,
+        "joints_deg": [
+          23.0,
+          0.6,
+          9.1,
+          1.6,
+          -0.1,
+          -0.0,
+          -0.2,
+          0.0,
+          1.7,
+          1.2,
+          -0.1,
+          -1.2,
+          -8.8,
+          0.7,
+          0.1
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 27.0,
+            "ppm": [
+              475,
+              671,
+              871,
+              894
+            ]
+          },
+          {
+            "t": 27.2,
+            "ppm": [
+              465,
+              664,
+              877,
+              901
+            ]
+          },
+          {
+            "t": 27.4,
+            "ppm": [
+              460,
+              673,
+              872,
+              904
+            ]
+          },
+          {
+            "t": 27.6,
+            "ppm": [
+              461,
+              675,
+              872,
+              898
+            ]
+          },
+          {
+            "t": 27.8,
+            "ppm": [
+              449,
+              665,
+              872,
+              907
+            ]
+          },
+          {
+            "t": 28.0,
+            "ppm": [
+              460,
+              667,
+              874,
+              903
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [
+          {
+            "from_s": 0.0,
+            "at_xy_m": [
+              0,
+              0
+            ],
+            "to_s": 1.22,
+            "head_yaw_deg": 20.9,
+            "bearing_field_deg": -15.8
+          },
+          {
+            "from_s": 3.98,
+            "at_xy_m": [
+              -0.007,
+              -0.001
+            ],
+            "to_s": 15.56,
+            "head_yaw_deg": -0.9,
+            "bearing_field_deg": -37.7
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 0.63,
+        "paid_m": 1.87,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "scan",
+              "seconds": 6,
+              "reason": "制动左右扫描，核对热源方位与时序"
+            },
+            "result": "动作到期",
+            "end_s": 6.72
+          },
+          {
+            "at_s": 6.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 10,
+              "speed_mm_s": 150,
+              "steer_deg": 0,
+              "reason": "前方无障碍，沿实测方位直进，换位核验热源"
+            },
+            "result": "动作到期",
+            "end_s": 16.82
+          },
+          {
+            "at_s": 16.9,
+            "decision": {
+              "action": "drive",
+              "seconds": 5,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "实测方位持续右偏，缓慢右弯推进，接近后复核"
+            },
+            "result": "动作到期",
+            "end_s": 21.92
+          },
+          {
+            "at_s": 22.0,
+            "decision": {
+              "action": "scan",
+              "seconds": 6,
+              "reason": "停车左右扫描，从新位置复测方位，排除短暂热斑"
+            },
+            "result": "动作到期",
+            "end_s": 28.02
+          }
+        ]
+      },
+      "latency_s": 2.253,
+      "usage": {
+        "input": 2,
+        "output": 54,
+        "reasoning": 94,
+        "cache": {
+          "read": 0,
+          "write": 11200
+        }
+      },
+      "cost_usd": 0.972972,
+      "decision": {
+        "action": "drive",
+        "seconds": 10,
+        "speed_mm_s": 150,
+        "steer_deg": -3,
+        "reason": "前方无回波，按历史右侧方位缓慢右弯推进，换位寻找信标"
+      },
+      "result": "动作到期",
+      "end_s": 38.12
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b41fffexDmsqbR9ZgFNPl",
+      "at_s": 38.2,
+      "observation": {
+        "sim_s": 38.2,
+        "remaining_calls": 7,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          3.24,
+          -0.474
+        ],
+        "yaw_deg": -26.986,
+        "joints_deg": [
+          3.0,
+          0.6,
+          2.4,
+          2.6,
+          -0.1,
+          2.2,
+          2.5,
+          0.0,
+          1.9,
+          2.5,
+          -0.1,
+          2.2,
+          3.1,
+          0.8,
+          3.1
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 27.0,
+            "ppm": [
+              475,
+              671,
+              871,
+              894
+            ]
+          },
+          {
+            "t": 27.2,
+            "ppm": [
+              465,
+              664,
+              877,
+              901
+            ]
+          },
+          {
+            "t": 27.4,
+            "ppm": [
+              460,
+              673,
+              872,
+              904
+            ]
+          },
+          {
+            "t": 27.6,
+            "ppm": [
+              461,
+              675,
+              872,
+              898
+            ]
+          },
+          {
+            "t": 27.8,
+            "ppm": [
+              449,
+              665,
+              872,
+              907
+            ]
+          },
+          {
+            "t": 28.0,
+            "ppm": [
+              460,
+              667,
+              874,
+              903
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [
+          {
+            "from_s": 0.0,
+            "at_xy_m": [
+              0,
+              0
+            ],
+            "to_s": 1.22,
+            "head_yaw_deg": 20.9,
+            "bearing_field_deg": -15.8
+          },
+          {
+            "from_s": 3.98,
+            "at_xy_m": [
+              -0.007,
+              -0.001
+            ],
+            "to_s": 15.56,
+            "head_yaw_deg": -0.9,
+            "bearing_field_deg": -37.7
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 1.27,
+        "paid_m": 3.271,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "scan",
+              "seconds": 6,
+              "reason": "制动左右扫描，核对热源方位与时序"
+            },
+            "result": "动作到期",
+            "end_s": 6.72
+          },
+          {
+            "at_s": 6.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 10,
+              "speed_mm_s": 150,
+              "steer_deg": 0,
+              "reason": "前方无障碍，沿实测方位直进，换位核验热源"
+            },
+            "result": "动作到期",
+            "end_s": 16.82
+          },
+          {
+            "at_s": 16.9,
+            "decision": {
+              "action": "drive",
+              "seconds": 5,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "实测方位持续右偏，缓慢右弯推进，接近后复核"
+            },
+            "result": "动作到期",
+            "end_s": 21.92
+          },
+          {
+            "at_s": 22.0,
+            "decision": {
+              "action": "scan",
+              "seconds": 6,
+              "reason": "停车左右扫描，从新位置复测方位，排除短暂热斑"
+            },
+            "result": "动作到期",
+            "end_s": 28.02
+          },
+          {
+            "at_s": 28.1,
+            "decision": {
+              "action": "drive",
+              "seconds": 10,
+              "speed_mm_s": 150,
+              "steer_deg": -3,
+              "reason": "前方无回波，按历史右侧方位缓慢右弯推进，换位寻找信标"
+            },
+            "result": "动作到期",
+            "end_s": 38.12
+          }
+        ]
+      },
+      "latency_s": 2.18,
+      "usage": {
+        "input": 2,
+        "output": 37,
+        "reasoning": 55,
+        "cache": {
+          "read": 0,
+          "write": 11286
+        }
+      },
+      "cost_usd": 0.961587,
+      "decision": {
+        "action": "scan",
+        "seconds": 6,
+        "reason": "停车左右扫描，以新视点复测方位，核对旧热斑是否持续"
+      },
+      "result": "动作到期",
+      "end_s": 44.22
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b41fffexDmsqbR9ZgFNPl",
+      "at_s": 44.3,
+      "observation": {
+        "sim_s": 44.3,
+        "remaining_calls": 6,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          3.222,
+          -0.464
+        ],
+        "yaw_deg": -29.753,
+        "joints_deg": [
+          23.0,
+          0.6,
+          9.3,
+          2.0,
+          -0.1,
+          0.8,
+          0.7,
+          0.0,
+          2.6,
+          1.8,
+          -0.1,
+          -1.0,
+          -8.5,
+          0.8,
+          1.3
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 43.2,
+            "ppm": [
+              null,
+              435,
+              443,
+              494
+            ]
+          },
+          {
+            "t": 43.4,
+            "ppm": [
+              null,
+              435,
+              441,
+              493
+            ]
+          },
+          {
+            "t": 43.6,
+            "ppm": [
+              null,
+              422,
+              439,
+              505
+            ]
+          },
+          {
+            "t": 43.8,
+            "ppm": [
+              null,
+              433,
+              437,
+              493
+            ]
+          },
+          {
+            "t": 44.0,
+            "ppm": [
+              null,
+              429,
+              429,
+              502
+            ]
+          },
+          {
+            "t": 44.2,
+            "ppm": [
+              null,
+              425,
+              433,
+              492
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [
+          {
+            "from_s": 0.0,
+            "at_xy_m": [
+              0,
+              0
+            ],
+            "to_s": 1.22,
+            "head_yaw_deg": 20.9,
+            "bearing_field_deg": -15.8
+          },
+          {
+            "from_s": 3.98,
+            "at_xy_m": [
+              -0.007,
+              -0.001
+            ],
+            "to_s": 15.56,
+            "head_yaw_deg": -0.9,
+            "bearing_field_deg": -37.7
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 1.35,
+        "paid_m": 3.276,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "scan",
+              "seconds": 6,
+              "reason": "制动左右扫描，核对热源方位与时序"
+            },
+            "result": "动作到期",
+            "end_s": 6.72
+          },
+          {
+            "at_s": 6.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 10,
+              "speed_mm_s": 150,
+              "steer_deg": 0,
+              "reason": "前方无障碍，沿实测方位直进，换位核验热源"
+            },
+            "result": "动作到期",
+            "end_s": 16.82
+          },
+          {
+            "at_s": 16.9,
+            "decision": {
+              "action": "drive",
+              "seconds": 5,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "实测方位持续右偏，缓慢右弯推进，接近后复核"
+            },
+            "result": "动作到期",
+            "end_s": 21.92
+          },
+          {
+            "at_s": 22.0,
+            "decision": {
+              "action": "scan",
+              "seconds": 6,
+              "reason": "停车左右扫描，从新位置复测方位，排除短暂热斑"
+            },
+            "result": "动作到期",
+            "end_s": 28.02
+          },
+          {
+            "at_s": 28.1,
+            "decision": {
+              "action": "drive",
+              "seconds": 10,
+              "speed_mm_s": 150,
+              "steer_deg": -3,
+              "reason": "前方无回波，按历史右侧方位缓慢右弯推进，换位寻找信标"
+            },
+            "result": "动作到期",
+            "end_s": 38.12
+          },
+          {
+            "at_s": 38.2,
+            "decision": {
+              "action": "scan",
+              "seconds": 6,
+              "reason": "停车左右扫描，以新视点复测方位，核对旧热斑是否持续"
+            },
+            "result": "动作到期",
+            "end_s": 44.22
+          }
+        ]
+      },
+      "latency_s": 2.526,
+      "usage": {
+        "input": 2,
+        "output": 55,
+        "reasoning": 89,
+        "cache": {
+          "read": 0,
+          "write": 11352
+        }
+      },
+      "cost_usd": 0.984192,
+      "decision": {
+        "action": "drive",
+        "seconds": 10,
+        "speed_mm_s": 150,
+        "steer_deg": -3,
+        "reason": "前方无障碍回波，沿历史右侧方位缓弯推进，继续寻找近距信标"
+      },
+      "result": "动作到期",
+      "end_s": 54.32
+    },
+    {
+      "model": {
+        "providerID": "amazon-bedrock",
+        "id": "openai.gpt-6-astra-ultrafast",
+        "variant": "medium"
+      },
+      "session": "ses_d7f86b41fffexDmsqbR9ZgFNPl",
+      "at_s": 54.4,
+      "observation": {
+        "sim_s": 54.4,
+        "remaining_calls": 5,
+        "configuration": "E",
+        "sites": [
+          "H00",
+          "B03",
+          "B09",
+          "B13"
+        ],
+        "odometry_m": [
+          4.404,
+          -1.256
+        ],
+        "yaw_deg": -44.677,
+        "joints_deg": [
+          3.0,
+          0.6,
+          2.4,
+          2.6,
+          -0.1,
+          2.2,
+          2.5,
+          0.0,
+          1.9,
+          2.5,
+          -0.1,
+          2.2,
+          3.3,
+          0.8,
+          3.6
+        ],
+        "front_sectors_right_to_left_m": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "range_note": "null = no return within 3.2 m; front FOV +/-55 degrees",
+        "rear_clearance_m": null,
+        "gas_now_ppm": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "pump_on": false,
+        "recent_valid_samples": [
+          {
+            "t": 43.2,
+            "ppm": [
+              null,
+              435,
+              443,
+              494
+            ]
+          },
+          {
+            "t": 43.4,
+            "ppm": [
+              null,
+              435,
+              441,
+              493
+            ]
+          },
+          {
+            "t": 43.6,
+            "ppm": [
+              null,
+              422,
+              439,
+              505
+            ]
+          },
+          {
+            "t": 43.8,
+            "ppm": [
+              null,
+              433,
+              437,
+              493
+            ]
+          },
+          {
+            "t": 44.0,
+            "ppm": [
+              null,
+              429,
+              429,
+              502
+            ]
+          },
+          {
+            "t": 44.2,
+            "ppm": [
+              null,
+              425,
+              433,
+              492
+            ]
+          }
+        ],
+        "wind_m_s": [
+          -0.08,
+          0.0
+        ],
+        "hotspot_visible_now": false,
+        "bearing_history": [
+          {
+            "from_s": 0.0,
+            "at_xy_m": [
+              0,
+              0
+            ],
+            "to_s": 1.22,
+            "head_yaw_deg": 20.9,
+            "bearing_field_deg": -15.8
+          },
+          {
+            "from_s": 3.98,
+            "at_xy_m": [
+              -0.007,
+              -0.001
+            ],
+            "to_s": 15.56,
+            "head_yaw_deg": -0.9,
+            "bearing_field_deg": -37.7
+          }
+        ],
+        "near_beacon": false,
+        "tension_n": 1.11,
+        "paid_m": 4.635,
+        "prior_actions": [
+          {
+            "at_s": 0.7,
+            "decision": {
+              "action": "scan",
+              "seconds": 6,
+              "reason": "制动左右扫描，核对热源方位与时序"
+            },
+            "result": "动作到期",
+            "end_s": 6.72
+          },
+          {
+            "at_s": 6.8,
+            "decision": {
+              "action": "drive",
+              "seconds": 10,
+              "speed_mm_s": 150,
+              "steer_deg": 0,
+              "reason": "前方无障碍，沿实测方位直进，换位核验热源"
+            },
+            "result": "动作到期",
+            "end_s": 16.82
+          },
+          {
+            "at_s": 16.9,
+            "decision": {
+              "action": "drive",
+              "seconds": 5,
+              "speed_mm_s": 100,
+              "steer_deg": -3,
+              "reason": "实测方位持续右偏，缓慢右弯推进，接近后复核"
+            },
+            "result": "动作到期",
+            "end_s": 21.92
+          },
+          {
+            "at_s": 22.0,
+            "decision": {
+              "action": "scan",
+              "seconds": 6,
+              "reason": "停车左右扫描，从新位置复测方位，排除短暂热斑"
+            },
+            "result": "动作到期",
+            "end_s": 28.02
+          },
+          {
+            "at_s": 28.1,
+            "decision": {
+              "action": "drive",
+              "seconds": 10,
+              "speed_mm_s": 150,
+              "steer_deg": -3,
+              "reason": "前方无回波，按历史右侧方位缓慢右弯推进，换位寻找信标"
+            },
+            "result": "动作到期",
+            "end_s": 38.12
+          },
+          {
+            "at_s": 38.2,
+            "decision": {
+              "action": "scan",
+              "seconds": 6,
+              "reason": "停车左右扫描，以新视点复测方位，核对旧热斑是否持续"
+            },
+            "result": "动作到期",
+            "end_s": 44.22
+          },
+          {
+            "at_s": 44.3,
+            "decision": {
+              "action": "drive",
+              "seconds": 10,
+              "speed_mm_s": 150,
+              "steer_deg": -3,
+              "reason": "前方无障碍回波，沿历史右侧方位缓弯推进，继续寻找近距信标"
+            },
+            "result": "动作到期",
+            "end_s": 54.32
+          }
+        ]
+      },
+      "latency_s": 2.519,
+      "usage": {
+        "input": 2,
+        "output": 52,
+        "reasoning": 134,
+        "cache": {
+          "read": 0,
+          "write": 11439
+        }
+      },
+      "cost_usd": 1.0052295,
+      "decision": {
+        "action": "drive",
+        "seconds": 10,
+        "speed_mm_s": 150,
+        "steer_deg": 0,
+        "reason": "前方无回波，保持当前航向长步推进，等待近距信标后停车采样"
+      },
+      "result": "boundary",
+      "end_s": 57.3
+    }
+  ]
+}

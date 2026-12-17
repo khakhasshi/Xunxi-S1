@@ -1,0 +1,26 @@
+{
+  "meta": {
+    "filename": "S1_WIND_A1.kicad_pro",
+    "version": 1
+  },
+  "sheets": [
+    [
+      "5c3bde1b-1e50-5102-8527-da790cd44199",
+      "Root"
+    ]
+  ],
+  "board": {
+    "design_settings": {
+      "meta": {
+        "version": 2
+      },
+      "rules": {
+        "min_clearance": 0.15,
+        "min_track_width": 0.18,
+        "min_copper_edge_clearance": 0.35,
+        "min_through_hole_diameter": 0.3,
+        "min_hole_to_hole": 0.25
+      }
+    }
+  }
+}

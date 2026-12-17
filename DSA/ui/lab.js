@@ -5,8 +5,8 @@ const $ = (id) => document.getElementById(id),
   put = (id, text) => {
     $(id).textContent = text;
   };
-const names = ['H00', 'B03', 'B09', 'B13'],
-  colors = ['#ffbe57', '#52e4c6', '#84bfff', '#ff93b2'];
+let names = ['H00', 'B03', 'B09', 'B13'];
+const colors = ['#ffbe57', '#52e4c6', '#84bfff', '#ff93b2'];
 const ink = '#e6f3f6',
   soft = '#95afbd',
   mint = '#61e1c2',
@@ -45,6 +45,9 @@ let closed = true,
   speed = 2,
   until = 0;
 const canRun = document.documentElement.dataset.stream === 'true';
+const supportsDocks = document.documentElement.dataset.docks === 'true';
+$('dock').parentElement.hidden = !supportsDocks;
+$('liveMethod').parentElement.hidden = !supportsDocks;
 let socket = null,
   inTrial = false,
   archive = null,
@@ -78,12 +81,21 @@ for (const chamber of new Set(store.summary.map((r) => r.chamber))) {
   const tag = chamber.replace(/^(wind_|refined_)/, '');
   if (store.scenes[tag]) $('group').add(new Option(group + store.scenes[tag], chamber));
 }
-$('chips').innerHTML = names.map((s, i) => `<span style="color:${colors[i]}">${s}</span>`).join('');
+function labelSites(labels) {
+  names = labels;
+  $('chips').replaceChildren(...names.map((name,i)=>{
+    const span=document.createElement('span');
+    span.textContent=name;
+    span.style.color=colors[i];
+    return span;
+  }));
+}
 const isHead = () => ['A', 'A*'].includes($('method').value);
 const fmt = (v, d = 2) => (v == null ? '—' : Number(v).toFixed(d));
 const sign = (v, d = 2) => (v == null ? '—' : (v > 0 ? '+' : '') + fmt(v, d));
 const side = (v) => (v > 0 ? '左侧 ↑' : v < 0 ? '右侧 ↓' : '不判断');
 function choose(recorded) {
+  labelSites(['H00','B03','B09','B13']);
   pause();
   closed = recorded;
   summaryView = true;
@@ -644,7 +656,7 @@ function toggleRun(active) {
   put('simulate', active ? '停止仿真' : '运行闭环');
 }
 function begin() {
-  $('method').value = 'E';
+  $('method').value = $('liveMethod').value;
   choose(false);
   toggleRun(true);
   const options = {
@@ -654,12 +666,13 @@ function begin() {
     sample: +$('seed').value,
     width: +$('space').value,
     recover: $('recover').checked,
+    ...(supportsDocks ? {dock: +$('dock').value, method: $('method').value} : {}),
   };
   statusLine('正在启动四个独立的 ARM 仿真实例…');
   const ws = new WebSocket('ws://' + location.host + '/trial');
   socket = ws;
   let started = false,
-    done = false;
+    done = false, binding='';
   ws.onopen = () => ws.send(JSON.stringify(options));
   ws.onmessage = (e) => {
     if (e.data instanceof Blob) {
@@ -669,6 +682,11 @@ function begin() {
       return;
     }
     const frame = JSON.parse(e.data);
+    if(frame.inventory){
+      labelSites(frame.sites);
+      binding=frame.inventory.map(v=>`${v.site}: ${v.rom}`).join(' / ');
+      return;
+    }
     if (frame.error) {
       statusLine(frame.error, true);
       if (started) put('where', '联调中断');
@@ -703,7 +721,7 @@ function begin() {
       run = { seed: run.seed };
       put('closed', '示例记录');
       put('where', '4 × QEMU · 运行中');
-      put('provenance', `本机闭环 · 4 × ARM / 50 Hz · 种子 ${run.seed} · 显示 10 Hz`);
+      put('provenance', binding || `本机闭环 · 4 × ARM / 50 Hz · 种子 ${run.seed} · 显示 10 Hz`);
       statusLine(
         `四节点采集中 · 净宽 ${options.width} mm · ${options.recover ? '启用收缆回撤' : '复核后停车'}`,
       );

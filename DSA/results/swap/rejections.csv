@@ -1,0 +1,7 @@
+﻿fault,reason,outputs_off
+missing,Expected H00 and three auxiliary observations,True
+duplicate_slot,"Unsupported, duplicate or unordered sampling stations",True
+duplicate_rom,Duplicate payload identity,True
+drive_station,"Invalid socket, ROM CRC or unknown calibration",True
+bad_crc,"Invalid socket, ROM CRC or unknown calibration",True
+unknown_rom,"Invalid socket, ROM CRC or unknown calibration",True

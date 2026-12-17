@@ -1,0 +1,35 @@
+{
+  "method": "Ew",
+  "seed": 6,
+  "source_side": -1,
+  "status": "returned",
+  "phase": "withdraw",
+  "elapsed_s": 153.68,
+  "decisions": [
+    {
+      "time_s": 33.5,
+      "side": 0,
+      "reason": "wind_shear",
+      "median_ppm": 605.8,
+      "hint_y_m": null,
+      "thermal_used": false
+    },
+    {
+      "time_s": 98.36,
+      "side": 0,
+      "reason": "inconsistent_wind",
+      "median_ppm": 604.0,
+      "hint_y_m": null,
+      "thermal_used": false
+    }
+  ],
+  "home": false,
+  "max_link_home_error_m": 0.244,
+  "final_payout_mm": 14,
+  "peak_tension_n": 1.12,
+  "wrapped_s": 0.0,
+  "blind_stops": 1,
+  "contact": null,
+  "outputs_off": true,
+  "mission_pass": false
+}

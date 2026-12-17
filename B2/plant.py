@@ -23,8 +23,8 @@ SERVO = 0.002
 
 
 class Snake:
-    def __init__(self):
-        self.m = m = load()
+    def __init__(self, model=None):
+        self.m = m = load() if model is None else model
         self.d = d = mj.MjData(m)
         self.q = m.jnt_qposadr[m.actuator_trnid[:, 0]]
         self.v = m.jnt_dofadr[m.actuator_trnid[:, 0]]
@@ -74,7 +74,7 @@ class Snake:
             bad_crc='sht' in errors,
         )
 
-    def advance(self, t):
+    def advance(self, t, *, inspect_step=None):
         m, d = self.m, self.d
         enabled = bool(t['flags'] & 1)
         powered = t['mode'] not in (Mode.OFF, Mode.TRIP)
@@ -86,6 +86,8 @@ class Snake:
         # Instrument every servo update, including short peaks between UART frames.
         self.servo_peak_nm = self.servo_cap_s = 0.0
         angular = 0.0
+        duty = np.asarray(t['wheel_pwm'],dtype=float)*.001 if 'wheel_pwm' in t else t['pwm']*.001
+        mean_duty = float(np.mean(abs(duty))) if 'wheel_pwm' in t else abs(duty)
         for i in range(samples):
             vel = d.qvel[self.v]
             ref = self.prev + (target - self.prev) * (i + 1) / samples
@@ -95,25 +97,29 @@ class Snake:
             self.servo_peak_nm = max(self.servo_peak_nm, peak)
             if peak >= JOINT_TORQUE:
                 self.servo_cap_s += SERVO
-            duty = t['pwm'] * 0.001
             d.ctrl[N:] = (
                 np.clip(STALL * (duty - vel[N:] / OMEGA0), -AXLE_TORQUE, AXLE_TORQUE)
                 if enabled or t['flags'] & 64
                 else 0.0
             )
             # Explicit bench input-current assumption. No battery-runtime inference.
-            amps = 0.32 + 0.22 * abs(duty) + 0.10 * abs(t['winch']) / 300 + 0.12 * bool(t['flags'] & 4)
+            amps = 0.32 + 0.22 * mean_duty + 0.10 * abs(t['winch']) / 300 + 0.12 * bool(t['flags'] & 4)
             amps += 0.24 * np.mean(abs(d.ctrl[:N])) + 0.40 * np.mean(abs(d.ctrl[N:])) / AXLE_TORQUE
             tail = d.site('fin').xpos
-            vec = tail[:2] - self.fairlead
-            length = max(1e-6, math.hypot(*vec))
+            length, tangent = self.tether_span(tail[:2])
             rate = (length - self.last_length) / SERVO
             self.last_length = length
             self.tether.step(length - 0.4, rate, t['winch'], amps, SERVO, jam='jam' in self.alarms)
             d.qfrc_applied.fill(0)
-            self.ft[:2] = -self.tether.tension * vec / length
+            self.ft[:2] = -self.tether.tension * tangent
             mj.mj_applyFT(m, d, self.ft, self.moment, tail, self.tail, d.qfrc_applied)
-            mj.mj_step(m, d, nstep=round(SERVO / m.opt.timestep))
+            substeps = round(SERVO / m.opt.timestep)
+            if inspect_step is None:
+                mj.mj_step(m, d, nstep=substeps)
+            else:
+                for _ in range(substeps):
+                    mj.mj_step(m, d)
+                    inspect_step(d)
             # mj_objectVelocity(local=1) would refer to the principal inertia
             # frame. Project world angular rate onto the IMU's actual body Z.
             mj.mj_objectVelocity(m, d, mj.mjtObj.mjOBJ_BODY, self.body, self.velocity, 0)
@@ -127,6 +133,11 @@ class Snake:
 
     def truth(self):
         return self.d.xpos[self.b02, :2] - self.origin
+
+    def tether_span(self, tail_xy):
+        vec = tail_xy - self.fairlead
+        length = max(1e-6, math.hypot(*vec))
+        return length, vec / length
 
     def vision(self):
         # A synthetic thermal reference in a test lane. Only angular image

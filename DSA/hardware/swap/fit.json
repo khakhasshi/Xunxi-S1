@@ -1,0 +1,37 @@
+{
+  "reversed_key_interference_mm3": 7.5939,
+  "lift_samples_mm": [
+    0.2,
+    1,
+    2,
+    4,
+    6,
+    9,
+    12,
+    20,
+    35,
+    50
+  ],
+  "gas_inlet_mm": [
+    47.0,
+    -2.4,
+    37.7
+  ],
+  "wind_center_mm": [
+    53.0,
+    -14.8,
+    37.3
+  ],
+  "sites": {
+    "B03": {
+      "axes": "YY",
+      "angle_samples": 78,
+      "min_gap_bound_mm": 2.3
+    },
+    "B05": {
+      "axes": "PY",
+      "angle_samples": 68,
+      "min_gap_bound_mm": 2.3
+    }
+  }
+}

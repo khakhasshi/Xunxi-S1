@@ -19,6 +19,13 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent
 FIELDS = ROOT / 'fields'
 AXES = ((-2.4, 1.56, 1.8, 3.0), (-1.44, 0.12, 0.24, 0.72, 0.96, 1.44), (0.0, 0.24, 0.48, 0.6))
+# Surveyed utility gallery; two staggered intrusions share the robot/CFD coordinates.
+GALLERY_SOLIDS = ((1.80, 2.16, 0.06, 0.84, 0.24), (4.20, 4.56, -0.84, -0.06, 0.12))
+GALLERY_AXES = (
+    (-2.4, 1.80, 2.16, 4.20, 4.56, 6.0),
+    (-0.84, -0.06, 0.06, 0.24, 0.72, 0.84),
+    (0.0, 0.12, 0.24, 0.60),
+)
 VENT = (3.0, 0.48, 0.12)
 SPEED = 0.08
 DT = 0.0035
@@ -28,6 +35,7 @@ HOLDOUT = ('light_cross', 'low_slab')
 # sign to test all four wind/inlet combinations, including missed plumes.
 REVERSE = ('away', 'light_away')
 FLOW = {
+    'gallery': (-0.08, 0.0, 0.0035),
     'open': (-SPEED, 0.0, DT),
     'cross': (-SPEED, -0.024, DT),
     'baffle': (-SPEED, 0.0, DT),
@@ -62,7 +70,8 @@ def write(base, name, body, kind='dictionary'):
 
 
 def mesh(case, dx):
-    x, y, z = AXES
+    axes = GALLERY_AXES if case == 'gallery' else AXES
+    x, y, z = axes
     pts = [(a, b, c) for c in z for b in y for a in x]
 
     def v(i, j, k):
@@ -70,15 +79,23 @@ def mesh(case, dx):
 
     corners = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0), (0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)]
     face_indices = ((0, 4, 7, 3), (1, 2, 6, 5), (0, 1, 5, 4), (3, 7, 6, 2), (0, 3, 2, 1), (4, 5, 6, 7))
-    limit = tuple(len(a) - 1 for a in AXES)
+    limit = tuple(len(a) - 1 for a in axes)
     layers = {'baffle': 2, 'low_slab': 1}.get(case, 0)
     cells = [idx for idx in np.ndindex(limit) if not (idx[0] == 1 and 1 <= idx[1] <= 3 and idx[2] < layers)]
+    if case == 'gallery':
+        cells = [
+            (i, j, k)
+            for i, j, k in cells
+            if not any(
+                x0 <= x[i] < x1 and y0 <= y[j] < y1 and z[k] < h for x0, x1, y0, y1, h in GALLERY_SOLIDS
+            )
+        ]
     patches = {key: [] for key in ['exit', 'intake', 'tracer', 'north', 'south', 'ceiling', 'floor', 'slab']}
     sections = []
     for idx in cells:
         i, j, k = idx
         verts = [v(i + a, j + b, k + c) for a, b, c in corners]
-        sizes = [(a[s + 1] - a[s]) / dx for a, s in zip(AXES, idx, strict=True)]
+        sizes = [(a[s + 1] - a[s]) / dx for a, s in zip(axes, idx, strict=True)]
         if not all(abs(n - round(n)) < 1e-6 for n in sizes):
             raise ValueError('Mesh spacing does not divide all extents')
         sections.append(
@@ -97,7 +114,7 @@ def mesh(case, dx):
             patch = ('exit', 'intake', 'south', 'north', 'floor', 'ceiling')[f]
             if 0 <= adjacent[axis] < limit[axis]:
                 patch = 'slab'
-            if patch == 'intake' and j == 2 and k == 0:
+            if patch == 'intake' and 0.24 <= y[j] < 0.72 and z[k] < 0.24:
                 patch = 'tracer'
             patches[patch].append('(' + ' '.join(str(verts[t]) for t in order) + ')')
     blocks = '\n'.join(sections)
@@ -218,7 +235,7 @@ def solve(case, dx=0.06):
         return result.stdout
 
     configure(folder, case, dx)
-    n = 360 if case in ('baffle', 'low_slab') else 5
+    n = 480 if case == 'gallery' else 360 if case in ('baffle', 'low_slab') else 5
     schedule(folder, 'simpleFoam', n)
     run('blockMesh')
     report = run('checkMesh')
@@ -236,8 +253,9 @@ def solve(case, dx=0.06):
     centres = read_values(folder / '0' / 'C', 3, count)
     u = read_values(folder / '0' / 'U', 3, count)
     t = read_values(folder / '3' / 'T', 1, count).ravel()
-    low = np.array([r[0] for r in AXES])
-    high = np.array([r[-1] for r in AXES])
+    axes = GALLERY_AXES if case == 'gallery' else AXES
+    low = np.array([r[0] for r in axes])
+    high = np.array([r[-1] for r in axes])
     shape = tuple(np.rint((high - low) / dx).astype(int))
     indices = np.rint((centres - low) / dx - 0.5).astype(int)
     transport = np.full((*shape, 4), np.nan, np.float32)
@@ -265,7 +283,7 @@ def solve(case, dx=0.06):
         'scalar_residual': residual,
         'range_fraction': [float(t.min()), float(t.max())],
         'diffusivity_m2_s': FLOW[case][2],
-        'inlet_centre_m': VENT,
+        'inlet_centre_m': (axes[0][-1], *VENT[1:]),
     }
     fp.with_suffix('.json').write_text(json.dumps(stats, indent=2) + '\n')
     print(tag, stats, flush=True)
@@ -273,7 +291,7 @@ def solve(case, dx=0.06):
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument('--case', choices=(*CASES, *HOLDOUT, *REVERSE, 'all'), default='all')
+    cli.add_argument('--case', choices=(*CASES, *HOLDOUT, *REVERSE, 'gallery', 'all'), default='all')
     cli.add_argument('--spacing', choices=(0.06, 0.04, 0.03), type=float, default=0.06)
     args = cli.parse_args()
     for key in (*CASES, *HOLDOUT, *REVERSE) if args.case == 'all' else (args.case,):

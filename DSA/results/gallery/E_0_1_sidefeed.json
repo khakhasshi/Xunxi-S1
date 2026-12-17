@@ -1,0 +1,35 @@
+{
+  "method": "E",
+  "seed": 0,
+  "source_side": 1,
+  "status": "return_timeout",
+  "phase": "withdraw",
+  "elapsed_s": 186.36,
+  "decisions": [
+    {
+      "time_s": 33.5,
+      "side": 0,
+      "reason": "wind_shear",
+      "median_ppm": 521.0,
+      "hint_y_m": null,
+      "thermal_used": false
+    },
+    {
+      "time_s": 98.36,
+      "side": 1,
+      "reason": "review",
+      "median_ppm": 536.0,
+      "hint_y_m": 0.44315321020710285,
+      "thermal_used": true
+    }
+  ],
+  "home": false,
+  "max_link_home_error_m": 0.35,
+  "final_payout_mm": 0,
+  "peak_tension_n": 2.02,
+  "wrapped_s": 22.668,
+  "blind_stops": 1,
+  "contact": null,
+  "outputs_off": true,
+  "mission_pass": false
+}

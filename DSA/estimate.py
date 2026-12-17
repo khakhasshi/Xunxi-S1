@@ -120,7 +120,7 @@ def paired_fit(windows, head_only=False):
     return gx, gy, max(4.0, scatter) / lever, lever
 
 
-def estimate(method, neutral, holds, wind=None, ray=None):
+def estimate(method, neutral, holds, wind=None, ray=None, *, plane_x=PLANE_X):
     """Answer two questions separately: where does it increase; which side to inspect?
 
     All inputs are sensor-domain observations, surveyed plane and proprioception.
@@ -176,7 +176,7 @@ def estimate(method, neutral, holds, wind=None, ray=None):
     if not neutral.good[0]:
         return skip('missing_nose')
     x, y = neutral.xy[0]
-    distance = PLANE_X - x
+    distance = plane_x - x
     excess = float(neutral.ppm[0] - 440.0)
     if distance <= 0 or excess < MIN_EXCESS:
         return skip('low_nose_signal')
